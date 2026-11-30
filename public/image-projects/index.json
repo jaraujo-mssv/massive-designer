@@ -91,7 +91,7 @@
     {
       "id": "banner-linkedin-company",
       "title": "LinkedIn company cover",
-      "description": "The cover on the Massive LinkedIn company page, 1512×256, the size in LinkedIn’s Page image specs. The logo over the two-line headline, centred, with a code window holding the geotargeting request from docs.joinmassive.com in the top-right corner behind them, a Claude Code terminal line in the bottom-right one (its mascot, crawling the internet with Massive), both fading in from the left, and an ASCII gradient in red on the left. The company logo covers the bottom-left, so only the gradient runs under it.",
+      "description": "The cover on the Massive LinkedIn company page, 1512×256, the size in LinkedIn’s Page image specs. The logo over the one-line headline, centred, a Claude Code terminal line in the top-right corner (its mascot, crawling the internet with Massive) and an OpenAI Codex one in the bottom-right (searching the web with Massive), both fading in from the left, and an ASCII gradient in red on the left. The company logo covers the bottom-left, so only the gradient runs under it.",
       "group": "massive",
       "category": "product",
       "template": null,
@@ -109,15 +109,15 @@
       "height": 256,
       "format": "other",
       "formats": null,
-      "updated": "2026-11-30T15:56:07.422Z",
+      "updated": "2026-11-30T16:26:26.315Z",
       "brief": null,
       "fields": [
         {
           "id": "headline",
           "label": "Headline",
           "type": "text",
-          "default": "Real-time web access\nfor",
-          "hint": "The white part of the headline, before the red words. A line break in it starts the second line; it shrinks to fit."
+          "default": "Real-time web access for",
+          "hint": "The white part of the headline, before the red words. It stays on one line and shrinks to fit; a line break in it starts a second line."
         },
         {
           "id": "highlight",
@@ -133,7 +133,7 @@
     {
       "id": "banner-linkedin-profile",
       "title": "LinkedIn profile banner",
-      "description": "The background photo on a LinkedIn profile, 1584×396, for anyone at Massive. The logo over the two-line headline, centred, with a code window holding the geotargeting request from docs.joinmassive.com in the top-right corner behind them, a Claude Code terminal line in the bottom-right one (its mascot, crawling the internet with Massive), both fading in from the left, and an ASCII gradient in red on the left. Your profile photo covers the bottom-left, so only the gradient runs under it.",
+      "description": "The background photo on a LinkedIn profile, 1584×396, for anyone at Massive. The logo over the one-line headline, centred, a Claude Code terminal line in the top-right corner (its mascot, crawling the internet with Massive) and an OpenAI Codex one in the bottom-right (searching the web with Massive), both fading in from the left, and an ASCII gradient in red on the left. Your profile photo covers the bottom-left, so only the gradient runs under it.",
       "group": "massive",
       "category": "product",
       "template": null,
@@ -151,15 +151,15 @@
       "height": 396,
       "format": "other",
       "formats": null,
-      "updated": "2026-11-30T15:56:07.421Z",
+      "updated": "2026-11-30T16:26:26.315Z",
       "brief": null,
       "fields": [
         {
           "id": "headline",
           "label": "Headline",
           "type": "text",
-          "default": "Real-time web access\nfor",
-          "hint": "The white part of the headline, before the red words. A line break in it starts the second line; it shrinks to fit."
+          "default": "Real-time web access for",
+          "hint": "The white part of the headline, before the red words. It stays on one line and shrinks to fit; a line break in it starts a second line."
         },
         {
           "id": "highlight",
@@ -175,7 +175,7 @@
     {
       "id": "banner-x",
       "title": "X header",
-      "description": "The header on an X profile, 1500×500. The logo over the two-line headline, centred, with a code window holding the geotargeting request from docs.joinmassive.com in the top-right corner behind them, a Claude Code terminal line in the bottom-right one (its mascot, crawling the internet with Massive), both fading in from the left, and an ASCII gradient in red on the left. The profile photo covers the bottom-left, and X crops a little off the top and bottom, so only the gradient runs there.",
+      "description": "The header on an X profile, 1500×500. The logo over the one-line headline, centred, a Claude Code terminal line in the top-right corner (its mascot, crawling the internet with Massive) and an OpenAI Codex one in the bottom-right (searching the web with Massive), both fading in from the left, and an ASCII gradient in red on the left. The profile photo covers the bottom-left, and X crops a little off the top and bottom, so only the gradient runs there.",
       "group": "massive",
       "category": "product",
       "template": null,
@@ -193,15 +193,15 @@
       "height": 500,
       "format": "other",
       "formats": null,
-      "updated": "2026-11-30T15:56:07.421Z",
+      "updated": "2026-11-30T16:26:26.314Z",
       "brief": null,
       "fields": [
         {
           "id": "headline",
           "label": "Headline",
           "type": "text",
-          "default": "Real-time web access\nfor",
-          "hint": "The white part of the headline, before the red words. A line break in it starts the second line; it shrinks to fit."
+          "default": "Real-time web access for",
+          "hint": "The white part of the headline, before the red words. It stays on one line and shrinks to fit; a line break in it starts a second line."
         },
         {
           "id": "highlight",

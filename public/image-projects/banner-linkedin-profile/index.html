@@ -14,35 +14,30 @@
         height: 396px;
         --logo-w: 330px;
         --headline-size: 62px;
-        --headline-max: 860px;
+        --headline-max: 820px;
       }
     </style>
   </head>
   <body>
     <div id="canvas">
       <img class="m-bg-dark" src="../_brand/bg-dark.jpg" alt="" />
-      <div class="windows">
-        <div class="window">
-          <div class="bar">
-            <div class="dots"><i></i><i></i><i></i></div>
-            <div class="tabs"><span class="on">HTTPS</span><span>HTTP</span><span>SOCKS5</span></div>
-          </div>
-<pre><code>curl <span class="f">-x</span> <span class="u">https://network.joinmassive.com:65535</span> \
-     <span class="f">-U</span> <span class="s">'{PROXY_USERNAME}-country-US:{API_KEY}'</span> \
-     <span class="u">https://cloudflare.com/cdn-cgi/trace</span></code></pre>
+      <div class="prompt claude">
+        <img class="pet" src="../_social-kit/claude-pet.svg" alt="" />
+        <div class="term">
+          <code class="status"><img class="spinner" src="../_social-kit/claude-spinner.svg" alt="" />Crawling the internet with Massive…</code>
+          <code class="hint">esc to interrupt</code>
         </div>
-        <div class="prompt">
-          <img class="pet" src="../_social-kit/claude-pet.svg" alt="" />
-          <div class="term">
-            <code class="status"><img class="spinner" src="../_social-kit/claude-spinner.svg" alt="" />Crawling the internet with Massive…</code>
-            <code class="hint">esc to interrupt</code>
-          </div>
+      </div>
+      <div class="prompt codex">
+        <code class="mark">&gt;_</code>
+        <div class="term">
+          <code class="status"><span>•</span>Searching the web with Massive…</code>
+          <code class="hint">(12s • esc to interrupt)</code>
         </div>
       </div>
       <div class="lockup">
         <img class="logo" src="../_brand/logo-massive.svg" alt="Massive" />
-        <h1 class="headline"><span class="line"><span data-field="headline">Real-time web access
-for</span> <span class="accent" data-field="highlight">your AI</span></span></h1>
+        <h1 class="headline"><span class="line"><span data-field="headline">Real-time web access for</span> <span class="accent" data-field="highlight">your AI</span></span></h1>
       </div>
     </div>
     <script src="../_social-kit/banner.js"></script>

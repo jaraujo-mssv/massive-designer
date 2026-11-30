@@ -1,4 +1,11 @@
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ImgHTMLAttributes,
+  type MouseEvent as ReactMouseEvent,
+} from "react";
 import { Link, useSearchParams } from "react-router";
 import { DownloadSimple, LinkedinLogo, ListBullets, XLogo, type Icon } from "@phosphor-icons/react";
 import { SidebarLayout } from "@/shared/components/SidebarLayout";
@@ -19,6 +26,44 @@ const renderUrl = (id: string, query = "") => `/api/render/${id}.jpg${query ? `?
 const downloadUrl = (id: string, query = "") => renderUrl(id, [query, "scale=1", "download=1"].filter(Boolean).join("&"));
 const avatarSrc = (avatar: KitAvatar) => renderUrl(AVATAR_ID, avatarQuery(avatar));
 const thumbUrl = (id: string) => `/image-projects/${id}/thumb.jpg`;
+
+/**
+ * Renders are fetched past the browser's copy: the render API lets a browser keep a JPG for a day, but the same link
+ * renders the design as it is now, so after a deploy a kept copy is out of date. "no-cache" asks the server every
+ * time (its own cache makes that cheap) and puts the answer back in the browser's cache, so a link to the same render
+ * opened afterwards is current too.
+ */
+const fetchRender = (href: string) => fetch(href, { cache: "no-cache" });
+
+/** A render as an object URL, fetched fresh; the plain link if the fetch fails. */
+function useFreshSrc(href: string): string | undefined {
+  const [src, setSrc] = useState<string>();
+  useEffect(() => {
+    let cancelled = false;
+    let url: string | undefined;
+    setSrc(undefined);
+    fetchRender(href)
+      .then((response) => (response.ok ? response.blob() : Promise.reject(new Error(String(response.status)))))
+      .then((blob) => {
+        if (cancelled) return;
+        url = URL.createObjectURL(blob);
+        setSrc(url);
+      })
+      .catch(() => {
+        if (!cancelled) setSrc(href);
+      });
+    return () => {
+      cancelled = true;
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [href]);
+  return src;
+}
+
+/** An <img> of a render, fetched fresh. */
+function RenderImg({ src, ...props }: Omit<ImgHTMLAttributes<HTMLImageElement>, "src"> & { src: string }) {
+  return <img {...props} src={useFreshSrc(src)} />;
+}
 
 /** The avatar on the company Page and X previews: the dark one (the personal profile shows Jason's photo). */
 const PREVIEW_AVATAR = AVATARS[0];
@@ -45,7 +90,7 @@ function SectionTitle({ platforms, children }: { platforms: Platform[]; children
 async function saveAs(event: ReactMouseEvent<HTMLAnchorElement>, href: string, fileName: string) {
   event.preventDefault();
   try {
-    const response = await fetch(href);
+    const response = await fetchRender(href);
     if (!response.ok) throw new Error(String(response.status));
     const url = URL.createObjectURL(await response.blob());
     const link = document.createElement("a");
@@ -96,7 +141,7 @@ function ProfilePreview({ banner }: { banner: KitBanner }) {
     <div className="overflow-hidden rounded-lg border border-border-subtle bg-surface">
       <div className="relative" style={{ containerType: "inline-size" }}>
         <a href={renderUrl(banner.id)} target="_blank" rel="noreferrer" title="Open the banner full size" className="block">
-          <img
+          <RenderImg
             src={renderUrl(banner.id)}
             alt={banner.name}
             width={width}
@@ -118,7 +163,7 @@ function ProfilePreview({ banner }: { banner: KitBanner }) {
             </span>
           </Link>
         ) : (
-          <img
+          <RenderImg
             src={avatarSrc(PREVIEW_AVATAR)}
             alt=""
             className="absolute aspect-square bg-surface-2 object-cover"
@@ -162,7 +207,7 @@ function AvatarCard({ avatar }: { avatar: KitAvatar }) {
   return (
     <figure className="space-y-2 rounded-lg border border-border-subtle bg-surface p-2">
       <a href={avatarSrc(avatar)} target="_blank" rel="noreferrer" title="Open it full size" className="relative block">
-        <img
+        <RenderImg
           src={avatarSrc(avatar)}
           alt={`Massive avatar, ${avatar.name.toLowerCase()}`}
           width={AVATAR_SIZE}

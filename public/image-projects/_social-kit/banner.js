@@ -2,6 +2,8 @@
 // - keeps each line of the headline from wrapping (lines break only where the headline field has a line break): it
 //   starts the headline at --headline-size and shrinks it until its longest line fits --headline-max (both set on
 //   #canvas in banner.css), so an edited headline gets smaller instead of wrapping;
+// - scales the two windows alike, each from its corner, until they fill the height between the insets but for
+//   --windows-gap, or up to --windows-max-scale;
 // - draws the ASCII gradient on the left, into a <canvas class="ascii"> it adds behind everything but the background.
 
 // The gradient is the Minimal themes' texture (src/shared/canvas/AsciiTexture.tsx) turned on its side: characters on a
@@ -80,6 +82,15 @@ function drawAscii(canvas, styles) {
   ctx.globalAlpha = 1;
 }
 
+function fitWindows(canvas, styles) {
+  const area = canvas.querySelector(".windows");
+  // offsetHeight is the layout height, before any scale.
+  const natural = area.querySelector(".window").offsetHeight + area.querySelector(".prompt").offsetHeight;
+  const gap = parseFloat(styles.getPropertyValue("--windows-gap"));
+  const max = parseFloat(styles.getPropertyValue("--windows-max-scale"));
+  canvas.style.setProperty("--windows-scale", String(Math.min(max, (area.clientHeight - gap) / natural)));
+}
+
 window.onFields = async () => {
   const canvas = document.getElementById("canvas");
   const headline = canvas.querySelector(".headline");
@@ -95,5 +106,6 @@ window.onFields = async () => {
   }
   // The texture's weight isn't on the page as text, so fonts.ready doesn't wait for it.
   await document.fonts.load(`${WEIGHT} 20px Outfit`);
+  fitWindows(canvas, styles);
   drawAscii(canvas, styles);
 };

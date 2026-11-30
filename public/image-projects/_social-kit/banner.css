@@ -3,7 +3,8 @@
  * One look at three sizes: the logo over a two-line headline, centred on the canvas both ways; behind them, a code
  * window in the top-right corner, as tall as its code (the geotargeting example from
  * docs.joinmassive.com/residential/geotargeting, in each page), and a prompt box in the bottom-right one, Claude Code's
- * mascot crawling with Massive; and an ASCII gradient on the left (banner.js draws it).
+ * mascot crawling with Massive, the pair scaled to fill the height (banner.js); and an ASCII gradient on the left
+ * (banner.js draws it).
  * Each page sets the sizes below on #canvas. The profile photo (or company logo) covers the bottom-left on every
  * platform, so only the texture runs under it.
  */
@@ -17,6 +18,8 @@
   --ascii-cell: 18px; /* a character cell's width */
   --win-w: 520px;
   --win-inset: 32px; /* both windows' distance from their corner's edges */
+  --windows-gap: 12px; /* between the two: banner.js scales both windows alike until they fill the height but this, */
+  --windows-max-scale: 1.2; /* or until this, so on a tall canvas they stay clear of the headline */
   --win-radius: 20px;
   --win-pad: 28px;
   --win-head: 60px; /* the window's header: dots and tabs */
@@ -78,7 +81,7 @@
   inset: var(--win-inset);
 }
 /* Both windows' look. A solid rgba fill: backdrop-filter doesn't come through the export. Each fades in from the
-   left, 10% to full, so it sits back behind the headline. */
+   left, 20% to full, so it sits back behind the headline. */
 .window,
 .prompt {
   position: absolute;
@@ -86,14 +89,16 @@
   border: 1px solid var(--m-border);
   border-radius: var(--win-radius);
   background: rgba(18, 17, 23, 0.85);
-  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.1), #000);
-  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.1), #000);
+  transform: scale(var(--windows-scale, 1)); /* set by banner.js */
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.2), #000);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.2), #000);
 }
 
 /* The code window, as on joinmassive.com: its window dots and syntax colours follow the layout mockup and the old
    banner (green hosts and URLs, an amber flag, a grey key), so they're the one place a second hue is allowed. */
 .window {
   top: 0;
+  transform-origin: top right;
   width: var(--win-w); /* as tall as its code */
   overflow: hidden;
 }
@@ -167,6 +172,7 @@
    its orange (claude-spinner.svg is the ✻) and the dim hint under it. Terminal text, so mono, in <code>. */
 .prompt {
   bottom: 0;
+  transform-origin: bottom right;
   display: flex;
   align-items: center;
   gap: 16px;

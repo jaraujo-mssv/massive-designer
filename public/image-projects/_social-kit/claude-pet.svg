@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1 0 16 10" width="32" height="20" shape-rendering="crispEdges" fill="#d77757">
+  <!-- Claude Code's mascot, from the block characters on its welcome screen. Each pixel is a quarter of a character
+       cell, so twice as tall as wide: the body, its eyes, its arms, then four legs. -->
+  <rect x="3" y="0" width="12" height="2" />
+  <rect x="3" y="2" width="2" height="2" />
+  <rect x="6" y="2" width="6" height="2" />
+  <rect x="13" y="2" width="2" height="2" />
+  <rect x="1" y="4" width="16" height="2" />
+  <rect x="3" y="6" width="12" height="2" />
+  <rect x="4" y="8" width="1" height="2" />
+  <rect x="6" y="8" width="1" height="2" />
+  <rect x="11" y="8" width="1" height="2" />
+  <rect x="13" y="8" width="1" height="2" />
+</svg>

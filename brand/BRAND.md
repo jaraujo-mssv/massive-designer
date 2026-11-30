@@ -85,7 +85,10 @@ Keep the soft orange as faint as it is; `#ffe9dc` was too much.
 | Landscape, YouTube video | 1920×1080 | image `--format=landscape`, video |
 | Open Graph / link preview | 1200×630 | image |
 | YouTube thumbnail | 1280×720 | image |
-| LinkedIn company cover | 1128×191 | image |
+| LinkedIn company cover | 1512×256 (LinkedIn's current spec; older 1128×191 is the same shape) | image |
+| LinkedIn profile background | 1584×396 | image |
+| X header | 1500×500 | image |
+| Profile photo, Page logo (LinkedIn, X) | 400×400 | image |
 | LinkedIn GIF | see the `massive-gif` skill (size budget) | GIF |
 | Print | A4, A5, A3, letter, or mm | print |
 | Roll-up banner | 850×2000 mm (856×2006 with bleed) | banners |

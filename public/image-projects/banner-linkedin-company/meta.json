@@ -1,0 +1,36 @@
+{
+  "id": "banner-linkedin-company",
+  "title": "LinkedIn company cover",
+  "description": "The cover on the Massive LinkedIn company page, 1512×256, the size in LinkedIn’s Page image specs. The logo over the two-line headline, centred, with a code window holding the geotargeting request from docs.joinmassive.com in the top-right corner behind them, a Claude Code terminal line in the bottom-right one (its mascot, crawling the internet with Massive), both fading in from the left, and an ASCII gradient in red on the left. The company logo covers the bottom-left, so only the gradient runs under it.",
+  "group": "massive",
+  "category": "product",
+  "template": null,
+  "series": "Social media kit",
+  "status": "draft",
+  "tags": [
+    "linkedin",
+    "banner",
+    "cover",
+    "company",
+    "social-media-kit"
+  ],
+  "source": null,
+  "width": 1512,
+  "height": 256,
+  "fields": [
+    {
+      "id": "headline",
+      "label": "Headline",
+      "type": "text",
+      "default": "Real-time web access\nfor",
+      "hint": "The white part of the headline, before the red words. A line break in it starts the second line; it shrinks to fit."
+    },
+    {
+      "id": "highlight",
+      "label": "Highlight",
+      "type": "text",
+      "default": "your AI",
+      "hint": "The red words that end the headline. One to three words."
+    }
+  ]
+}

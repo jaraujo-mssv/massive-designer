@@ -1,0 +1,40 @@
+{
+  "id": "avatar-massive",
+  "title": "Massive avatar",
+  "description": "The Massive mark as a profile photo, 400×400: for a LinkedIn profile or company page logo, or an X avatar. Dark (the gradient mark on near-black) or light (the gradient mark on soft orange). Platforms crop it to a circle, so the mark sits well inside one.",
+  "group": "massive",
+  "category": "product",
+  "template": null,
+  "series": "Social media kit",
+  "status": "draft",
+  "tags": [
+    "avatar",
+    "profile",
+    "logo",
+    "linkedin",
+    "x",
+    "social-media-kit"
+  ],
+  "source": null,
+  "width": 400,
+  "height": 400,
+  "fields": [
+    {
+      "id": "ground",
+      "label": "Ground",
+      "type": "select",
+      "default": "dark",
+      "hint": "Dark is the default; light for light pages.",
+      "options": [
+        {
+          "value": "dark",
+          "label": "Dark"
+        },
+        {
+          "value": "light",
+          "label": "Light"
+        }
+      ]
+    }
+  ]
+}

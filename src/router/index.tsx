@@ -16,6 +16,7 @@ const MarketMapLegacyApp = lazy(() => import('@/tools/market-map-legacy/app/App'
 const MerchApp = lazy(() => import('@/tools/merch/app/App'))
 const PartnershipPostApp = lazy(() => import('@/tools/partnership-post/app/App'))
 const SocialMediaApp = lazy(() => import('@/tools/social-media/app/App'))
+const SocialMediaKitApp = lazy(() => import('@/tools/social-media-kit/app/App'))
 const TeamPhotoApp = lazy(() => import('@/tools/team-photo/app/App'))
 const TopListApp = lazy(() => import('@/tools/top-list/app/App'))
 const TopListLegacyApp = lazy(() => import('@/tools/top-list-legacy/app/App'))
@@ -182,6 +183,14 @@ export const router = createBrowserRouter([
     element: (
       <ToolLayout themeClass="tool-social-media">
         <SocialMediaApp />
+      </ToolLayout>
+    ),
+  },
+  {
+    path: '/social-media-kit',
+    element: (
+      <ToolLayout themeClass="tool-social-media-kit">
+        <SocialMediaKitApp />
       </ToolLayout>
     ),
   },

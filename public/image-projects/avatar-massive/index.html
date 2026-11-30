@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=400, height=400" />
+    <title>Massive avatar</title>
+    <link rel="stylesheet" href="../_brand/massive.css" />
+    <style>
+      /* The Massive mark as a profile photo, 400×400 (LinkedIn's and X's recommended size), part of the social media
+         kit on /social-media-kit. Flat grounds, no texture: it shows at 40 to 150 px. LinkedIn and X crop it to a
+         circle (a LinkedIn company logo stays square), so the mark sits well inside the inscribed circle. It's
+         bottom-heavy, so it's lifted a little above the true centre to look centred. */
+      #canvas {
+        width: 400px;
+        height: 400px;
+      }
+      #canvas[data-ground="light"] {
+        background: #fff7f2;
+      }
+      .mark {
+        position: absolute;
+        left: 50%;
+        top: 48.5%;
+        width: 62%;
+        height: auto;
+        transform: translate(-50%, -50%);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas" data-ground="dark">
+      <img class="mark" src="../_brand/icon-massive.svg" alt="Massive" />
+    </div>
+    <script>
+      window.onFields = (values) => {
+        document.getElementById("canvas").dataset.ground = values.ground;
+      };
+    </script>
+    <script src="../_lib/image-kit.js"></script>
+  </body>
+</html>

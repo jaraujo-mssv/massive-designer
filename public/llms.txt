@@ -463,6 +463,9 @@ Finished designs, which can also be re-rendered with changes. Each link lists th
 - Know someone? Refer them (`hiring-referral`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=hiring-referral
 - Launch announcement (`product-launch`, 1080×1350): https://massive-designer.up.railway.app/api/images?id=product-launch
 - LeadDev 2026: engineering leadership (`content-leaddev-stats`, 1080×1350): https://massive-designer.up.railway.app/api/images?id=content-leaddev-stats
+- LinkedIn company cover (`banner-linkedin-company`, 1512×256): https://massive-designer.up.railway.app/api/images?id=banner-linkedin-company
+- LinkedIn profile banner (`banner-linkedin-profile`, 1584×396): https://massive-designer.up.railway.app/api/images?id=banner-linkedin-profile
+- Massive avatar (`avatar-massive`, 400×400): https://massive-designer.up.railway.app/api/images?id=avatar-massive
 - One repo that connects to all my other repos (`content-hub-repo`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-hub-repo
 - Pull requests merged per week (`code-reviews-prs-merged-square`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=code-reviews-prs-merged-square
 - Sent back to a building (`content-sent-back-to-a-building`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-sent-back-to-a-building
@@ -479,3 +482,4 @@ Finished designs, which can also be re-rendered with changes. Each link lists th
 - Welcome to Massive: Yunna Maksymova (`welcome-yunna`, 1080×1350): https://massive-designer.up.railway.app/api/images?id=welcome-yunna
 - What does consent look like? (`content-consent-still`, 1080×1350): https://massive-designer.up.railway.app/api/images?id=content-consent-still
 - Why AEO is the new SEO (`content-aeo-still`, 1080×1350): https://massive-designer.up.railway.app/api/images?id=content-aeo-still
+- X header (`banner-x`, 1500×500): https://massive-designer.up.railway.app/api/images?id=banner-x

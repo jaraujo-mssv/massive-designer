@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1584, height=396" />
+    <title>LinkedIn profile banner</title>
+    <link rel="stylesheet" href="../_brand/massive.css" />
+    <link rel="stylesheet" href="../_social-kit/banner.css" />
+    <style>
+      /* A LinkedIn profile background (4:1). The profile photo overlaps the bottom-left, up to about x 350 from
+         y 200 down, so the headline's width is capped to start right of it. */
+      #canvas {
+        width: 1584px;
+        height: 396px;
+        --logo-w: 290px;
+        --headline-size: 62px;
+        --headline-max: 860px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas">
+      <img class="m-bg-dark" src="../_brand/bg-dark.jpg" alt="" />
+      <div class="windows">
+        <div class="window">
+          <div class="bar">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="tabs"><span class="on">HTTPS</span><span>HTTP</span><span>SOCKS5</span></div>
+          </div>
+<pre><code>curl <span class="f">-x</span> <span class="u">https://network.joinmassive.com:65535</span> \
+     <span class="f">-U</span> <span class="s">'{PROXY_USERNAME}-country-US:{API_KEY}'</span> \
+     <span class="u">https://cloudflare.com/cdn-cgi/trace</span></code></pre>
+        </div>
+        <div class="prompt">
+          <img class="pet" src="../_social-kit/claude-pet.svg" alt="" />
+          <div class="term">
+            <code class="status"><img class="spinner" src="../_social-kit/claude-spinner.svg" alt="" />Crawling the internet with Massive…</code>
+            <code class="hint">esc to interrupt</code>
+          </div>
+        </div>
+      </div>
+      <div class="lockup">
+        <img class="logo" src="../_brand/logo-massive.svg" alt="Massive" />
+        <h1 class="headline"><span class="line"><span data-field="headline">Real-time web access
+for</span> <span class="accent" data-field="highlight">your AI</span></span></h1>
+      </div>
+    </div>
+    <script src="../_social-kit/banner.js"></script>
+    <script src="../_lib/image-kit.js"></script>
+  </body>
+</html>

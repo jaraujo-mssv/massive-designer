@@ -1,0 +1,202 @@
+/*
+ * The social media kit banners (LinkedIn profile, LinkedIn company cover, X header), shown on /social-media-kit.
+ * One look at three sizes: the logo over a two-line headline, centred on the canvas both ways; behind them, a code
+ * window in the top-right corner, as tall as its code (the geotargeting example from
+ * docs.joinmassive.com/residential/geotargeting, in each page), and a prompt box in the bottom-right one, Claude Code's
+ * mascot crawling with Massive; and an ASCII gradient on the left (banner.js draws it).
+ * Each page sets the sizes below on #canvas. The profile photo (or company logo) covers the bottom-left on every
+ * platform, so only the texture runs under it.
+ */
+#canvas {
+  /* Set by each page: */
+  --logo-w: 280px; /* the wordmark's width */
+  --headline-size: 76px; /* its largest size: banner.js shrinks it until its longest line fits --headline-max */
+  --headline-max: 1080px;
+  /* The same on every banner: */
+  --ascii-reach: 0.34; /* how far in from the left edge the gradient fades out, as a share of the width */
+  --ascii-cell: 18px; /* a character cell's width */
+  --win-w: 520px;
+  --win-inset: 32px; /* both windows' distance from their corner's edges */
+  --win-radius: 20px;
+  --win-pad: 28px;
+  --win-head: 60px; /* the window's header: dots and tabs */
+  --code-pad-y: 23px; /* above and below the code */
+  --prompt-pad-y: 14px; /* above and below the prompt box's text */
+  --tab-size: 14px;
+  --dot: 11px;
+  --code-size: 15px;
+}
+
+/* The logo over the headline, the pair centred on the canvas both ways, in front of the window. */
+.lockup {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--headline-size) * 0.5);
+}
+.logo {
+  display: block;
+  width: var(--logo-w);
+  height: auto;
+}
+
+.headline {
+  margin: 0;
+  text-align: center;
+  white-space: nowrap;
+  font-size: var(--headline-size);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--m-cream);
+}
+/* Measured by banner.js: an inline-block with nowrap is as wide as its text. */
+.headline .line {
+  display: inline-block;
+}
+.headline .accent {
+  color: var(--m-red);
+}
+
+/* The ASCII gradient, under everything but the background. banner.js sizes and draws it. */
+.ascii {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+/* The windows' area, inset from the canvas's edges: the code window in its top-right corner, the prompt box in its
+   bottom-right one. */
+.windows {
+  position: absolute;
+  inset: var(--win-inset);
+}
+/* Both windows' look. A solid rgba fill: backdrop-filter doesn't come through the export. Each fades in from the
+   left, 10% to full, so it sits back behind the headline. */
+.window,
+.prompt {
+  position: absolute;
+  right: 0;
+  border: 1px solid var(--m-border);
+  border-radius: var(--win-radius);
+  background: rgba(18, 17, 23, 0.85);
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.1), #000);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.1), #000);
+}
+
+/* The code window, as on joinmassive.com: its window dots and syntax colours follow the layout mockup and the old
+   banner (green hosts and URLs, an amber flag, a grey key), so they're the one place a second hue is allowed. */
+.window {
+  top: 0;
+  width: var(--win-w); /* as tall as its code */
+  overflow: hidden;
+}
+.window .bar {
+  display: flex;
+  align-items: center;
+  height: var(--win-head);
+  padding: 0 var(--win-pad);
+  border-bottom: 1px solid rgba(250, 244, 236, 0.06);
+}
+.window .dots {
+  display: flex;
+  gap: calc(var(--dot) * 0.7);
+}
+.window .dots i {
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: #c8352f;
+}
+.window .dots i:nth-child(2) {
+  background: #b8901f;
+}
+.window .dots i:nth-child(3) {
+  background: #1f9e6e;
+}
+.window .tabs {
+  display: flex;
+  align-self: stretch;
+  gap: calc(var(--tab-size) * 1.8);
+  margin-left: auto;
+  font-size: var(--tab-size);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--m-cream-dim);
+}
+.window .tabs span {
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid transparent;
+}
+.window .tabs .on {
+  color: var(--m-cream);
+  border-bottom-color: var(--m-red);
+}
+.window pre {
+  margin: 0;
+  padding: var(--code-pad-y) var(--win-pad); /* right under the tabs, and the same space under the last line */
+  font-family: var(--m-mono);
+  font-size: var(--code-size);
+  line-height: 1.55;
+  color: var(--m-cream-mid);
+}
+.window pre .c {
+  color: rgba(250, 244, 236, 0.4);
+}
+/* Hosts and URLs */
+.window pre .u {
+  color: #19cda6;
+}
+/* Flags */
+.window pre .f {
+  color: #fbc844;
+}
+/* Quoted strings */
+.window pre .s {
+  color: #c9c7d3;
+}
+
+/* The prompt box, as Claude Code's terminal shows it at work: its mascot (claude-pet.svg), then the spinner line in
+   its orange (claude-spinner.svg is the ✻) and the dim hint under it. Terminal text, so mono, in <code>. */
+.prompt {
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: var(--prompt-pad-y) 24px var(--prompt-pad-y) 20px;
+}
+.prompt .pet {
+  display: block;
+  width: 52px;
+  height: auto;
+}
+.prompt .term {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--m-mono);
+  font-size: var(--code-size);
+  line-height: 1.55;
+  white-space: nowrap;
+}
+.prompt .status {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  color: #d77757;
+}
+.prompt .spinner {
+  display: block;
+  width: 0.95em;
+  height: 0.95em;
+}
+.prompt .hint {
+  padding-left: 1.55em; /* under the text, past the spinner */
+  color: rgba(250, 244, 236, 0.4);
+}

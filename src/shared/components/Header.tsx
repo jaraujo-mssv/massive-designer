@@ -4,6 +4,7 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from 
 import {
   DotsNine,
   Handshake,
+  IdentificationCard,
   ImageSquare,
   Images,
   List,
@@ -42,6 +43,7 @@ const tools: Tool[] = [
   { label: 'Images', blurb: 'Post images and templates, by link or by hand', route: '/images', icon: Images, group: 'other' },
   { label: 'Gemini', blurb: 'Several Gemini chats at once, with the brand kit to paste', route: '/gemini', icon: Sparkle, group: 'other' },
   { label: 'Merch', blurb: 'Buttons, stickers, tees and the rest, print-ready', route: '/merch', icon: TShirt, group: 'other' },
+  { label: 'Social Media Kit', blurb: 'LinkedIn and X banners, sized to upload', route: '/social-media-kit', icon: IdentificationCard, group: 'other' },
   { label: 'Team Photo', blurb: "The team's faces on pastel grounds", route: '/team-photo', icon: UsersThree, group: 'other' },
   { label: 'Content', blurb: 'Campaign docs: scripts, briefs and shotlists', route: '/content', icon: Notebook, group: 'other', localOnly: true },
   { label: 'Logo Encoder', blurb: "Any image as a square PNG data URL, for a sheet's logo column", route: '/logo-encoder', icon: ImageSquare, group: 'other' },

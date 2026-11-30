@@ -43,6 +43,178 @@
   ],
   "projects": [
     {
+      "id": "avatar-massive",
+      "title": "Massive avatar",
+      "description": "The Massive mark as a profile photo, 400×400: for a LinkedIn profile or company page logo, or an X avatar. Dark (the gradient mark on near-black) or light (the gradient mark on soft orange). Platforms crop it to a circle, so the mark sits well inside one.",
+      "group": "massive",
+      "category": "product",
+      "template": null,
+      "series": "Social media kit",
+      "status": "draft",
+      "tags": [
+        "avatar",
+        "profile",
+        "logo",
+        "linkedin",
+        "x",
+        "social-media-kit"
+      ],
+      "source": null,
+      "width": 400,
+      "height": 400,
+      "format": "square",
+      "formats": null,
+      "updated": "2026-11-30T13:23:13.958Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "ground",
+          "label": "Ground",
+          "type": "select",
+          "default": "dark",
+          "hint": "Dark is the default; light for light pages.",
+          "options": [
+            {
+              "value": "dark",
+              "label": "Dark"
+            },
+            {
+              "value": "light",
+              "label": "Light"
+            }
+          ]
+        }
+      ],
+      "path": "/image-projects/avatar-massive/index.html",
+      "thumb": "/image-projects/avatar-massive/thumb.jpg"
+    },
+    {
+      "id": "banner-linkedin-company",
+      "title": "LinkedIn company cover",
+      "description": "The cover on the Massive LinkedIn company page, 1512×256, the size in LinkedIn’s Page image specs. The logo over the two-line headline, centred, with a code window holding the geotargeting request from docs.joinmassive.com in the top-right corner behind them, a Claude Code terminal line in the bottom-right one (its mascot, crawling the internet with Massive), both fading in from the left, and an ASCII gradient in red on the left. The company logo covers the bottom-left, so only the gradient runs under it.",
+      "group": "massive",
+      "category": "product",
+      "template": null,
+      "series": "Social media kit",
+      "status": "draft",
+      "tags": [
+        "linkedin",
+        "banner",
+        "cover",
+        "company",
+        "social-media-kit"
+      ],
+      "source": null,
+      "width": 1512,
+      "height": 256,
+      "format": "other",
+      "formats": null,
+      "updated": "2026-11-30T15:56:07.422Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "headline",
+          "label": "Headline",
+          "type": "text",
+          "default": "Real-time web access\nfor",
+          "hint": "The white part of the headline, before the red words. A line break in it starts the second line; it shrinks to fit."
+        },
+        {
+          "id": "highlight",
+          "label": "Highlight",
+          "type": "text",
+          "default": "your AI",
+          "hint": "The red words that end the headline. One to three words."
+        }
+      ],
+      "path": "/image-projects/banner-linkedin-company/index.html",
+      "thumb": "/image-projects/banner-linkedin-company/thumb.jpg"
+    },
+    {
+      "id": "banner-linkedin-profile",
+      "title": "LinkedIn profile banner",
+      "description": "The background photo on a LinkedIn profile, 1584×396, for anyone at Massive. The logo over the two-line headline, centred, with a code window holding the geotargeting request from docs.joinmassive.com in the top-right corner behind them, a Claude Code terminal line in the bottom-right one (its mascot, crawling the internet with Massive), both fading in from the left, and an ASCII gradient in red on the left. Your profile photo covers the bottom-left, so only the gradient runs under it.",
+      "group": "massive",
+      "category": "product",
+      "template": null,
+      "series": "Social media kit",
+      "status": "draft",
+      "tags": [
+        "linkedin",
+        "banner",
+        "cover",
+        "profile",
+        "social-media-kit"
+      ],
+      "source": null,
+      "width": 1584,
+      "height": 396,
+      "format": "other",
+      "formats": null,
+      "updated": "2026-11-30T15:56:07.421Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "headline",
+          "label": "Headline",
+          "type": "text",
+          "default": "Real-time web access\nfor",
+          "hint": "The white part of the headline, before the red words. A line break in it starts the second line; it shrinks to fit."
+        },
+        {
+          "id": "highlight",
+          "label": "Highlight",
+          "type": "text",
+          "default": "your AI",
+          "hint": "The red words that end the headline. One to three words."
+        }
+      ],
+      "path": "/image-projects/banner-linkedin-profile/index.html",
+      "thumb": "/image-projects/banner-linkedin-profile/thumb.jpg"
+    },
+    {
+      "id": "banner-x",
+      "title": "X header",
+      "description": "The header on an X profile, 1500×500. The logo over the two-line headline, centred, with a code window holding the geotargeting request from docs.joinmassive.com in the top-right corner behind them, a Claude Code terminal line in the bottom-right one (its mascot, crawling the internet with Massive), both fading in from the left, and an ASCII gradient in red on the left. The profile photo covers the bottom-left, and X crops a little off the top and bottom, so only the gradient runs there.",
+      "group": "massive",
+      "category": "product",
+      "template": null,
+      "series": "Social media kit",
+      "status": "draft",
+      "tags": [
+        "x",
+        "twitter",
+        "banner",
+        "header",
+        "social-media-kit"
+      ],
+      "source": null,
+      "width": 1500,
+      "height": 500,
+      "format": "other",
+      "formats": null,
+      "updated": "2026-11-30T15:56:07.421Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "headline",
+          "label": "Headline",
+          "type": "text",
+          "default": "Real-time web access\nfor",
+          "hint": "The white part of the headline, before the red words. A line break in it starts the second line; it shrinks to fit."
+        },
+        {
+          "id": "highlight",
+          "label": "Highlight",
+          "type": "text",
+          "default": "your AI",
+          "hint": "The red words that end the headline. One to three words."
+        }
+      ],
+      "path": "/image-projects/banner-x/index.html",
+      "thumb": "/image-projects/banner-x/thumb.jpg"
+    },
+    {
       "id": "blog-banner",
       "title": "Blog banner (template)",
       "description": "The joinmassive.com blog post banner (Sanity's Banner field), 1376×768: a photo with a dark wash from the left, the Massive logo and the headline in red-light. Use Strong wash for a bright photo. The photo recipe is in assets/photo-prompt.txt.",

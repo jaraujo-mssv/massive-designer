@@ -1,7 +1,16 @@
-import { Fragment, useState } from 'react'
-import { Link, matchPath, useLocation, useMatch } from 'react-router'
+import { useState } from 'react'
+import { Link, matchPath, useLocation } from 'react-router'
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/shared/components/ui/sheet'
 import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from '@/shared/components/ui/dropdown-menu'
+import {
+  CaretDown,
   DotsNine,
   Handshake,
   IdentificationCard,
@@ -20,94 +29,135 @@ import {
   type Icon,
 } from '@phosphor-icons/react'
 
-// Order is the nav order. `group` splits the nav with a divider: the
-// sheet-driven canvas tools first, then the rest. Deprecated tools stay
-// routable by direct URL but are hidden from the nav. Local-only tools are
-// listed on the dev server only (they aren't in the deployed build at all).
+// The tool switcher's groups, in menu order.
+const groups = [
+  { id: 'sheet', label: 'From a spreadsheet' },
+  { id: 'posts', label: 'Posts and profiles' },
+  { id: 'video-print', label: 'Video and print' },
+  { id: 'utilities', label: 'Utilities' },
+] as const
+
+type ToolGroup = (typeof groups)[number]['id']
+
+// Listed by group, in `groups` order: the switcher shows each group's tools in
+// this order, and the home page and the 404 show the whole list in it.
+// Deprecated tools stay routable by direct URL but are hidden from the nav.
+// Local-only tools are listed on the dev server only (they aren't in the
+// deployed build at all).
 export interface Tool {
   label: string
-  /** What it's for, in one line: the home page and the 404 list the tools with it. */
+  /** What it's for, in one line: the switcher, the home page and the 404 list the tools with it. */
   blurb: string
   route: string
   icon: Icon
-  group: string
+  group: ToolGroup
   deprecated?: boolean
   localOnly?: boolean
 }
 
 const tools: Tool[] = [
-  { label: 'Market Map', blurb: 'A spreadsheet of companies as a branded market map', route: '/market-map', icon: SquaresFour, group: 'canvas' },
-  { label: 'Top List', blurb: 'A spreadsheet of companies as a branded ranking', route: '/top-list', icon: Trophy, group: 'canvas' },
-  { label: 'Partnership Post', blurb: "A partnership post: Massive with a partner's logo", route: '/partnership-post', icon: Handshake, group: 'other' },
-  { label: 'Video', blurb: 'Videos and LinkedIn GIFs, from script to render', route: '/video', icon: VideoCamera, group: 'other', localOnly: true },
-  { label: 'Images', blurb: 'Post images and templates, by link or by hand', route: '/images', icon: Images, group: 'other' },
-  { label: 'Gemini', blurb: 'Several Gemini chats at once, with the brand kit to paste', route: '/gemini', icon: Sparkle, group: 'other' },
-  { label: 'Merch', blurb: 'Buttons, stickers, tees and the rest, print-ready', route: '/merch', icon: TShirt, group: 'other' },
-  { label: 'Social Media Kit', blurb: 'LinkedIn and X banners, sized to upload', route: '/social-media-kit', icon: IdentificationCard, group: 'other' },
-  { label: 'Team Photo', blurb: "The team's faces on pastel grounds", route: '/team-photo', icon: UsersThree, group: 'other' },
-  { label: 'Content', blurb: 'Campaign docs: scripts, briefs and shotlists', route: '/content', icon: Notebook, group: 'other', localOnly: true },
-  { label: 'Logo Encoder', blurb: "Any image as a square PNG data URL, for a sheet's logo column", route: '/logo-encoder', icon: ImageSquare, group: 'other' },
-  { label: 'Social Media', blurb: 'Social posts (deprecated)', route: '/social-media', icon: ShareNetwork, group: 'other', deprecated: true },
-  { label: 'Campaign Designer', blurb: 'Campaign images (deprecated)', route: '/campaign-designer', icon: Megaphone, group: 'other', deprecated: true },
-  { label: 'Dither', blurb: 'Dithered images (deprecated)', route: '/dither', icon: DotsNine, group: 'other', deprecated: true },
+  { label: 'Market Map', blurb: 'A spreadsheet of companies as a branded market map', route: '/market-map', icon: SquaresFour, group: 'sheet' },
+  { label: 'Top List', blurb: 'A spreadsheet of companies as a branded ranking', route: '/top-list', icon: Trophy, group: 'sheet' },
+  { label: 'Images', blurb: 'Post images and templates, by link or by hand', route: '/images', icon: Images, group: 'posts' },
+  { label: 'Partnership Post', blurb: "A partnership post: Massive with a partner's logo", route: '/partnership-post', icon: Handshake, group: 'posts' },
+  { label: 'Social Media Kit', blurb: 'LinkedIn and X banners, sized to upload', route: '/social-media-kit', icon: IdentificationCard, group: 'posts' },
+  { label: 'Team Photo', blurb: "The team's faces on pastel grounds", route: '/team-photo', icon: UsersThree, group: 'posts' },
+  { label: 'Video', blurb: 'Videos and LinkedIn GIFs, from script to render', route: '/video', icon: VideoCamera, group: 'video-print', localOnly: true },
+  { label: 'Merch', blurb: 'Buttons, stickers, tees and the rest, print-ready', route: '/merch', icon: TShirt, group: 'video-print' },
+  { label: 'Gemini', blurb: 'Several Gemini chats at once, with the brand kit to paste', route: '/gemini', icon: Sparkle, group: 'utilities' },
+  { label: 'Content', blurb: 'Campaign docs: scripts, briefs and shotlists', route: '/content', icon: Notebook, group: 'utilities', localOnly: true },
+  { label: 'Logo Encoder', blurb: "Any image as a square PNG data URL, for a sheet's logo column", route: '/logo-encoder', icon: ImageSquare, group: 'utilities' },
+  { label: 'Social Media', blurb: 'Social posts (deprecated)', route: '/social-media', icon: ShareNetwork, group: 'posts', deprecated: true },
+  { label: 'Campaign Designer', blurb: 'Campaign images (deprecated)', route: '/campaign-designer', icon: Megaphone, group: 'posts', deprecated: true },
+  { label: 'Dither', blurb: 'Dithered images (deprecated)', route: '/dither', icon: DotsNine, group: 'utilities', deprecated: true },
 ]
 
 export const visibleTools = tools.filter((t) => !t.deprecated && (!t.localOnly || import.meta.env.DEV))
 
-function NavLink({ to, label, icon: ToolIcon }: { to: string; label: string; icon: Icon }) {
-  const match = useMatch(to)
+const visibleGroups = groups
+  .map((g) => ({ ...g, tools: visibleTools.filter((t) => t.group === g.id) }))
+  .filter((g) => g.tools.length > 0)
+
+function useCurrentTool() {
+  const { pathname } = useLocation()
+  return visibleTools.find((t) => matchPath(t.route, pathname))
+}
+
+const groupLabel = 'text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-text-dim'
+
+/**
+ * Desktop: the current tool's name, which opens every tool by group, each with
+ * its blurb. One button in the header however many tools there are.
+ */
+function ToolSwitcher() {
+  const current = useCurrentTool()
+
   return (
-    <Link
-      to={to}
-      style={{
-        fontFamily: "'JetBrains Mono', monospace",
-        fontSize: '0.78rem',
-        fontWeight: match ? 600 : 400,
-        letterSpacing: '0.02em',
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: '0.4rem',
-        padding: '0.35rem 0.75rem',
-        borderRadius: '6px',
-        textDecoration: 'none',
-        transition: 'color 0.15s, background-color 0.15s',
-        color: match ? 'var(--red-light)' : 'var(--text-dim)',
-        backgroundColor: match ? 'rgba(215, 73, 57, 0.1)' : 'transparent',
-        border: match ? '1px solid rgba(215, 73, 57, 0.2)' : '1px solid transparent',
-      }}
-      onMouseEnter={(e) => {
-        if (!match) {
-          e.currentTarget.style.color = 'var(--text)'
-          e.currentTarget.style.backgroundColor = 'var(--surface-2)'
-        }
-      }}
-      onMouseLeave={(e) => {
-        if (!match) {
-          e.currentTarget.style.color = 'var(--text-dim)'
-          e.currentTarget.style.backgroundColor = 'transparent'
-        }
-      }}
-    >
-      <ToolIcon size={15} weight="fill" />
-      {label}
-    </Link>
+    <nav aria-label="Tools" className="hidden md:flex min-w-0">
+      <DropdownMenu modal={false}>
+        <DropdownMenuTrigger className="group/switcher inline-flex items-center gap-2 min-w-0 px-2.5 py-1.5 rounded-md font-body text-sm font-semibold text-text-primary outline-none transition-colors hover:bg-surface-2 data-[state=open]:bg-surface-2 focus-visible:ring-2 focus-visible:ring-ring/50">
+          {current && <current.icon size={16} weight="fill" className="shrink-0 text-brand-light" />}
+          <span className="truncate">{current?.label ?? 'Tools'}</span>
+          <CaretDown
+            size={12}
+            weight="bold"
+            className="shrink-0 text-text-dim transition-transform group-data-[state=open]/switcher:rotate-180"
+          />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent
+          align="start"
+          sideOffset={10}
+          className="w-[36rem] p-2 columns-2 gap-x-1 rounded-xl border-border-subtle font-body shadow-xl shadow-black/40"
+        >
+          {visibleGroups.map((g) => (
+            <DropdownMenuGroup key={g.id} className="break-inside-avoid pb-2">
+              <DropdownMenuLabel className={`px-2.5 pt-2 pb-1 ${groupLabel}`}>{g.label}</DropdownMenuLabel>
+              {g.tools.map((t) => {
+                const active = t === current
+                return (
+                  <DropdownMenuItem
+                    key={t.route}
+                    asChild
+                    className={`items-start gap-3 px-2.5 py-2 rounded-lg cursor-pointer ${
+                      active ? 'bg-brand/10 focus:bg-brand/15' : 'focus:bg-surface-2'
+                    }`}
+                  >
+                    <Link to={t.route} aria-current={active ? 'page' : undefined}>
+                      <t.icon weight="fill" className="size-[18px] shrink-0 mt-0.5 text-brand-light" />
+                      <span className="min-w-0">
+                        <span className={`block text-sm font-semibold ${active ? 'text-brand-light' : 'text-text-primary'}`}>
+                          {t.label}
+                        </span>
+                        <span className="block mt-0.5 text-[13px] leading-snug text-text-dim">
+                          {t.blurb}
+                          {t.localOnly && ' (dev server only)'}
+                        </span>
+                      </span>
+                    </Link>
+                  </DropdownMenuItem>
+                )
+              })}
+            </DropdownMenuGroup>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </nav>
   )
 }
 
 /**
  * Phones: the current tool's name and a menu button that opens the tool list,
- * instead of the nav row, which would wrap over several lines.
+ * by group, in a sheet.
  */
 function MobileNav() {
-  const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
-  const current = visibleTools.find((t) => matchPath(t.route, pathname))
+  const current = useCurrentTool()
 
   return (
     <div className="md:hidden flex flex-1 min-w-0 items-center justify-between gap-3">
       {current ? (
-        <span className="flex items-center gap-2 min-w-0 font-mono text-[0.78rem] font-semibold text-brand-light">
-          <current.icon size={15} weight="fill" className="shrink-0" />
+        <span className="flex items-center gap-2 min-w-0 text-sm font-semibold text-text-primary">
+          <current.icon size={16} weight="fill" className="shrink-0 text-brand-light" />
           <span className="truncate">{current.label}</span>
         </span>
       ) : (
@@ -123,31 +173,31 @@ function MobileNav() {
           </button>
         </SheetTrigger>
         <SheetContent side="right" className="w-72 gap-0 bg-surface border-border-subtle p-0">
-          <SheetTitle className="px-5 pt-5 pb-3 text-xs font-semibold text-text-dim uppercase tracking-widest font-mono">
-            Tools
-          </SheetTitle>
+          <SheetTitle className="px-5 pt-5 pb-1 text-lg font-bold text-text-primary">Tools</SheetTitle>
           <SheetDescription className="sr-only">Go to another tool</SheetDescription>
-          <nav className="flex flex-col px-3 pb-4">
-            {visibleTools.map((t, i) => {
-              const active = t === current
-              return (
-                <Fragment key={t.route}>
-                  {i > 0 && visibleTools[i - 1].group !== t.group && (
-                    <div aria-hidden className="h-px my-2 mx-2 bg-border-subtle" />
-                  )}
-                  <Link
-                    to={t.route}
-                    onClick={() => setOpen(false)}
-                    className={`flex items-center gap-3 px-3 py-3 rounded-lg font-mono text-sm ${
-                      active ? 'text-brand-light bg-brand/10 font-semibold' : 'text-text-mid hover:bg-surface-2'
-                    }`}
-                  >
-                    <t.icon size={18} weight="fill" />
-                    {t.label}
-                  </Link>
-                </Fragment>
-              )
-            })}
+          <nav className="flex flex-col px-3 pb-4 overflow-y-auto">
+            {visibleGroups.map((g) => (
+              <div key={g.id} className="flex flex-col">
+                <div className={`px-3 pt-4 pb-1 ${groupLabel}`}>{g.label}</div>
+                {g.tools.map((t) => {
+                  const active = t === current
+                  return (
+                    <Link
+                      key={t.route}
+                      to={t.route}
+                      onClick={() => setOpen(false)}
+                      aria-current={active ? 'page' : undefined}
+                      className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-[15px] ${
+                        active ? 'text-brand-light bg-brand/10 font-semibold' : 'text-text-mid font-medium hover:bg-surface-2'
+                      }`}
+                    >
+                      <t.icon size={18} weight="fill" className={active ? undefined : 'text-text-dim'} />
+                      {t.label}
+                    </Link>
+                  )
+                })}
+              </div>
+            ))}
           </nav>
         </SheetContent>
       </Sheet>
@@ -158,7 +208,7 @@ function MobileNav() {
 export function Header() {
   return (
     <header
-      className="px-4 md:px-6 gap-4 md:gap-6"
+      className="px-4 md:px-6 gap-4 md:gap-5"
       style={{
         position: 'sticky',
         top: 0,
@@ -197,20 +247,7 @@ export function Header() {
         }}
       />
 
-      {/* Nav */}
-      <nav className="hidden md:flex items-center flex-wrap" style={{ gap: '0.25rem' }}>
-        {visibleTools.map((t, i) => (
-          <Fragment key={t.route}>
-            {i > 0 && visibleTools[i - 1].group !== t.group && (
-              <div
-                aria-hidden
-                style={{ width: '1px', height: '18px', margin: '0 0.5rem', backgroundColor: 'var(--border-subtle)' }}
-              />
-            )}
-            <NavLink to={t.route} label={t.label} icon={t.icon} />
-          </Fragment>
-        ))}
-      </nav>
+      <ToolSwitcher />
       <MobileNav />
     </header>
   )

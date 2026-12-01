@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>Help keep PC Cleaner free, step by step — Massive</title>
+<link rel="stylesheet" href="deck.css">
+<style>
+  /* From massive-template.html: brand/BRAND.md's cream levels. Eyebrows have no leading rule in this deck. */
+  :root {
+    --text-mid: rgba(250, 244, 236, 0.75);
+    --text-dim: rgba(250, 244, 236, 0.55);
+  }
+  .card.accent { border-top: 3px solid var(--red); }
+  .card.accent .k { color: var(--red-light); }
+  .card { padding: 48px 52px; }
+
+  /* OneLaunch × Massive lock-up */
+  .lockup { display: flex; align-items: center; gap: 18px; }
+  .lockup .ol { width: 60px; height: 60px; display: block; }
+  .lockup .olname { font-size: 44px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+  .lockup .x { font-size: 40px; font-weight: 300; color: var(--text-dim); margin: 0 4px; }
+  .lockup .mv { height: 56px; width: auto; display: block; }
+
+  /* Cover: copy on the left, the product on the right */
+  .cover-demo .hero-shot { position: absolute; left: 948px; top: 272px; width: 860px; border-radius: 14px; border: 1px solid var(--border-hover); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); }
+  .cover-demo .copy { width: 760px; }
+  .cover-demo h1 { font-size: 104px; }
+  .cover-demo .lede { margin-top: 32px; font-size: 32px; }
+
+  /* A step: the big screenshot, its numbered markers, and the instructions on the side */
+  .slide.step { padding: 72px 88px 136px; display: grid; grid-template-columns: 1248px 1fr; gap: 56px; align-items: center; }
+  .step .shot { --k: 0.65; position: relative; width: 1248px; height: 702px; }
+  .step .shot img { width: 1248px; height: 702px; display: block; border-radius: 14px; border: 1px solid var(--border-hover); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55); }
+  .mark {
+    position: absolute;
+    left: calc((var(--x) * var(--k) - 9) * 1px);
+    top: calc((var(--y) * var(--k) - 9) * 1px);
+    width: calc((var(--w) * var(--k) + 18) * 1px);
+    height: calc((var(--h) * var(--k) + 18) * 1px);
+    border: 4px solid var(--red-light);
+    border-radius: 12px;
+  }
+  .mark b, .acts .n {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--red);
+    color: var(--text);
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 42px; /* m-badge: exported as a picture, so the number sits the same in every app */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); /* also keeps the picture's transparent corners (pptx.mjs flattens shadowless pictures) */
+    text-align: center;
+    flex: none;
+  }
+  .mark b { position: absolute; left: -24px; top: -24px; }
+  .mark.badge-left b { left: -58px; top: calc(50% - 21px); } /* when a corner badge would cover the screenshot's text */
+  .acts li, .then p, .lede, .lead, .card p { text-wrap: pretty; }
+  .step .side { display: flex; flex-direction: column; }
+  .step .side .eyebrow { margin-bottom: 20px; }
+  .step .side h2 { font-size: 58px; line-height: 1.02; }
+  .step .side .lead { margin-top: 26px; font-size: 27px; line-height: 1.4; color: var(--text); }
+  .acts { list-style: none; margin: 30px 0 0; padding: 0; display: flex; flex-direction: column; gap: 20px; }
+  .acts li { display: flex; gap: 18px; align-items: flex-start; font-size: 26px; line-height: 1.38; color: var(--text); }
+  .acts li .n { margin-top: -2px; }
+  .then { margin-top: 36px; padding-top: 26px; border-top: 1px solid var(--border-hover); }
+  .then .k { font-size: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); }
+  .then p { margin-top: 12px; font-size: 24px; line-height: 1.45; color: var(--text-mid); }
+
+  /* Recap and close */
+  .recap .cards { margin-top: 64px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .recap .card h3 { font-size: 38px; margin-top: 8px; }
+  .recap .card p { margin-top: 18px; font-size: 26px; line-height: 1.45; color: var(--text-mid); }
+  .close .close-text h1 { font-size: 120px; }
+  .close .card.link p { font-size: 24px; color: var(--text-mid); margin-top: 6px; }
+  .close .card.link strong { color: var(--text); font-size: 28px; }
+
+  /* The copy sits level with the screenshot, now that the cover has no eyebrow or date line. */
+  .cover-demo .copy { margin: auto 0; }
+  .lockup .olname { white-space: nowrap; }
+  .recap h2 { text-wrap: balance; }
+  /* The recap cards have no eyebrow in this deck: the heading sits at the card's top. */
+  .recap .card h3 { margin-top: 0; }
+</style>
+</head>
+<body data-layouts>
+
+<!-- ======================================================================
+     1 · Cover
+     ====================================================================== -->
+<section class="slide title-slide cover-demo" data-sec="Cover" data-nofoot>
+  <div class="lockup">
+    <img class="ol" src="_assets/pc-cleaner-free-users-demo/pc-cleaner-logo.svg" alt="PC Cleaner logo">
+    <span class="olname">PC Cleaner</span><span class="x">×</span>
+    <img class="mv" src="_assets/logo.svg" alt="Massive">
+  </div>
+  <div class="copy">
+    <h1>Help keep<br><span class="hl">PC Cleaner</span> free</h1>
+    <p class="lede">The opt-in flow, one screen at a time: two moments, one click each, and an off switch.</p>
+  </div>
+  <img class="hero-shot" src="_assets/pc-cleaner-free-users-demo/step-3.jpg" alt="PC Cleaner's setup screen with Massive's consent">
+</section>
+
+<!-- ======================================================================
+     2 · Step 1, complete setup
+     ====================================================================== -->
+<section class="slide step" data-sec="Walkthrough">
+  <div class="shot">
+    <img src="_assets/pc-cleaner-free-users-demo/step-1.jpg" alt="PC Cleaner's notification after an update, with the cursor on Complete setup">
+    <span class="mark badge-left" style="--x:1478; --y:903; --w:257; --h:57"><b class="m-badge">1</b></span>
+  </div>
+  <div class="side">
+    <div class="eyebrow">Step 1 of 7 · After an update</div>
+    <h2>Complete setup</h2>
+    <ol class="acts">
+      <li><span class="n m-badge">1</span><span>Click Complete setup in PC Cleaner's notification.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ======================================================================
+     3 · Step 2, the free features
+     ====================================================================== -->
+<section class="slide step" data-sec="Walkthrough">
+  <div class="shot">
+    <img src="_assets/pc-cleaner-free-users-demo/step-2.jpg" alt="The setup screen, We just updated PC Cleaner, with two free features ticked">
+    <span class="mark" style="--x:497; --y:346; --w:926; --h:230"><b class="m-badge">1</b></span>
+  </div>
+  <div class="side">
+    <div class="eyebrow">Step 2 of 7 · After an update</div>
+    <h2>Tick the free features</h2>
+    <ol class="acts">
+      <li><span class="n m-badge">1</span><span>Tick the features you want.</span></li>
+    </ol>
+    <div class="then"><div class="k">What happens</div><p>These are PC Cleaner's current free features, shown as a reminder.</p></div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     4 · Step 3, Massive's consent
+     ====================================================================== -->
+<section class="slide step" data-sec="Walkthrough">
+  <div class="shot">
+    <img src="_assets/pc-cleaner-free-users-demo/step-3.jpg" alt="The setup screen's consent text, with Decline and Accept">
+    <span class="mark" style="--x:497; --y:597; --w:926; --h:183"><b class="m-badge">1</b></span>
+    <span class="mark badge-left" style="--x:724; --y:804; --w:472; --h:57"><b class="m-badge">2</b></span>
+  </div>
+  <div class="side">
+    <div class="eyebrow">Step 3 of 7 · After an update</div>
+    <h2>Read Massive's consent</h2>
+    <ol class="acts">
+      <li><span class="n m-badge">1</span><span>The consent is written out in full: a small amount of the device's free resources and IP address, used to download public web data.</span></li>
+      <li><span class="n m-badge">2</span><span>Accept or Decline. They're the same size.</span></li>
+    </ol>
+    <div class="then"><div class="k">Also on the screen</div><p>Massive's FAQ, License and Privacy Policy, one click away.</p></div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     5 · Step 4, Accept
+     ====================================================================== -->
+<section class="slide step" data-sec="Walkthrough">
+  <div class="shot">
+    <img src="_assets/pc-cleaner-free-users-demo/step-4.jpg" alt="The desktop with a notification: Your free features are on">
+    <span class="mark" style="--x:1310; --y:707; --w:594; --h:284"><b class="m-badge">1</b></span>
+  </div>
+  <div class="side">
+    <div class="eyebrow">Step 4 of 7 · After an update</div>
+    <h2>Accept</h2>
+    <p class="lead">Click Accept, and setup is done.</p>
+    <ol class="acts">
+      <li><span class="n m-badge">1</span><span>A notification confirms it: Your free features are on.</span></li>
+    </ol>
+    <div class="then"><div class="k">What happens</div><p>Massive helps keep PC Cleaner free. If they decline, the free features stay the same.</p></div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     6 · Step 5, uninstall
+     ====================================================================== -->
+<section class="slide step" data-sec="Walkthrough">
+  <div class="shot">
+    <img src="_assets/pc-cleaner-free-users-demo/step-5.jpg" alt="Windows Settings, Installed apps, with the Uninstall confirmation for PC Cleaner">
+    <span class="mark" style="--x:1501; --y:423; --w:49; --h:43"><b class="m-badge">1</b></span>
+    <span class="mark" style="--x:1370; --y:572; --w:162; --h:43"><b class="m-badge">2</b></span>
+  </div>
+  <div class="side">
+    <div class="eyebrow">Step 5 of 7 · On uninstall</div>
+    <h2>Uninstall</h2>
+    <ol class="acts">
+      <li><span class="n m-badge">1</span><span>In Settings › Apps › Installed apps, click ⋯ next to PC Cleaner, then Uninstall.</span></li>
+      <li><span class="n m-badge">2</span><span>Confirm Uninstall.</span></li>
+    </ol>
+    <div class="then"><div class="k">What happens</div><p>PC Cleaner's uninstaller opens on a new screen, instead of a plain goodbye.</p></div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     7 · Step 6, Keep
+     ====================================================================== -->
+<section class="slide step" data-sec="Walkthrough">
+  <div class="shot">
+    <img src="_assets/pc-cleaner-free-users-demo/step-6.jpg" alt="The uninstaller: Keep your computer running smoothly, with what they'd miss, the consent, Uninstall and Keep">
+    <span class="mark" style="--x:456; --y:385; --w:1007; --h:184"><b class="m-badge">1</b></span>
+    <span class="mark" style="--x:456; --y:590; --w:1007; --h:155"><b class="m-badge">2</b></span>
+    <span class="mark badge-left" style="--x:724; --y:770; --w:472; --h:57"><b class="m-badge">3</b></span>
+  </div>
+  <div class="side">
+    <div class="eyebrow">Step 6 of 7 · On uninstall</div>
+    <h2>Keep</h2>
+    <ol class="acts">
+      <li><span class="n m-badge">1</span><span>It shows what they'd miss: the last scan's 2.3 GB and 118 items, and the free features.</span></li>
+      <li><span class="n m-badge">2</span><span>The same consent, for Keep.</span></li>
+      <li><span class="n m-badge">3</span><span>Uninstall or Keep. They're the same size.</span></li>
+    </ol>
+    <div class="then"><div class="k">What happens</div><p>Click Keep: the uninstaller closes, and PC Cleaner stays, with Massive helping keep it free.</p></div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     8 · Step 7, untick it
+     ====================================================================== -->
+<section class="slide step" data-sec="Walkthrough">
+  <div class="shot">
+    <img src="_assets/pc-cleaner-free-users-demo/step-7.jpg" alt="Toolbox, Automatic Scan and System Monitoring, with the Massive box unticked and a notification: Network sharing is off">
+    <span class="mark" style="--x:1301; --y:211; --w:220; --h:54"><b class="m-badge">1</b></span>
+    <span class="mark badge-left" style="--x:535; --y:648; --w:482; --h:29"><b class="m-badge">2</b></span>
+    <span class="mark" style="--x:1310; --y:671; --w:594; --h:320"><b class="m-badge">3</b></span>
+  </div>
+  <div class="side">
+    <div class="eyebrow">Step 7 of 7 · Turning it off</div>
+    <h2>Untick it</h2>
+    <ol class="acts">
+      <li><span class="n m-badge">1</span><span>Open Toolbox › Automatic Scan and System Monitoring.</span></li>
+      <li><span class="n m-badge">2</span><span>Untick Help keep PC Cleaner free with Massive, and Save.</span></li>
+      <li><span class="n m-badge">3</span><span>A notification confirms it: Network sharing is off, with Enable to turn it on again.</span></li>
+    </ol>
+    <div class="then"><div class="k">What happens</div><p>Massive stops on this PC. The free features stay on.</p></div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     9 · Recap
+     ====================================================================== -->
+<section class="slide recap" data-sec="Recap" style="justify-content:center">
+  <h2>Two moments, one click each, and an off switch.</h2>
+  <div class="cards">
+    <div class="card accent"><h3>Opt-in only</h3><p>Massive starts only after Accept on the setup screen, or Keep in the uninstaller.</p></div>
+    <div class="card accent"><h3>Same size, side by side</h3><p>Decline and Accept, Uninstall and Keep: the same size, and nothing is chosen for the user.</p></div>
+    <div class="card accent"><h3>Free features stay free</h3><p>Declining, or unticking one box later, stops Massive. The free features stay on.</p></div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     10 · Close
+     ====================================================================== -->
+<section class="slide close" data-sec="Close" data-nofoot>
+  <div class="close-text">
+    <div class="lockup">
+    <img class="ol" src="_assets/pc-cleaner-free-users-demo/pc-cleaner-logo.svg" alt="PC Cleaner logo">
+    <span class="olname">PC Cleaner</span><span class="x">×</span>
+    <img class="mv" src="_assets/logo.svg" alt="Massive">
+  </div>
+    <div>
+      <div class="eyebrow">Next steps</div>
+      <h1>Let's ship it.</h1>
+    </div>
+    <div class="meta" style="text-transform:none">joinmassive.com</div>
+  </div>
+  <div class="close-links">
+    <div class="card link"><div class="icon"><i data-i="settings"></i></div><div><div class="k">1 · Integrate the SDK</div><p><strong>Add the Massive SDK and consent screens to PC Cleaner.</strong></p></div></div>
+    <div class="card link"><div class="icon"><i data-i="zap"></i></div><div><div class="k">2 · Ship it</div><p><strong>Launch in the next update and track opt-ins.</strong></p></div></div>
+  </div>
+</section>
+
+<script>
+  // Lucide-style line icons (from massive-template.html), stamped into every <i data-i="…">.
+  const P = {
+    settings: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+    zap: '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
+    checkSquare: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 12 2 2 4-4"/>',
+  };
+  document.querySelectorAll('[data-i]').forEach((el) => {
+    el.innerHTML = `<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[el.dataset.i] || ''}</svg>`;
+    el.style.display = 'inline-flex';
+    el.style.fontSize = el.style.fontSize || '28px';
+  });
+
+  // Footer: logo, section, page number (plain positions, matching the PPTX layouts' live number).
+  const slides = [...document.querySelectorAll('.slide:not([data-hidden])')];
+  slides.forEach((s, i) => {
+    if (s.hasAttribute('data-nofoot')) return;
+    const f = document.createElement('div');
+    f.className = 'foot';
+    f.innerHTML = `<img src="_assets/logo.svg" alt=""><span class="sec"></span><span class="num">${i + 1}</span>`;
+    s.appendChild(f);
+  });
+</script>
+</body>
+</html>

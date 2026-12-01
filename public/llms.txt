@@ -446,6 +446,7 @@ Finished designs, which can also be re-rendered with changes. Each link lists th
 - Hiring: Benefits (`hiring-benefits-square`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=hiring-benefits-square
 - Hiring: Event Ambassador (San Francisco) (`hiring-event-ambassador-square`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=hiring-event-ambassador-square
 - Hiring: GTM Representative (Field & Events) (`hiring-gtm-field-square`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=hiring-gtm-field-square
+- Hiring: NYC Event Ambassadors (`hiring-event-ambassador-nyc-square`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=hiring-event-ambassador-nyc-square
 - Hiring: Operations Manager (`hiring-operations-manager-square`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=hiring-operations-manager-square
 - Hiring: Security Researcher (Junior) (`hiring-security-researcher-square`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=hiring-security-researcher-square
 - Hiring: Senior Backend Engineer (Proxy & Infra) (`hiring-backend-engineer-square`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=hiring-backend-engineer-square

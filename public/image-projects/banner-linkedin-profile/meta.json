@@ -1,7 +1,7 @@
 {
   "id": "banner-linkedin-profile",
   "title": "LinkedIn profile banner",
-  "description": "The background photo on a LinkedIn profile, 1584×396, for anyone at Massive. The logo over the one-line headline, centred, a Claude Code terminal line in the top-right corner (its mascot, crawling the internet with Massive) and an OpenAI Codex one in the bottom-right (searching the web with Massive), both fading in from the left, and an ASCII gradient in red on the left. Your profile photo covers the bottom-left, so only the gradient runs under it.",
+  "description": "The background photo on a LinkedIn profile, 1584×396, for anyone at Massive. The logo over the one-line headline, centred, a Claude Code terminal line in the top-right corner (its mascot, fetching live pages through Massive) and an OpenAI Codex one in the bottom-right (reaching the web via Massive), both fading in from the left, and an ASCII gradient in red on the left. Your profile photo covers the bottom-left, so only the gradient runs under it.",
   "group": "massive",
   "category": "product",
   "template": null,

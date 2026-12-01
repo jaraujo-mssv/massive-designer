@@ -1,7 +1,7 @@
 {
   "id": "banner-x",
   "title": "X header",
-  "description": "The header on an X profile, 1500×500. The logo over the one-line headline, centred, a Claude Code terminal line in the top-right corner (its mascot, crawling the internet with Massive) and an OpenAI Codex one in the bottom-right (searching the web with Massive), both fading in from the left, and an ASCII gradient in red on the left. The profile photo covers the bottom-left, and X crops a little off the top and bottom, so only the gradient runs there.",
+  "description": "The header on an X profile, 1500×500. The logo over the one-line headline, centred, a Claude Code terminal line in the top-right corner (its mascot, fetching live pages through Massive) and an OpenAI Codex one in the bottom-right (reaching the web via Massive), both fading in from the left, and an ASCII gradient in red on the left. The profile photo covers the bottom-left, and X crops a little off the top and bottom, so only the gradient runs there.",
   "group": "massive",
   "category": "product",
   "template": null,

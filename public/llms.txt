@@ -222,6 +222,20 @@ Image link (defaults): https://massive-designer.up.railway.app/api/render/events
 Edit link: https://massive-designer.up.railway.app/images?template=events-meet-us
 Thumbnail: https://massive-designer.up.railway.app/image-projects/events-meet-us/thumb.jpg
 
+### Open Graph image
+
+id `og-image` · 1200×630 · product · template
+
+A link preview (og:image), 1200×630: the logo over a three-line headline, left-aligned, the red words ending its last line, an ASCII gradient in red on the left, and on the right a column of AI agents at work through Massive, each in a minimal window (no title text but the browser's, only the system's controls) from a different system or app: Cursor (Windows 11), Claude Code (macOS), Gemini CLI (GNOME), Codex (Windows Terminal), Copilot (VS Code's terminal panel) and a browser agent (Chrome), the first and last running off the canvas as if it scrolled on.
+
+Params:
+- `headline`: Headline. Text; default "Real-time\nweb access\nfor". The white part of the headline, before the red words. Three short lines split with line breaks; the red words follow the last one. It shrinks if a line runs long.
+- `highlight`: Highlight. Text; default "your AI". The red words that end the headline's last line. One to three words.
+
+Image link (defaults): https://massive-designer.up.railway.app/api/render/og-image.jpg
+Edit link: https://massive-designer.up.railway.app/images?template=og-image
+Thumbnail: https://massive-designer.up.railway.app/image-projects/og-image/thumb.jpg
+
 ### Partnership announcement
 
 id `partners-announcement` · 1080×1350 · partners · template
@@ -468,6 +482,7 @@ Finished designs, which can also be re-rendered with changes. Each link lists th
 - LinkedIn profile banner (`banner-linkedin-profile`, 1584×396): https://massive-designer.up.railway.app/api/images?id=banner-linkedin-profile
 - Massive avatar (`avatar-massive`, 400×400): https://massive-designer.up.railway.app/api/images?id=avatar-massive
 - One repo that connects to all my other repos (`content-hub-repo`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-hub-repo
+- Open Graph image: three windows (`og-image-three`, 1200×630): https://massive-designer.up.railway.app/api/images?id=og-image-three
 - Pull requests merged per week (`code-reviews-prs-merged-square`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=code-reviews-prs-merged-square
 - Sent back to a building (`content-sent-back-to-a-building`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-sent-back-to-a-building
 - Smartphones and decision thoughtfulness (`content-smartphone-thoughtfulness`, 1440×1080): https://massive-designer.up.railway.app/api/images?id=content-smartphone-thoughtfulness

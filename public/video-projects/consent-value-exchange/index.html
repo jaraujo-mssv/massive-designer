@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Consent and the value exchange</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="lib/frame-kit.js"></script>
+    <script src="js/consent-kit.js"></script>
+    <script src="js/taskbar-art.js"></script>
+    <script src="js/pc-desktop.js"></script>
+    <script src="js/vc-ui.js"></script>
+    <script src="js/outcast-ui.js"></script>
+    <script src="js/captions-data.js"></script>
+    <script src="js/stage3d.js"></script>
+    <script src="js/town.js"></script>
+    <script src="js/consent-story.js"></script>
+    <link rel="stylesheet" href="lib/frame-kit.css" />
+    <link rel="stylesheet" href="lib/massive.css" />
+    <link rel="stylesheet" href="consent.css" />
+    <style>
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000;
+      }
+      #stage {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        font-family: var(--cx-cap);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      #cx-ground {
+        position: absolute;
+        inset: 0;
+        background: #0a0a0f;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Timing is generated: run `node timing.build.mjs` after editing SCRIPT.md or recording the voice. -->
+    <div id="stage" data-composition-id="consent-value-exchange" data-start="0" data-duration="93.233333" data-fps="30" data-width="1920" data-height="1080">
+      <div id="cx-ground" class="clip" data-start="0" data-duration="93.233333" data-track-index="0"></div>
+
+      <!-- Two 3D worlds, each one continuous function of time across its scenes (js/consent-story.js):
+           the town (frames 1–3, 8–9) and the desk with the laptop and the phone (frames 4–7). -->
+      <div id="s1-paid" class="clip scene" data-composition-id="s1-paid" data-composition-src="compositions/01-paid.html"
+        data-start="0" data-duration="13.233333" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="s2-bandwidth" class="clip scene" data-composition-id="s2-bandwidth" data-composition-src="compositions/02-bandwidth.html"
+        data-start="13.233333" data-duration="14.866667" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="s3-checks" class="clip scene" data-composition-id="s3-checks" data-composition-src="compositions/03-checks.html"
+        data-start="28.1" data-duration="6.133333" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="s4-up-front" class="clip scene" data-composition-id="s4-up-front" data-composition-src="compositions/04-up-front.html"
+        data-start="34.233333" data-duration="8.033333" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="s5-not-preticked" class="clip scene" data-composition-id="s5-not-preticked" data-composition-src="compositions/05-not-preticked.html"
+        data-start="42.266667" data-duration="6.266667" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="s6-reachable" class="clip scene" data-composition-id="s6-reachable" data-composition-src="compositions/06-reachable.html"
+        data-start="48.533333" data-duration="4.533333" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="s7-clean-exit" class="clip scene" data-composition-id="s7-clean-exit" data-composition-src="compositions/07-clean-exit.html"
+        data-start="53.066667" data-duration="5.766667" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="s8-traffic" class="clip scene" data-composition-id="s8-traffic" data-composition-src="compositions/08-traffic.html"
+        data-start="58.833333" data-duration="14.066667" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="s9-our-switch" class="clip scene" data-composition-id="s9-our-switch" data-composition-src="compositions/09-our-switch.html"
+        data-start="72.9" data-duration="8.366667" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="s10-end" class="clip scene" data-composition-id="s10-end" data-composition-src="compositions/10-end.html"
+        data-start="81.266667" data-duration="11.966667" data-track-index="1" data-width="1920" data-height="1080"></div>
+
+      <!-- Subtitles over everything, for the whole film -->
+      <div id="cx-captions" class="clip" data-composition-id="cx-captions" data-composition-src="compositions/captions.html"
+        data-start="0" data-duration="93.233333" data-track-index="2" data-width="1920" data-height="1080"></div>
+
+      <!-- Fades up from black over 4 frames; no fade at the end, because the last frame is the poster (posterFromEnd). -->
+      <div id="cx-veil" class="clip cx-veil" data-start="0" data-duration="93.233333" data-track-index="3"></div>
+
+      <!-- VOICE: not recorded yet (npm run video:voice consent-value-exchange, then node timing.build.mjs) -->
+      <!-- Music bed at 0.07 (as in the 3D videos), 1.5 s fades. 160 s track, so it never ends inside its clip. -->
+      <audio id="cx-music" src="assets/music/calm-lo-fi.mp3" data-start="0" data-duration="93.233333" data-track-index="11"
+        data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:0},{&quot;t&quot;:1.5,&quot;v&quot;:0.07},{&quot;t&quot;:91.733,&quot;v&quot;:0.07},{&quot;t&quot;:93.233333,&quot;v&quot;:0}]}]}"></audio>
+    </div>
+    <script>
+      (function () {
+        const FPS = 30;
+        // Length from the timing data, not the DOM (the Video tab's player strips data-duration at runtime).
+        const frames = Math.round(window.CX_CAPTIONS.total * FPS);
+        const veil = document.querySelector("#cx-veil");
+        const tl = gsap.timeline({ paused: true });
+        FrameKit.drive(tl, FPS, frames, (f) => {
+          veil.style.opacity = 1 - FrameKit.interpolate(f, [0, 4], [0, 1], FrameKit.CLAMP);
+        });
+        window.__timelines["consent-value-exchange"] = tl;
+      })();
+    </script>
+  </body>
+</html>

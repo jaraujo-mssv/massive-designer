@@ -204,6 +204,7 @@ gallery of every image; `/images?template=<id>` opens one in the editor.
     `../_lib/image-kit.js` last.
   - `meta.json`: title, category, template, series, status, `width`/`height` (must match `#canvas`), and `fields`
     (`text | image | toggle | select | range`, with an optional `hint` shown under the field and to AI chats).
+    An optional `"scale": 1` makes every download of it 1× (exact size, e.g. a link preview) instead of 2×.
   - `assets/` and `thumb.jpg`.
 - **Fields** are bound in the markup with `data-field` (text, line breaks included), `data-field-src` (image) and
   `data-field-show` (toggle). Anything derived, ranges included, goes in `window.onFields(values)`.

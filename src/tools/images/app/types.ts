@@ -45,6 +45,9 @@ export interface ImageProject {
   source: string | null;
   width: number;
   height: number;
+  /** How many times its size it downloads at: 2, or 1 for an image that must be its exact size (a link preview).
+   *  From meta.json's `scale`; missing on Planned entries. */
+  scale?: 1 | 2;
   format: ImageFormat;
   /** Planned entries: every format the plan asks for. */
   formats: ImageFormat[] | null;

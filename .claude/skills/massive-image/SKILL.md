@@ -85,6 +85,8 @@ of references and templates, so write each one to be reused: clean markup, the h
   a hire announcement). A template's defaults should read as a good example, not as placeholder text.
 - `category`, `template`, `series` and `status`: see Organising.
 - `width` and `height` must match `#canvas`.
+- `scale` (optional): `1` to download at exactly `width`×`height` (the tab's Download JPG, the image link and
+  `image:render`), for platforms that want the exact size, such as link previews. Leave it out for 2×.
 
 ## Organising
 

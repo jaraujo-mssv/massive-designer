@@ -77,6 +77,8 @@ const projects = listProjects().map((id) => {
     source: meta.source ?? null,
     width,
     height,
+    // How many times its size it downloads at: 2 unless meta.json says 1 (for images that must be their exact size).
+    scale: meta.scale === 1 ? 1 : 2,
     format: formatOf(width, height),
     formats: null,
     updated: updatedAt(dir),

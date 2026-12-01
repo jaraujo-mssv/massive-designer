@@ -37,7 +37,7 @@ const TYPES: Record<string, string> = {
   '.woff2': 'font/woff2',
 };
 
-export function readMeta(id: string): { width?: number; height?: number; fields?: unknown[] } | null {
+export function readMeta(id: string): { width?: number; height?: number; scale?: number; fields?: unknown[] } | null {
   try {
     return JSON.parse(readFileSync(join(PROJECTS_DIR, id, 'meta.json'), 'utf8'));
   } catch {

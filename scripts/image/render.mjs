@@ -1,4 +1,4 @@
-// Render image projects to output/images/<id>.jpg (2×) and a small thumb.jpg for the Images tab.
+// Render image projects to output/images/<id>.jpg (2×, or 1× when meta.json sets `scale: 1`) and a small thumb.jpg for the Images tab.
 //
 //   node scripts/image/render.mjs <project-id...>
 //   node scripts/image/render.mjs --all
@@ -77,7 +77,8 @@ try {
     const meta = readJson(join(PROJECTS_DIR, id, 'meta.json'), {});
     const width = meta.width ?? 1080;
     const height = meta.height ?? 1350;
-    const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 2 });
+    const scale = meta.scale === 1 ? 1 : 2;
+    const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: scale });
     page.on('pageerror', (err) => console.error(`  ${id}: ${err.message}`));
     try {
       await page.goto(`${base}/image-projects/${id}/index.html`, { waitUntil: 'networkidle' });
@@ -100,7 +101,7 @@ try {
         await thumb.screenshot({ path: join(PROJECTS_DIR, id, 'thumb.jpg'), type: 'jpeg', quality: 82 });
         await thumb.close();
       }
-      console.log(`✓ ${relative(ROOT, out)} · ${width * 2}×${height * 2}`);
+      console.log(`✓ ${relative(ROOT, out)} · ${width * scale}×${height * scale}`);
     } catch (err) {
       failed++;
       console.error(`✗ ${id}: ${err.message}`);

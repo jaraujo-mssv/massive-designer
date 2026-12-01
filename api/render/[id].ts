@@ -1,6 +1,6 @@
 // GET /api/render/<id>.jpg?<field>=<value>&… → the image project rendered with those values, as a JPG.
 // The link an AI chat hands its user (see public/llms.txt). Params follow src/tools/images/params.ts;
-// `scale=1` gives 1× instead of 2×, `download=1` saves instead of showing. A link that isn't in canonical
+// `scale=1` or `scale=2` picks the size (2× unless the project's meta.json sets `scale: 1`), `download=1` saves instead of showing. A link that isn't in canonical
 // form (unknown params, defaults spelled out, "Strong" for strong, another order) is redirected to it, so
 // the CDN caches each image once. Bad values get a plain-text answer for the person who clicked.
 import type { IncomingMessage, ServerResponse } from 'node:http';
@@ -41,11 +41,14 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     text(res, 400, [...problems, '', `Every param for ${id}: ${base}/api/images?id=${id}`].join('\n'));
     return;
   }
-  const scale = params.get('scale') === '1' ? 1 : 2;
+  // 2× unless the project's meta.json sets `scale: 1`; `scale=1` or `scale=2` in the link picks one.
+  const defaultScale = meta.scale === 1 ? 1 : 2;
+  const asked = params.get('scale');
+  const scale = asked === '1' ? 1 : asked === '2' ? 2 : defaultScale;
   const download = YES.includes(params.get('download')?.toLowerCase() ?? '');
 
   // Compare decoded pairs, not strings, so a different encoding of the same link never loops.
-  const canonical = [canonicalQuery(fields, values), scale === 1 ? 'scale=1' : '', download ? 'download=1' : '']
+  const canonical = [canonicalQuery(fields, values), scale !== defaultScale ? `scale=${scale}` : '', download ? 'download=1' : '']
     .filter(Boolean)
     .join('&');
   const pairs = (p: URLSearchParams) => JSON.stringify([...p]);

@@ -100,7 +100,7 @@ export const PreviewPane = forwardRef<PreviewHandle, PreviewPaneProps>(function 
         const url = await domToJpeg(canvas, {
           width: project.width,
           height: project.height,
-          scale: 2,
+          scale: project.scale ?? 2,
           quality: 0.95,
           backgroundColor,
         });

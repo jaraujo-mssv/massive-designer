@@ -1,0 +1,211 @@
+/*
+ * web-companion-file-scanning-3d: the video's one stylesheet (linked from index.html).
+ *
+ * A Windows 11 screen recording in onelaunch-file-scanning's style (wallpaper, taskbar, cursor from js/pc-desktop.js),
+ * with Adaware Web Companion's light UI rebuilt from the Avanquest screenshots (1280×800) in a 1422×800 screen space
+ * (js/wc-ui.js), scaled 1.35× to fill 1920×1080. Windows are centred on the desktop above the taskbar (742 high in
+ * screen space) and the Windows toasts sit bottom right, as in OneLaunch; the subtitles may pass over both. Inter
+ * stands in for Web Companion's Roboto. Subtitles and the end card follow onelaunch-file-scanning, in Massive's colours.
+ */
+
+@font-face { font-family: "Inter"; src: url(assets/fonts/inter.ttf) format("truetype"); font-weight: 100 900; font-style: normal; font-display: block; }
+@font-face { font-family: "Outfit"; src: url(assets/fonts/outfit.ttf) format("truetype"); font-weight: 100 900; font-style: normal; font-display: block; }
+
+:root {
+  /* Massive's colours (brand/BRAND.md) for the end card */
+  --wc-m-bg: #0a0a0f;
+  --wc-m-red: #d74939;
+  --wc-m-cream: #faf4ec;
+  --wc-m-cream-mid: rgba(250, 244, 236, 0.75);
+  --wc-m-cream-dim: rgba(250, 244, 236, 0.55);
+  --wc-brand: "Outfit", system-ui, sans-serif;
+  --wc-ui: "Inter", system-ui, sans-serif;
+  --wc-cap: "Inter", system-ui, sans-serif;
+  /* Web Companion (content/avanquest/web-companion.md, Look) */
+  --wc-orange: #ff6f00;
+  --wc-nav-on: #fd6f24;
+  --wc-blue: #1399fc;
+  --wc-purple: #4e4eff;
+  --wc-red: #eb171a;
+  --wc-green: #0fbf00;
+  --wc-ink: #282e4c;
+  --wc-ink-2: #555e89;
+  --wc-ground: #f5f6fa;
+  --wc-link: #1a6fd9;
+}
+
+/* ══ The desktop (js/pc-desktop.js) ═══════════════════════════════════════════════════════════════ */
+
+.pc-wallpaper { background: #0a0a0f url(assets/images/wallpaper.jpg) center / cover no-repeat; }
+.pc-pinned-app { background: url(assets/web-companion/w.svg) center / contain no-repeat; }
+.wc-veil { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #000; }
+
+/* ══ The screen space: 1422×800, scaled 1.35× ═════════════════════════════════════════════════════ */
+
+.wc-space { position: absolute; left: 0; top: 0; width: 1422px; height: 800px; transform: scale(1.35); transform-origin: 0 0; font-family: var(--wc-ui); color: var(--wc-ink); -webkit-font-smoothing: antialiased; }
+.wc-space, .wc-space *, .wc-space *::before, .wc-space *::after { box-sizing: border-box; }
+.wc-space p, .wc-space ul { margin: 0; }
+.wc-space b { font-weight: inherit; }
+
+/* Resting state: the scenes reveal the rest (js/wc-story.js sets inline styles every frame). */
+.wc-space .wc-app, .wc-space .wc-dim, .wc-space .wc-dlg, .wc-space .wc-inst, .wc-space .wc-toast, .wc-space .wc-pg-settings,
+.wc-space .wc-scan-card { opacity: 0; }
+
+.wc-w { display: inline-block; flex: none; background: url(assets/web-companion/w.svg) center / contain no-repeat; }
+.wc-wordmark { display: flex; align-items: center; gap: 7px; }
+.wc-wordmark .wc-w { width: 32px; height: 23px; }
+.wc-wordmark p { font-size: 13px; line-height: 1.05; font-weight: 600; color: #333; }
+.wc-wordmark p span { display: block; color: var(--wc-orange); font-weight: 500; }
+
+/* Toggles: off is a white track with a purple knob; on is orange with a white knob (29×18 in the screenshots) */
+.wc-tg { position: relative; display: inline-block; flex: none; width: 31px; height: 19px; border-radius: 10px; border: 1.5px solid #c7ccd4; background: #fff; }
+.wc-tg i { position: absolute; left: 2px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--wc-purple); }
+
+/* ══ The app window (071124 / 071245), centred ═════════════════════════════════════════════════════ */
+
+.wc-app { position: absolute; left: 207px; top: 77px; width: 1008px; height: 588px; background: #fff; border: 1px solid #c9ccd3; box-shadow: 0 14px 44px rgba(0,0,0,.36); overflow: hidden; }
+.wc-tb { height: 32px; display: flex; align-items: center; padding-left: 9px; font-size: 15px; font-weight: 500; color: #222; border-bottom: 1px solid #e6e7eb; }
+.wc-tb i { flex: 1; }
+.wc-tb span { width: 40px; height: 32px; display: flex; align-items: center; justify-content: center; }
+.wc-side { position: absolute; left: 0; top: 32px; width: 184px; bottom: 0; background: #fff; border-right: 1px solid #eceef2; }
+.wc-side .wc-wordmark { margin: 22px 0 22px 12px; }
+.wc-nav { position: relative; height: 46px; display: flex; align-items: center; gap: 8px; padding-left: 9px; font-size: 12.5px; color: var(--wc-ink-2); white-space: nowrap; } /* 184 px, not 166: Inter runs wider than Roboto */
+.wc-nav svg { flex: none; }
+.wc-nav-bg { position: absolute; inset: 0; background: #fcf7f3; opacity: 0; }
+.wc-nav-bg::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--wc-nav-on); }
+.wc-nav > span { position: relative; display: flex; align-items: center; gap: 8px; }
+.wc-nav-dash .wc-nav-bg { opacity: 1; } /* Dashboard is the open page at rest; js/wc-story.js moves it to Settings */
+.wc-nav-dash { color: var(--wc-nav-on); }
+.wc-side-foot { position: absolute; left: 14px; bottom: 14px; }
+.wc-side-foot p { display: flex; align-items: center; gap: 9px; font-size: 13px; color: var(--wc-ink-2); height: 34px; }
+
+.wc-main { position: absolute; left: 184px; top: 32px; right: 0; bottom: 0; background: var(--wc-ground); }
+.wc-pg-dash, .wc-pg-settings { position: absolute; inset: 0; padding: 24px 26px 0 30px; }
+.wc-h { font-size: 18px; font-weight: 600; color: var(--wc-ink); margin-bottom: 14px !important; }
+.wc-card { position: relative; background: #fff; border-radius: 5px; }
+.wc-status { height: 60px; display: flex; align-items: center; padding: 0 36px; margin-bottom: 10px; }
+.wc-status-t { font-size: 14px; font-weight: 500; color: var(--wc-ink); }
+.wc-status-t b { font-weight: 600; margin-left: 4px; }
+.wc-status-s { font-size: 12px; color: var(--wc-ink-2); margin-top: 4px !important; }
+.wc-status > div { flex: 1; }
+.wc-off { color: var(--wc-red); }
+.wc-on { color: var(--wc-green); }
+.wc-two { display: flex; gap: 28px; margin-bottom: 10px; }
+.wc-two .wc-card { flex: 1; height: 240px; padding: 16px 16px 0; }
+.wc-two-t { font-size: 15.5px; font-weight: 500; color: #222; margin-bottom: 14px !important; }
+.wc-risk { background: #fff6f2; border-radius: 4px; padding: 12px 16px 6px; height: 128px; }
+.wc-risk-t { font-size: 14px; font-weight: 500; color: #e2592c; margin-bottom: 8px !important; }
+.wc-risk li { display: flex; align-items: center; gap: 10px; height: 24px; font-size: 12.5px; color: #333; }
+.wc-risk ul { list-style: none; padding: 0; }
+.wc-btn-blue { margin-top: 16px; height: 32px; border-radius: 3px; background: var(--wc-blue); color: #fff; font-size: 13.5px; font-weight: 500; display: flex; align-items: center; justify-content: center; }
+.wc-scan-card { height: 64px; display: flex; align-items: center; gap: 16px; padding: 0 36px 0 20px; border: 1px solid #ffd9bf; }
+.wc-scan-card > div { flex: 1; }
+.wc-new { font-size: 10px; font-weight: 700; letter-spacing: .05em; color: #fff; background: var(--wc-orange); border-radius: 8px; padding: 0 7px; line-height: 15px; margin-left: 8px; vertical-align: 1px; }
+.wc-scan-card .wc-tg, .wc-status .wc-tg { margin-right: 0; }
+.wc-tg-on { background: var(--wc-orange); border-color: var(--wc-orange); }
+.wc-tg-on i { left: 14px; background: #fff; }
+
+/* Settings rows (071245) */
+.wc-set { margin-left: 36px; width: 640px; }
+.wc-lang-l { font-size: 14px; font-weight: 500; color: var(--wc-ink); margin-bottom: 8px !important; }
+.wc-lang { width: 320px; height: 44px; border-radius: 5px; background: #fff; border: 1px solid #e4e7ec; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-size: 14.5px; font-weight: 500; color: var(--wc-ink); margin-bottom: 12px; }
+.wc-row { position: relative; display: flex; align-items: center; gap: 24px; padding: 11px 0; border-bottom: 1px solid #e4e7ec; }
+.wc-row:last-child { border-bottom: 0; }
+.wc-row > div { flex: 1; }
+.wc-row-t { font-size: 14.5px; font-weight: 500; color: var(--wc-ink); }
+.wc-row-s { font-size: 13.5px; line-height: 1.4; color: var(--wc-ink-2); margin-top: 3px !important; }
+.wc-row-new { margin: 2px -12px; padding: 11px 12px; background: #fff; border-radius: 5px; border: 1px solid #ffd9bf; }
+.wc-row-new .wc-row-s { font-size: 12.8px; }
+.wc-links { margin-top: 6px; display: flex; gap: 20px; font-size: 12.5px; }
+.wc-links span { color: var(--wc-link); }
+.wc-tg-lg { position: relative; width: 31px; height: 19px; flex: none; }
+.wc-tg-lg .wc-tg { position: absolute; left: 0; top: 0; }
+
+/* ══ Dialogs over the dimmed app (071141's style: white, a purple ? icon, purple buttons) ══════════ */
+
+.wc-dim { position: absolute; left: 207px; top: 77px; width: 1008px; height: 588px; background: rgba(48, 52, 64, .42); }
+.wc-dlg { position: absolute; background: #fff; border-radius: 8px; box-shadow: 0 10px 34px rgba(0,0,0,.28); padding: 24px 26px 22px; }
+.wc-dlg-upd { left: 431px; top: 285px; width: 560px; } /* centred on the app */
+.wc-dlg-con { left: 371px; top: 238px; width: 680px; }
+.wc-dlg-row { display: flex; gap: 14px; }
+.wc-q { width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--wc-purple); color: #fff; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+.wc-dlg-t { font-size: 16.5px; font-weight: 600; color: #222; line-height: 1.4; }
+.wc-dlg-s { font-size: 14.5px; line-height: 1.5; color: #333; margin-top: 6px !important; }
+.wc-consent { margin: 14px 0 0 38px; background: var(--wc-ground); border-radius: 4px; padding: 13px 16px 11px; }
+.wc-consent p { font-size: 13.2px; line-height: 1.55; color: #3c4260; }
+.wc-dlg-btns { display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px; }
+.wc-dbtn { width: 150px; height: 34px; display: flex; align-items: center; justify-content: center; font-size: 14.5px; font-weight: 500; border: 1.5px solid var(--wc-purple); }
+.wc-dbtn-alt { background: #fff; color: #222; }
+.wc-dbtn-go { background: var(--wc-purple); color: #fff; }
+
+/* ══ The installer window (071414): "Installing File Reputation Scanner..." ═══════════════════════════ */
+
+.wc-inst { position: absolute; left: 332px; top: 99px; width: 758px; height: 544px; background: #fff; border: 1px solid #b9bcc4; box-shadow: 0 14px 44px rgba(0,0,0,.36); overflow: hidden; }
+.wc-inst-tb { height: 30px; background: #e1e1e1; display: flex; align-items: center; padding-left: 10px; font-size: 14px; color: #333; }
+.wc-inst-tb i { flex: 1; }
+.wc-inst-tb span { display: flex; align-items: center; justify-content: center; height: 30px; padding: 0 12px; font-size: 12.5px; gap: 8px; }
+.wc-inst .wc-wordmark { margin: 20px 0 0 22px; }
+.wc-inst-h { margin-top: 62px !important; text-align: center; font-size: 22px; font-weight: 600; color: var(--wc-ink); }
+.wc-bar { position: relative; margin: 26px auto 0; width: 652px; height: 24px; background: #f0f0f0; }
+.wc-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #00aeef; }
+.wc-inst-p { margin-top: 20px !important; text-align: center; font-size: 12.5px; color: #333; }
+.wc-waves { position: absolute; left: 0; bottom: 0; width: 758px; height: 170px; }
+
+/* ══ Windows 11 toasts (071107), bottom right above the taskbar, as in onelaunch-file-scanning ══════ */
+
+.wc-toast { position: absolute; right: 12px; bottom: 66px; width: 370px; background: #f7f7f7; border: 1px solid #dadada; border-radius: 8px; box-shadow: 0 8px 28px rgba(0,0,0,.30); padding: 12px 16px 16px; }
+.wc-toast-hd { display: flex; align-items: center; gap: 9px; font-size: 12px; color: #333; }
+.wc-toast-hd .wc-w { width: 17px; height: 12px; }
+.wc-toast-hd i { flex: 1; }
+.wc-toast-t { margin-top: 12px !important; font-size: 14.5px; font-weight: 600; color: #1a1a1a; }
+.wc-toast-x { margin-top: 3px !important; font-size: 13.5px; line-height: 1.42; color: #555; }
+
+/* ══ Subtitles (sparktray-campaign Caption.tsx): one page per voice line, words light up as they're said ══ */
+
+.wc-cap-page { position: absolute; left: 134px; right: 134px; top: 832px; height: 170px; display: flex; align-items: center; justify-content: center; }
+/* On a dark pill: the camera's close-ups put white Web Companion windows behind the subtitles. */
+.wc-cap-text { width: max-content; white-space: nowrap; margin: 0; padding: 8px 24px 11px; border-radius: 16px; background: rgba(8, 8, 12, 0.8); box-shadow: 0 6px 24px rgba(0,0,0,.3); text-align: center; font-family: var(--wc-cap); font-weight: 700; font-size: 46px; line-height: 1.22; letter-spacing: -0.02em; color: #ededf2; }
+
+/* ══ End card: Web Companion × Massive, onelaunch-file-scanning's layout in Massive's colours ══════════ */
+
+.wc-end { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: radial-gradient(ellipse 60% 42% at 50% 112%, rgba(215, 73, 57, .30), transparent 70%), var(--wc-m-bg); }
+.wc-end-grid { position: absolute; inset: 0; opacity: .18; background-image: radial-gradient(circle, rgba(96, 118, 145, .7) 1.5px, transparent 1.5px); background-size: 72px 72px; background-position: 36px 36px; }
+.wc-end-stack { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 64px; }
+.wc-end-row { display: flex; align-items: center; gap: 72px; transform-origin: 50% 50%; }
+.wc-end-shot { position: relative; width: 860px; height: 484px; flex: none; border-radius: 12px; overflow: hidden; border: 1px solid rgba(250,244,236,.08); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.wc-end-shot .wc-space { transform: scale(.6048); }
+.wc-end-copy { flex: none; width: max-content; display: flex; flex-direction: column; align-items: flex-start; gap: 36px; }
+.wc-end-h { margin: 0 0 -8px; font-family: var(--wc-brand); font-weight: 800; font-size: 76px; line-height: .98; letter-spacing: -0.04em; color: var(--wc-m-cream); }
+.wc-end-h span { display: block; white-space: nowrap; }
+.wc-end-pill { height: 76px; padding: 0 42px; border-radius: 38px; background: var(--wc-m-red); color: var(--wc-m-cream); font-family: var(--wc-brand); font-weight: 600; font-size: 30px; display: flex; align-items: center; }
+.wc-end-claims { display: flex; justify-content: center; align-items: center; gap: 22px; font-family: var(--wc-brand); font-size: 27px; color: var(--wc-m-cream-mid); }
+.wc-end-claims i { width: 8px; height: 8px; border-radius: 50%; background: var(--wc-m-red); }
+
+.wc-lockup { display: flex; align-items: center; gap: 16px; height: 72px; }
+.wc-lockup .wc-w { width: 74px; height: 52px; }
+.wc-cw { font-family: var(--wc-brand); font-weight: 700; font-size: 46px; letter-spacing: -0.02em; color: var(--wc-m-cream); white-space: nowrap; }
+.wc-lx { font-family: var(--wc-brand); font-weight: 300; font-size: 42px; color: var(--wc-m-cream-dim); margin: 0 4px; }
+.wc-mv { display: block; width: 228px; height: 62px; flex: none; background: url(assets/brand/massive-logo-negative.svg) 0 0 / 228px 62px no-repeat; }
+
+/* ── The laptop and camera (js/camera.js) ── */
+.cam-stage { position: absolute; inset: 0; overflow: hidden; perspective: 2400px; perspective-origin: 960px 540px;
+  background: radial-gradient(ellipse 70% 60% at 50% 42%, #15151c 0%, #07070a 62%, #000 100%); }
+.cam-world { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-style: preserve-3d; transform-origin: 0 0; }
+.cam-lid { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-style: preserve-3d; transform-origin: 960px 1144px; }
+.cam-bezel { position: absolute; left: -64px; top: -64px; width: 2048px; height: 1208px; border-radius: 58px; transform: translateZ(-2px);
+  background: linear-gradient(180deg, #2b2b31 0%, #0d0d10 5%, #060608 100%); box-shadow: inset 0 0 0 3px #45454c, inset 0 0 0 7px #0a0a0b; }
+.cam-bezel::after { content: ""; position: absolute; left: 3px; right: 3px; top: 3px; height: 64px; border-radius: 55px 55px 0 0;
+  background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0)); }
+.cam-back { position: absolute; left: -64px; top: -64px; width: 2048px; height: 1208px; border-radius: 58px; transform: translateZ(-12px);
+  background: linear-gradient(160deg, #34353b 0%, #1c1d21 55%, #121215 100%); box-shadow: inset 0 0 0 3px #4a4b52; }
+.cam-dark { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #050507; transform: translateZ(0.5px); }
+.cam-glare { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; transform: translateZ(1px);
+  background: linear-gradient(118deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 38%); }
+.cam-base { position: absolute; left: -110px; top: 1144px; width: 2140px; height: 1420px; border-radius: 0 0 70px 70px;
+  transform-origin: 50% 0; transform: rotateX(90deg); background: linear-gradient(180deg, #1c1c21 0%, #141418 45%, #0b0b0d 100%);
+  box-shadow: inset 0 0 0 3px #2e2e34, 0 0 160px rgba(0,0,0,.6); }
+.cam-hinge { position: absolute; left: 260px; right: 260px; top: 0; height: 40px; border-radius: 0 0 14px 14px; background: linear-gradient(180deg, #050506, #111114); }
+.cam-keys { position: absolute; left: 190px; right: 190px; top: 110px; height: 620px; border-radius: 18px; background-color: #0e0e11;
+  background-image: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,0) 45%), repeating-linear-gradient(90deg, transparent 0 110px, #08080a 110px 120px), repeating-linear-gradient(0deg, transparent 0 100px, #08080a 100px 110px); }
+.cam-pad { position: absolute; left: 50%; top: 800px; width: 760px; height: 460px; margin-left: -380px; border-radius: 22px;
+  background: #17171b; box-shadow: inset 0 0 0 2px #26262b; }

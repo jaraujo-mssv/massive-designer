@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Free file scanning in Web Companion</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="lib/frame-kit.js"></script>
+    <script src="js/consent-kit.js"></script>
+    <script src="js/taskbar-art.js"></script>
+    <script src="js/pc-desktop.js"></script>
+    <script src="js/wc-ui.js"></script>
+    <script src="js/captions-data.js"></script>
+    <script src="js/wc-story.js"></script>
+    <link rel="stylesheet" href="lib/frame-kit.css" />
+    <link rel="stylesheet" href="wc.css" />
+    <style>
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000;
+      }
+      #stage {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        font-family: var(--wc-cap);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      #wc-ground {
+        position: absolute;
+        inset: 0;
+        background: #0a0a0f;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Timing is generated: run `node timing.build.mjs` after editing SCRIPT.md or recording the voice. -->
+    <div id="stage" data-composition-id="web-companion-file-scanning" data-start="0" data-duration="47.633333" data-fps="30" data-width="1920" data-height="1080">
+      <div id="wc-ground" class="clip" data-start="0" data-duration="47.633333" data-track-index="0"></div>
+
+      <!-- The screen recording: one continuous desktop, cut into scenes at the voice lines (js/wc-story.js) -->
+      <div id="s1-open" class="clip scene" data-composition-id="s1-open" data-composition-src="compositions/01-open.html"
+        data-start="0" data-duration="5.333333" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="s2-update" class="clip scene" data-composition-id="s2-update" data-composition-src="compositions/02-update.html"
+        data-start="5.333333" data-duration="6.566667" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="s3-consent" class="clip scene" data-composition-id="s3-consent" data-composition-src="compositions/03-consent.html"
+        data-start="11.9" data-duration="13.533333" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="s4-on" class="clip scene" data-composition-id="s4-on" data-composition-src="compositions/04-on.html"
+        data-start="25.433333" data-duration="6" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="s5-settings" class="clip scene" data-composition-id="s5-settings" data-composition-src="compositions/05-settings.html"
+        data-start="31.433333" data-duration="4.4" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="s6-off" class="clip scene" data-composition-id="s6-off" data-composition-src="compositions/06-off.html"
+        data-start="35.833333" data-duration="4.1" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="s7-end" class="clip scene" data-composition-id="s7-end" data-composition-src="compositions/07-end.html"
+        data-start="39.933333" data-duration="7.7" data-track-index="1" data-width="1920" data-height="1080"></div>
+
+      <!-- Subtitles over everything, for the whole film -->
+      <div id="wc-captions" class="clip" data-composition-id="wc-captions" data-composition-src="compositions/captions.html"
+        data-start="0" data-duration="47.633333" data-track-index="2" data-width="1920" data-height="1080"></div>
+
+      <!-- Fades up from black over 4 frames; no fade at the end, because the last frame is the poster (posterFromEnd). -->
+      <div id="wc-veil" class="clip wc-veil" data-start="0" data-duration="47.633333" data-track-index="3"></div>
+
+      <audio id="wc-voice" src="assets/voice/take-bce6b00e.mp3" data-start="0" data-duration="45.1" data-track-index="10" data-volume="1" data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":0},{"t":0.05,"v":1}]}]}'></audio>
+      <!-- Music bed at 0.07 (as in onelaunch-file-scanning), 1.5 s fades. 160 s track, so it never ends inside its clip. -->
+      <audio id="wc-music" src="assets/music/calm-lo-fi.mp3" data-start="0" data-duration="47.633333" data-track-index="11"
+        data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:0},{&quot;t&quot;:1.5,&quot;v&quot;:0.07},{&quot;t&quot;:46.133,&quot;v&quot;:0.07},{&quot;t&quot;:47.633333,&quot;v&quot;:0}]}]}"></audio>
+    </div>
+    <script>
+      (function () {
+        const FPS = 30;
+        // Length from the timing data, not the DOM (the Video tab's player strips data-duration at runtime).
+        const frames = Math.round(window.WC_CAPTIONS.total * FPS);
+        const veil = document.querySelector("#wc-veil");
+        const tl = gsap.timeline({ paused: true });
+        FrameKit.drive(tl, FPS, frames, (f) => {
+          veil.style.opacity = 1 - FrameKit.interpolate(f, [0, 4], [0, 1], FrameKit.CLAMP);
+        });
+        window.__timelines["web-companion-file-scanning"] = tl;
+      })();
+    </script>
+  </body>
+</html>

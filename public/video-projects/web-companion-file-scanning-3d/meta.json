@@ -1,0 +1,9 @@
+{
+  "id": "web-companion-file-scanning-3d",
+  "name": "Free file scanning in Web Companion (3D camera)",
+  "group": "massive",
+  "kind": "native",
+  "status": "draft",
+  "source": "Avanquest × Massive pitch: Web Companion screenshots and content/avanquest/; a copy of web-companion-file-scanning with a 3D laptop and camera moves, after onelaunch-file-scanning-3d",
+  "posterFromEnd": true
+}

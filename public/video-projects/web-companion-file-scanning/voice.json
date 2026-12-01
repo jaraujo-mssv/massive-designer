@@ -1,0 +1,657 @@
+{
+  "file": "assets/voice/take-bce6b00e.mp3",
+  "seconds": 45.12,
+  "voiceId": "v3p1kjzUvro6S76qmYmH",
+  "voiceName": "Mark - Solid, Clear and Dependable",
+  "modelId": "eleven_v3",
+  "stability": 0.55,
+  "similarityBoost": 0.75,
+  "style": 0,
+  "speed": 1,
+  "outputFormat": "mp3_44100_192",
+  "seed": 20260806,
+  "requestId": "o6k2HVjcuyLiDXAfWoWP",
+  "lines": [
+    {
+      "n": 1,
+      "heading": "Line 1 — Open Web Companion (Frame 1)",
+      "from": 0,
+      "to": 5.347,
+      "text": "Web Companion just updated, with a new free feature you unlock by giving consent.",
+      "words": [
+        {
+          "text": "Web",
+          "start": 0,
+          "end": 0.16
+        },
+        {
+          "text": "Companion",
+          "start": 0.224,
+          "end": 0.8
+        },
+        {
+          "text": "just",
+          "start": 0.848,
+          "end": 1.04
+        },
+        {
+          "text": "updated,",
+          "start": 1.1,
+          "end": 1.6
+        },
+        {
+          "text": "with",
+          "start": 1.712,
+          "end": 2.16
+        },
+        {
+          "text": "a",
+          "start": 2.2,
+          "end": 2.24
+        },
+        {
+          "text": "new",
+          "start": 2.3,
+          "end": 2.48
+        },
+        {
+          "text": "free",
+          "start": 2.56,
+          "end": 2.88
+        },
+        {
+          "text": "feature",
+          "start": 2.94,
+          "end": 3.36
+        },
+        {
+          "text": "you",
+          "start": 3.42,
+          "end": 3.6
+        },
+        {
+          "text": "unlock",
+          "start": 3.657,
+          "end": 4
+        },
+        {
+          "text": "by",
+          "start": 4.053,
+          "end": 4.16
+        },
+        {
+          "text": "giving",
+          "start": 4.194,
+          "end": 4.4
+        },
+        {
+          "text": "consent.",
+          "start": 4.47,
+          "end": 5.12
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "heading": "Line 2 — The update dialog (Frame 2)",
+      "from": 5.347,
+      "to": 11.893,
+      "text": "Right after the update, it introduces a File Reputation Scanner, and asks them to complete setup.",
+      "words": [
+        {
+          "text": "Right",
+          "start": 0.226,
+          "end": 0.493
+        },
+        {
+          "text": "after",
+          "start": 0.533,
+          "end": 0.733
+        },
+        {
+          "text": "the",
+          "start": 0.773,
+          "end": 0.893
+        },
+        {
+          "text": "update,",
+          "start": 0.962,
+          "end": 1.453
+        },
+        {
+          "text": "it",
+          "start": 1.506,
+          "end": 1.613
+        },
+        {
+          "text": "introduces",
+          "start": 1.678,
+          "end": 2.333
+        },
+        {
+          "text": "a",
+          "start": 2.413,
+          "end": 2.493
+        },
+        {
+          "text": "File",
+          "start": 2.573,
+          "end": 2.893
+        },
+        {
+          "text": "Reputation",
+          "start": 2.958,
+          "end": 3.613
+        },
+        {
+          "text": "Scanner,",
+          "start": 3.673,
+          "end": 4.573
+        },
+        {
+          "text": "and",
+          "start": 4.593,
+          "end": 4.653
+        },
+        {
+          "text": "asks",
+          "start": 4.733,
+          "end": 5.053
+        },
+        {
+          "text": "them",
+          "start": 5.085,
+          "end": 5.213
+        },
+        {
+          "text": "to",
+          "start": 5.266,
+          "end": 5.373
+        },
+        {
+          "text": "complete",
+          "start": 5.409,
+          "end": 5.693
+        },
+        {
+          "text": "setup.",
+          "start": 5.773,
+          "end": 6.253
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "heading": "Line 3 — Consent (Frame 3)",
+      "from": 11.893,
+      "to": 15.2,
+      "text": "Massive's consent comes first, in plain words:",
+      "words": [
+        {
+          "text": "Massive's",
+          "start": 0.292,
+          "end": 0.827
+        },
+        {
+          "text": "consent",
+          "start": 0.877,
+          "end": 1.227
+        },
+        {
+          "text": "comes",
+          "start": 1.28,
+          "end": 1.547
+        },
+        {
+          "text": "first,",
+          "start": 1.627,
+          "end": 2.187
+        },
+        {
+          "text": "in",
+          "start": 2.24,
+          "end": 2.347
+        },
+        {
+          "text": "plain",
+          "start": 2.4,
+          "end": 2.667
+        },
+        {
+          "text": "words:",
+          "start": 2.747,
+          "end": 3.147
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "heading": "Line 4 — What Massive uses (Frame 3)",
+      "from": 15.2,
+      "to": 21.51,
+      "text": "a small amount of the device's free resources and IP address, used to download public web data.",
+      "words": [
+        {
+          "text": "a",
+          "start": 0.16,
+          "end": 0.48
+        },
+        {
+          "text": "small",
+          "start": 0.52,
+          "end": 0.72
+        },
+        {
+          "text": "amount",
+          "start": 0.766,
+          "end": 1.04
+        },
+        {
+          "text": "of",
+          "start": 1.093,
+          "end": 1.2
+        },
+        {
+          "text": "the",
+          "start": 1.22,
+          "end": 1.28
+        },
+        {
+          "text": "device's",
+          "start": 1.337,
+          "end": 1.92
+        },
+        {
+          "text": "free",
+          "start": 1.968,
+          "end": 2.16
+        },
+        {
+          "text": "resources",
+          "start": 2.224,
+          "end": 2.8
+        },
+        {
+          "text": "and",
+          "start": 2.84,
+          "end": 2.96
+        },
+        {
+          "text": "IP",
+          "start": 3.067,
+          "end": 3.28
+        },
+        {
+          "text": "address,",
+          "start": 3.34,
+          "end": 4.16
+        },
+        {
+          "text": "used",
+          "start": 4.208,
+          "end": 4.4
+        },
+        {
+          "text": "to",
+          "start": 4.427,
+          "end": 4.48
+        },
+        {
+          "text": "download",
+          "start": 4.533,
+          "end": 4.96
+        },
+        {
+          "text": "public",
+          "start": 5.017,
+          "end": 5.36
+        },
+        {
+          "text": "web",
+          "start": 5.4,
+          "end": 5.52
+        },
+        {
+          "text": "data.",
+          "start": 5.6,
+          "end": 6.08
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "heading": "Line 5 — Nothing without consent (Frame 3)",
+      "from": 21.51,
+      "to": 25.432,
+      "text": "Nothing from Massive is installed or runs without consent.",
+      "words": [
+        {
+          "text": "Nothing",
+          "start": 0.23,
+          "end": 0.65
+        },
+        {
+          "text": "from",
+          "start": 0.698,
+          "end": 0.89
+        },
+        {
+          "text": "Massive",
+          "start": 0.95,
+          "end": 1.37
+        },
+        {
+          "text": "is",
+          "start": 1.423,
+          "end": 1.53
+        },
+        {
+          "text": "installed",
+          "start": 1.586,
+          "end": 2.09
+        },
+        {
+          "text": "or",
+          "start": 2.17,
+          "end": 2.33
+        },
+        {
+          "text": "runs",
+          "start": 2.41,
+          "end": 2.73
+        },
+        {
+          "text": "without",
+          "start": 2.77,
+          "end": 3.05
+        },
+        {
+          "text": "consent.",
+          "start": 3.12,
+          "end": 3.69
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "heading": "Line 6 — Accept (Frame 4)",
+      "from": 25.432,
+      "to": 31.431,
+      "text": "They click Accept. The scanner installs and turns on, and a notification confirms it.",
+      "words": [
+        {
+          "text": "They",
+          "start": 0.232,
+          "end": 0.488
+        },
+        {
+          "text": "click",
+          "start": 0.515,
+          "end": 0.648
+        },
+        {
+          "text": "Accept.",
+          "start": 0.728,
+          "end": 1.648
+        },
+        {
+          "text": "The",
+          "start": 1.758,
+          "end": 2.088
+        },
+        {
+          "text": "scanner",
+          "start": 2.138,
+          "end": 2.488
+        },
+        {
+          "text": "installs",
+          "start": 2.559,
+          "end": 3.128
+        },
+        {
+          "text": "and",
+          "start": 3.168,
+          "end": 3.288
+        },
+        {
+          "text": "turns",
+          "start": 3.328,
+          "end": 3.528
+        },
+        {
+          "text": "on,",
+          "start": 3.661,
+          "end": 4.008
+        },
+        {
+          "text": "and",
+          "start": 4.028,
+          "end": 4.088
+        },
+        {
+          "text": "a",
+          "start": 4.128,
+          "end": 4.168
+        },
+        {
+          "text": "notification",
+          "start": 4.223,
+          "end": 4.888
+        },
+        {
+          "text": "confirms",
+          "start": 4.95,
+          "end": 5.448
+        },
+        {
+          "text": "it.",
+          "start": 5.501,
+          "end": 5.688
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "heading": "Line 7 — Settings (Frame 5)",
+      "from": 31.431,
+      "to": 35.832,
+      "text": "Changing their mind is one switch, in Web Companion's Settings.",
+      "words": [
+        {
+          "text": "Changing",
+          "start": 0.311,
+          "end": 0.809
+        },
+        {
+          "text": "their",
+          "start": 0.836,
+          "end": 0.969
+        },
+        {
+          "text": "mind",
+          "start": 1.049,
+          "end": 1.369
+        },
+        {
+          "text": "is",
+          "start": 1.449,
+          "end": 1.609
+        },
+        {
+          "text": "one",
+          "start": 1.689,
+          "end": 1.929
+        },
+        {
+          "text": "switch,",
+          "start": 1.998,
+          "end": 2.569
+        },
+        {
+          "text": "in",
+          "start": 2.596,
+          "end": 2.649
+        },
+        {
+          "text": "Web",
+          "start": 2.709,
+          "end": 2.889
+        },
+        {
+          "text": "Companion's",
+          "start": 2.945,
+          "end": 3.729
+        },
+        {
+          "text": "Settings.",
+          "start": 3.76,
+          "end": 4.249
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "heading": "Line 8 — Off (Frame 6)",
+      "from": 35.832,
+      "to": 39.93,
+      "text": "Turn it off, and Massive stops. The scanner goes with it.",
+      "words": [
+        {
+          "text": "Turn",
+          "start": 0.152,
+          "end": 0.408
+        },
+        {
+          "text": "it",
+          "start": 0.435,
+          "end": 0.488
+        },
+        {
+          "text": "off,",
+          "start": 0.588,
+          "end": 1.048
+        },
+        {
+          "text": "and",
+          "start": 1.088,
+          "end": 1.208
+        },
+        {
+          "text": "Massive",
+          "start": 1.258,
+          "end": 1.608
+        },
+        {
+          "text": "stops.",
+          "start": 1.701,
+          "end": 2.169
+        },
+        {
+          "text": "The",
+          "start": 2.328,
+          "end": 2.808
+        },
+        {
+          "text": "scanner",
+          "start": 2.858,
+          "end": 3.208
+        },
+        {
+          "text": "goes",
+          "start": 3.256,
+          "end": 3.448
+        },
+        {
+          "text": "with",
+          "start": 3.496,
+          "end": 3.688
+        },
+        {
+          "text": "it.",
+          "start": 3.741,
+          "end": 3.928
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "heading": "Line 9 — End card (Frame 7)",
+      "from": 39.93,
+      "to": 45.12,
+      "text": "One prompt after an update, one click, and an off switch. Let's ship it.",
+      "words": [
+        {
+          "text": "One",
+          "start": 0.17,
+          "end": 0.95
+        },
+        {
+          "text": "prompt",
+          "start": 0.996,
+          "end": 1.27
+        },
+        {
+          "text": "after",
+          "start": 1.323,
+          "end": 1.59
+        },
+        {
+          "text": "an",
+          "start": 1.617,
+          "end": 1.67
+        },
+        {
+          "text": "update,",
+          "start": 1.727,
+          "end": 2.31
+        },
+        {
+          "text": "one",
+          "start": 2.35,
+          "end": 2.47
+        },
+        {
+          "text": "click,",
+          "start": 2.55,
+          "end": 3.11
+        },
+        {
+          "text": "and",
+          "start": 3.13,
+          "end": 3.19
+        },
+        {
+          "text": "an",
+          "start": 3.243,
+          "end": 3.35
+        },
+        {
+          "text": "off",
+          "start": 3.39,
+          "end": 3.51
+        },
+        {
+          "text": "switch.",
+          "start": 3.579,
+          "end": 4.27
+        },
+        {
+          "text": "Let's",
+          "start": 4.34,
+          "end": 4.63
+        },
+        {
+          "text": "ship",
+          "start": 4.678,
+          "end": 4.87
+        },
+        {
+          "text": "it.",
+          "start": 4.923,
+          "end": 5.19
+        }
+      ]
+    }
+  ]
+}

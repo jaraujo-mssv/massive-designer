@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 28" width="40" height="28">
+  <!-- Adaware Web Companion's "W", redrawn from the screenshots: an orange left arm, a yellow right arm and a red-orange peak. -->
+  <defs>
+    <clipPath id="w-shape"><path d="M1 1H39L25.6 26.6H22L19.4 18L16.6 26.6H13Z"/></clipPath>
+    <linearGradient id="w-peak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff5a1c"/><stop offset="1" stop-color="#ff9326"/></linearGradient>
+  </defs>
+  <g clip-path="url(#w-shape)">
+    <rect width="40" height="28" fill="#ffb526"/>
+    <path d="M0 0h11.2l7.4 28H0z" fill="#ff9b13"/>
+    <path d="M12.6 28L19.6 7.4L26.4 28z" fill="url(#w-peak)"/>
+  </g>
+</svg>

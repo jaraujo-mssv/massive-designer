@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+        }
+      </style>
+      <!-- Frame 4, On: the cursor clicks Accept; the installer runs to 100%, the Dashboard reads Enabled and a toast confirms it -->
+      <div id="root" data-composition-id="s4-on" data-width="1920" data-height="1080" data-duration="6">
+        <div class="pc-desktop" data-pinned></div>
+      </div>
+      <script>
+        // The desktop and Web Companion at this scene's slice of the one continuous recording (js/wc-story.js).
+        WebCompanionStory.scene("s4-on");
+      </script>
+    </template>
+  </body>
+</html>

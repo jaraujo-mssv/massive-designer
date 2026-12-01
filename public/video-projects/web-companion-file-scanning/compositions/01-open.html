@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+        }
+      </style>
+      <!-- Frame 1, Open Web Companion: the cursor clicks it in the taskbar and it opens on its Dashboard -->
+      <div id="root" data-composition-id="s1-open" data-width="1920" data-height="1080" data-duration="5.333333">
+        <div class="pc-desktop" data-pinned></div>
+      </div>
+      <script>
+        // The desktop and Web Companion at this scene's slice of the one continuous recording (js/wc-story.js).
+        WebCompanionStory.scene("s1-open");
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,208 @@
+/*
+ * pc-cleaner-free-users: the video's one stylesheet (linked from index.html).
+ *
+ * A Windows 11 screen recording in onelaunch-file-scanning's style (wallpaper, taskbar, cursor from js/pc-desktop.js),
+ * with PC Cleaner's own light UI rebuilt from the Avanquest screenshots (1280×800) in a 1422×800 screen space
+ * (js/pcc-ui.js), scaled 1.35× to fill 1920×1080. Windows are centred on the desktop above the taskbar (742 high in
+ * screen space) and toasts sit bottom right, where Windows puts them; the subtitles may pass over both. Inter stands in for PC Cleaner's Roboto. Subtitles and the end
+ * card follow onelaunch-file-scanning, in Massive's colours. Font families are named here only.
+ */
+
+@font-face { font-family: "Inter"; src: url(assets/fonts/inter.ttf) format("truetype"); font-weight: 100 900; font-style: normal; font-display: block; }
+@font-face { font-family: "Outfit"; src: url(assets/fonts/outfit.ttf) format("truetype"); font-weight: 100 900; font-style: normal; font-display: block; }
+
+:root {
+  /* Massive's colours (brand/BRAND.md) for the end card */
+  --pcc-m-bg: #0a0a0f;
+  --pcc-m-red: #d74939;
+  --pcc-m-cream: #faf4ec;
+  --pcc-m-cream-mid: rgba(250, 244, 236, 0.75);
+  --pcc-m-cream-dim: rgba(250, 244, 236, 0.55);
+  --pcc-brand: "Outfit", system-ui, sans-serif;
+  --pcc-ui: "Inter", system-ui, sans-serif;
+  --pcc-cap: "Inter", system-ui, sans-serif;
+  /* PC Cleaner (content/avanquest/pc-cleaner.md, Look) */
+  --pcc-green: #008c00;
+  --pcc-green-hover: #007200;
+  --pcc-toast-green: #00ae4f;
+  --pcc-link: #2375be;
+  --pcc-check: #4174c9;
+  --pcc-chrome: #585858;
+}
+
+/* ══ The desktop (js/pc-desktop.js) ═══════════════════════════════════════════════════════════════ */
+
+.pc-wallpaper { background: #0a0a0f url(assets/images/wallpaper.jpg) center / cover no-repeat; }
+.pc-pinned-app { background: url(assets/pc-cleaner/leaf.svg) center / contain no-repeat; }
+.pcc-veil { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #000; }
+
+/* ══ The screen space: 1422×800, scaled 1.35× ═════════════════════════════════════════════════════ */
+
+.pcc-space { position: absolute; left: 0; top: 0; width: 1422px; height: 800px; transform: scale(1.35); transform-origin: 0 0; font-family: var(--pcc-ui); color: #222; -webkit-font-smoothing: antialiased; }
+.pcc-space, .pcc-space *, .pcc-space *::before, .pcc-space *::after { box-sizing: border-box; }
+.pcc-space p, .pcc-space ul { margin: 0; }
+.pcc-space b { font-weight: inherit; }
+
+/* Resting state: the scenes reveal the rest (js/pcc-story.js sets inline styles every frame). */
+.pcc-space .pcc-toast, .pcc-space .pcc-upd, .pcc-space .pcc-rec, .pcc-space .pcc-ws, .pcc-space .pcc-app,
+.pcc-space .pcc-ws-menu, .pcc-space .pcc-ws-fly, .pcc-space .pcc-pg-toolbox, .pcc-space .pcc-pg-auto,
+.pcc-space .pcc-tick { opacity: 0; }
+
+.pcc-leaf { display: inline-block; flex: none; background: url(assets/pc-cleaner/leaf.svg) center / contain no-repeat; }
+
+/* Checkboxes (PC Cleaner's blue) */
+.pcc-cb { position: relative; display: inline-block; flex: none; width: 15px; height: 15px; border: 1px solid #767676; border-radius: 2px; background: #fff; }
+.pcc-cb .pcc-tick { position: absolute; left: -1px; top: -1px; width: 15px; height: 15px; border-radius: 2px; background: var(--pcc-check); display: flex; align-items: center; justify-content: center; }
+
+/* Buttons: 168×42, solid green or white outlined (the uninstaller's Cancel / Remove) */
+.pcc-btn { width: 168px; height: 42px; display: flex; align-items: center; justify-content: center; border-radius: 2px; font-size: 16px; }
+.pcc-btn-go { background: var(--pcc-green); color: #fff; }
+.pcc-btn-alt { background: #fff; color: #1a1a1a; border: 1.5px solid #179017; }
+
+/* ══ PC Cleaner's tray toast (060906), bottom right above the taskbar; subtitles may pass over it ══════ */
+
+.pcc-toast { position: absolute; right: 12px; bottom: 66px; width: 440px; background: #fff; border: 1px solid #c9c9c9; box-shadow: 0 8px 28px rgba(0,0,0,.32); }
+.pcc-toast-hd { height: 38px; display: flex; align-items: center; padding: 0 10px; border-bottom: 1px solid #e4e4e4; font-size: 13px; color: #222; }
+.pcc-toast-hd i { flex: 1; }
+.pcc-toast-hd span { margin-left: 14px; display: flex; }
+.pcc-toast-body { padding: 12px 26px 22px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.pcc-toast-body .pcc-leaf { width: 46px; height: 46px; }
+.pcc-toast-t { margin-top: 8px !important; font-size: 16px; font-weight: 700; color: #111; }
+.pcc-toast-x { margin-top: 6px !important; font-size: 14.5px; line-height: 1.45; color: #222; }
+.pcc-toast-btn { margin-top: 16px; width: 190px; height: 42px; display: flex; align-items: center; justify-content: center; background: var(--pcc-toast-green); color: #fff; font-size: 15px; }
+
+/* ══ The uninstaller-style windows (061152): the update screen and the new uninstall screen ══════════ */
+
+.pcc-upd, .pcc-rec { position: absolute; background: #fff; border: 1px solid #bdbdbd; box-shadow: 0 14px 44px rgba(0,0,0,.36), 0 2px 6px rgba(0,0,0,.12); }
+.pcc-upd { left: 331px; top: 95px; width: 760px; } /* centred on the desktop above the taskbar (742 high) */
+.pcc-rec { left: 301px; top: 126px; width: 820px; }
+.pcc-uh { height: 64px; display: flex; align-items: center; padding: 0 18px 0 18px; }
+.pcc-uh .pcc-leaf { width: 40px; height: 40px; }
+.pcc-uh-name { margin-left: 10px; font-size: 22px; font-weight: 500; color: #333; }
+.pcc-uh i { flex: 1; }
+.pcc-uh-lang { font-size: 14px; color: #222; display: flex; align-items: center; gap: 18px; margin-right: 26px; }
+.pcc-ub { padding: 8px 36px 24px; }
+.pcc-uh1 { font-size: 26px; font-weight: 700; color: #2a2a2a; text-align: center; letter-spacing: -0.01em; }
+.pcc-us { margin-top: 8px !important; font-size: 15.5px; color: #444; text-align: center; }
+
+.pcc-feats { margin-top: 18px; background: #f3f3f3; border-radius: 8px; padding: 10px 22px; }
+.pcc-feat { display: flex; align-items: center; gap: 14px; height: 50px; }
+.pcc-feat-t { font-size: 15.5px; color: #1a1a1a; }
+.pcc-feat-s { font-size: 13px; color: #6b6b6b; margin-top: 2px !important; }
+
+.pcc-consent { margin-top: 16px; border: 1px solid #e2e2e2; border-radius: 4px; padding: 13px 16px 11px; background: #fff; }
+.pcc-consent p { font-size: 13.2px; line-height: 1.55; color: #444; }
+.pcc-links { margin-top: 8px; display: flex; gap: 22px; font-size: 13px; }
+.pcc-links span { color: var(--pcc-link); }
+.pcc-ubtns { margin-top: 18px; display: flex; justify-content: center; gap: 14px; }
+
+/* The new uninstall screen: what they'd miss */
+.pcc-miss { margin-top: 16px; display: flex; gap: 14px; }
+.pcc-miss > div { flex: 1; background: #f3f3f3; border-radius: 8px; padding: 14px 20px; }
+.pcc-miss-k { font-size: 14px; color: #444; }
+.pcc-miss-v { margin-top: 4px !important; font-size: 24px; font-weight: 700; color: var(--pcc-green); letter-spacing: -0.01em; }
+.pcc-miss ul { list-style: none; padding: 0; margin: 6px 0 0 !important; }
+.pcc-miss li { display: flex; align-items: center; gap: 10px; font-size: 15px; color: #1a1a1a; height: 27px; }
+
+/* ══ Windows Settings › Apps › Installed apps (dark) ═══════════════════════════════════════════════ */
+
+.pcc-ws { position: absolute; left: 231px; top: 105px; width: 960px; height: 532px; background: #202020; border: 1px solid #3b3b3b; border-radius: 8px; box-shadow: 0 16px 48px rgba(0,0,0,.5); color: #fff; font-size: 14px; overflow: hidden; }
+.pcc-ws-tb { height: 38px; display: flex; align-items: center; padding-left: 16px; font-size: 12.5px; color: #e6e6e6; }
+.pcc-ws-tb i { flex: 1; }
+.pcc-ws-tb span { width: 46px; height: 38px; display: flex; align-items: center; justify-content: center; }
+.pcc-ws-side { position: absolute; left: 0; top: 38px; width: 270px; bottom: 0; padding: 6px 10px 0 14px; }
+.pcc-ws-find { height: 34px; border-radius: 4px; background: #2d2d2d; border-bottom: 1px solid #8a8a8a; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; color: #c5c5c5; font-size: 13.5px; margin-bottom: 10px; }
+.pcc-ws-nav { position: relative; height: 38px; display: flex; align-items: center; gap: 14px; padding-left: 12px; border-radius: 4px; font-size: 14px; color: #fff; }
+.pcc-ws-nav.is-on { background: #2d2d2d; }
+.pcc-ws-nav.is-on::before { content: ""; position: absolute; left: 0; top: 11px; width: 3px; height: 16px; border-radius: 2px; background: #60cdff; }
+.pcc-ws-main { position: absolute; left: 286px; top: 38px; right: 26px; bottom: 0; }
+.pcc-ws-h { font-size: 28px; font-weight: 600; letter-spacing: -0.01em; margin: 10px 0 20px !important; display: flex; align-items: center; gap: 14px; }
+.pcc-ws-h span { color: #a8a8a8; font-weight: 400; }
+.pcc-ws-search { width: 300px; height: 34px; border-radius: 4px; background: #2d2d2d; border-bottom: 2px solid #60cdff; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 14px; }
+.pcc-ws-count { margin: 18px 0 8px !important; display: flex; justify-content: space-between; font-size: 13.5px; color: #d0d0d0; }
+.pcc-ws-row { position: relative; height: 66px; margin-bottom: 4px; border-radius: 6px; background: #2b2b2b; display: flex; align-items: center; padding: 0 16px; gap: 16px; }
+.pcc-ws-row-ico { width: 32px; height: 32px; flex: none; }
+.pcc-ws-row-t { font-size: 14.5px; }
+.pcc-ws-row-s { font-size: 12.5px; color: #c8c8c8; margin-top: 3px !important; }
+.pcc-ws-row i { flex: 1; }
+.pcc-ws-dots { width: 36px; height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 18px; letter-spacing: 1px; color: #fff; }
+.pcc-ws-menu { position: absolute; right: 12px; top: 206px; width: 180px; padding: 4px; background: #2c2c2c; border: 1px solid #454545; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+.pcc-ws-mi { height: 34px; padding: 0 12px; border-radius: 4px; display: flex; align-items: center; font-size: 14px; }
+.pcc-ws-mi.is-off { color: #8a8a8a; }
+.pcc-ws-fly { position: absolute; right: 12px; top: 206px; width: 330px; padding: 16px; background: #2c2c2c; border: 1px solid #454545; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+.pcc-ws-fly p { font-size: 14px; line-height: 1.45; }
+.pcc-ws-fly-btn { margin: 16px 0 0 auto; width: 120px; height: 32px; border-radius: 4px; background: #60cdff; color: #000; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+
+/* ══ PC Cleaner's main window (060815, 060538, 060830), centred ═══════════════════════════════════════ */
+
+.pcc-app { position: absolute; left: 287px; top: 95px; width: 848px; height: 552px; background: var(--pcc-chrome); padding: 0 4px 4px; box-shadow: 0 14px 44px rgba(0,0,0,.36); }
+.pcc-tb { height: 57px; display: flex; align-items: center; padding-left: 14px; }
+.pcc-tb .pcc-leaf { width: 40px; height: 40px; }
+.pcc-tb-name { margin-left: 8px; line-height: 1; }
+.pcc-tb-name small { display: block; font-size: 13px; font-weight: 500; color: #9ccb3b; }
+.pcc-tb-name b { display: block; font-size: 22px; font-weight: 500; color: #fff; margin-top: 1px; }
+.pcc-tb i { flex: 1; }
+.pcc-tb-ico { width: 34px; height: 30px; display: flex; align-items: center; justify-content: center; }
+.pcc-tabs { position: relative; height: 44px; display: flex; gap: 4px; padding: 4px 4px 0; background: #fff; } /* grey tabs on white, as in 060815 */
+.pcc-tab { position: relative; flex: 1; display: flex; align-items: center; gap: 10px; padding-left: 14px; background: #585858; color: #fff; font-size: 15px; font-weight: 600; }
+.pcc-tab-g { display: flex; width: 22px; justify-content: center; }
+.pcc-tab-bg { position: absolute; inset: 0; background: #fff; opacity: 0; }
+.pcc-tab-home { color: #111; }
+.pcc-tab-home .pcc-tab-bg { opacity: 1; } /* Home is the open tab at rest; js/pcc-story.js moves it to Toolbox */
+.pcc-tab > span { position: relative; display: flex; align-items: center; gap: 10px; }
+.pcc-body { position: relative; height: 447px; background: #fff; overflow: hidden; }
+.pcc-pg-home, .pcc-pg-toolbox, .pcc-pg-auto { position: absolute; inset: 0; }
+.pcc-pg-home { background: #fff url(assets/pc-cleaner/home.png) 0 0 / 840px 423px no-repeat; }
+
+.pcc-tbx-h { text-align: center; font-size: 16px; font-weight: 600; color: #111; margin: 24px 0 18px !important; }
+.pcc-tbx-grid { display: grid; grid-template-columns: 393px 393px; gap: 8px 6px; justify-content: center; }
+.pcc-card { position: relative; height: 80px; border: 2px solid #d1d1d1; border-radius: 3px; display: flex; align-items: center; padding-left: 16px; gap: 16px; }
+.pcc-card-ico { width: 36px; height: 36px; flex: none; background: center / contain no-repeat; }
+.pcc-card-t { font-size: 15.5px; font-weight: 600; color: #111; }
+.pcc-card-s { font-size: 13.5px; color: #333; line-height: 1.3; margin-top: 2px !important; }
+.pcc-badge { position: absolute; right: 12px; top: -2px; padding: 0 10px; line-height: 18px; background: #5bb72b; color: #fff; font-size: 12px; }
+.pcc-card-hov { position: absolute; inset: -2px; border: 2px solid #80c680; border-radius: 3px; opacity: 0; }
+
+.pcc-auto-hd { display: flex; align-items: center; gap: 14px; margin: 12px 22px 0; padding-bottom: 10px; border-bottom: 2px solid #d9d9d9; }
+.pcc-auto-hd .pcc-card-ico { width: 38px; height: 38px; }
+.pcc-auto-t { font-size: 16px; font-weight: 600; color: #111; }
+.pcc-auto-s { font-size: 14px; color: #333; margin-top: 2px !important; }
+.pcc-auto { padding: 10px 44px 0; }
+.pcc-sec { font-size: 16px; font-weight: 600; color: #111; margin: 6px 0 6px !important; }
+.pcc-row { display: flex; align-items: center; gap: 12px; height: 26px; margin-left: 50px; font-size: 14.5px; color: #1a1a1a; }
+.pcc-freq { display: flex; align-items: center; gap: 12px; height: 34px; margin-left: 50px; font-size: 14.5px; }
+.pcc-sel { height: 28px; border: 1px solid #8c8c8c; display: flex; align-items: center; padding: 0 12px; gap: 46px; font-size: 14px; }
+.pcc-mrow { position: relative; margin: 4px 0 0 50px; padding: 8px 12px 8px 10px; border-radius: 4px; background: #f4f9f1; border: 1px solid #cfe6c4; display: flex; gap: 12px; }
+.pcc-mrow .pcc-cb { margin-top: 2px; }
+.pcc-mrow-t { font-size: 14.5px; color: #111; display: flex; align-items: center; gap: 10px; }
+.pcc-new { font-size: 10.5px; font-weight: 700; letter-spacing: .05em; color: #fff; background: #5bb72b; padding: 0 7px; line-height: 16px; }
+.pcc-mrow-s { font-size: 12.8px; line-height: 1.45; color: #444; margin-top: 3px !important; max-width: 610px; }
+.pcc-mrow .pcc-links { margin-top: 4px; font-size: 12.5px; }
+.pcc-auto-btns { position: absolute; right: 22px; bottom: 16px; display: flex; gap: 10px; }
+.pcc-auto-btns .pcc-btn-alt { border-color: #2459b1; color: #2459b1; font-weight: 600; }
+
+/* ══ Subtitles (sparktray-campaign Caption.tsx): one page per voice line, words light up as they're said ══ */
+
+.pcc-cap-page { position: absolute; left: 134px; right: 134px; top: 832px; height: 170px; display: flex; align-items: center; justify-content: center; }
+.pcc-cap-text { margin: 0; text-align: center; text-wrap: balance; font-family: var(--pcc-cap); font-weight: 700; font-size: 46px; line-height: 1.22; letter-spacing: -0.02em; color: #ededf2; -webkit-text-stroke: 3px #000; paint-order: stroke fill; }
+
+/* ══ End card: PC Cleaner × Massive, onelaunch-file-scanning's layout in Massive's colours ═════════════ */
+
+.pcc-end { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: radial-gradient(ellipse 60% 42% at 50% 112%, rgba(215, 73, 57, .30), transparent 70%), var(--pcc-m-bg); }
+.pcc-end-grid { position: absolute; inset: 0; opacity: .18; background-image: radial-gradient(circle, rgba(96, 118, 145, .7) 1.5px, transparent 1.5px); background-size: 72px 72px; background-position: 36px 36px; }
+.pcc-end-stack { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 64px; }
+.pcc-end-row { display: flex; align-items: center; gap: 72px; transform-origin: 50% 50%; }
+.pcc-end-shot { position: relative; width: 860px; height: 484px; flex: none; border-radius: 12px; overflow: hidden; border: 1px solid rgba(250,244,236,.08); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.pcc-end-shot .pcc-space { transform: scale(.6048); }
+.pcc-end-copy { flex: none; width: max-content; display: flex; flex-direction: column; align-items: flex-start; gap: 36px; }
+.pcc-end-h { margin: 0 0 -8px; font-family: var(--pcc-brand); font-weight: 800; font-size: 76px; line-height: .98; letter-spacing: -0.04em; color: var(--pcc-m-cream); }
+.pcc-end-h span { display: block; white-space: nowrap; }
+.pcc-end-pill { height: 76px; padding: 0 42px; border-radius: 38px; background: var(--pcc-m-red); color: var(--pcc-m-cream); font-family: var(--pcc-brand); font-weight: 600; font-size: 30px; display: flex; align-items: center; }
+.pcc-end-claims { display: flex; justify-content: center; align-items: center; gap: 22px; font-family: var(--pcc-brand); font-size: 27px; color: var(--pcc-m-cream-mid); }
+.pcc-end-claims i { width: 8px; height: 8px; border-radius: 50%; background: var(--pcc-m-red); }
+
+.pcc-lockup { display: flex; align-items: center; gap: 16px; height: 72px; }
+.pcc-lockup .pcc-leaf { width: 66px; height: 66px; }
+.pcc-cw { font-family: var(--pcc-brand); font-weight: 700; font-size: 46px; letter-spacing: -0.02em; color: var(--pcc-m-cream); }
+.pcc-lx { font-family: var(--pcc-brand); font-weight: 300; font-size: 42px; color: var(--pcc-m-cream-dim); margin: 0 4px; }
+.pcc-mv { display: block; width: 228px; height: 62px; background: url(assets/brand/massive-logo-negative.svg) 0 0 / 228px 62px no-repeat; }

@@ -53,7 +53,7 @@ Rules:
 - **Duplicate names:** both rows are kept as separate tiles, and a warning is shown.
 - **Currency:** Bento tiles show a compact value such as `$4.2T`. If the sheet's values use another symbol (such as `€`), that symbol is used instead.
 - **Google Sheets:** the sheet must be shared as "Anyone with the link can view". Import by URL, or open `/top-list?e=<sheet id or url>`. The dashboard's "Open in editor" uses the `?e=` link.
-- **Examples:** the Import section lists example sheets with **Load** and **Open** (`EXAMPLES` in `constants.ts`): the AI Infrastructure Bento sheet, and three top lists from the Master Spreadsheet (Top Frontier AI Labs, which has valuations and becomes a Bento map; 10 Web Scraping APIs; Top 10 AI SDRs). They must stay shared as "Anyone with the link can view".
+- **Examples:** the Import section lists example sheets with **Load** and **Open** (`EXAMPLES` in `constants.ts`): the AI Infrastructure Bento sheet, and three top lists from the Master Spreadsheet (Top Frontier AI Labs, which has valuations and becomes a Bento map; Top 10 ETL Platforms; Top 10 AI SDRs; 10 Web Scraping APIs was removed in Nov 2026, when its sheet stopped being shared). They must stay shared as "Anyone with the link can view".
 
 ## Bento layout
 
@@ -152,7 +152,8 @@ Every tile aims to show **logo, name and value**: stacked, or side by side on wi
 
 - **Sizes:** **Vertical 1080 × 1350** (default), **Square 1080 × 1080** and **Horizontal 1920 × 1080**.
 - **Frame:** the title and subtitle header at the top and "Presented by" in the corner, same as Market Map. The treemap fills the rest of the canvas.
-- **Themes:** the shared theme list in `src/shared/canvas/themes.ts`: **Classic Light** (the default), **Classic Dark**, **Light** and **Dark**. They're picked from a row of live preview cards; see Themes in [market-map.md](market-map.md). The legacy themes recreate the pre-revamp Top List; see Legacy themes below. Under Dark and Light:
+- **Empty canvas:** before a sheet is loaded, the chosen view and theme are drawn with stand-in companies ("Company 1"…, letters for logos; `utils/placeholder.ts`) at 40% opacity, under the "Import a spreadsheet to start / Load an example" prompt (CanvasFrame's `placeholder`). A top 10, or a hundred under Minimal, which is made for long rankings. It reports no legibility warnings and can't be downloaded.
+- **Themes:** the shared theme list in `src/shared/canvas/themes.ts`: **Classic Light** (the default), **Classic Dark**, **Light**, **Dark**, **Minimal Light** and **Minimal Dark**. They're picked from a row of live preview cards; see Themes in [market-map.md](market-map.md). The legacy themes recreate the pre-revamp Top List; see Legacy themes below. The Minimal themes are a text-only list; see Minimal themes below. Under Dark and Light:
   - Tiles use `--canvas-card-bg` with no outline, only a 2 px `--canvas-border-15` stroke along the bottom, and the gaps show `--canvas-bg`.
   - **Logo wash (experimental):** behind the content, each tile shows its own logo scaled to cover the tile, blurred (18% of the tile's short side, 24–80 px), colour-boosted (`saturate(1.4)`) and at 25% opacity (`LOGO_WASH_OPACITY` in `Tile.tsx`), so the tile takes on the logo's colours and neighbouring tiles differ in shade. (It replaced an earlier 0–7% overlay whose strength came from the company name.) The blurred image overhangs the tile by twice the blur and is clipped, so the tint reaches the edges. It survives the JPG export.
   - The name sits in a pill that follows the theme: `--canvas-card-bg-2` fill and `--canvas-text` text, with no outline (a dark pill with light text on Dark, a light pill with dark text on Light). Its padding scales with the name's font size, and names are fitted to the width left inside the pill. The value is plain text in `--canvas-text-70` below it.
@@ -195,6 +196,18 @@ Classic Dark and Classic Light (the theme's `legacy` flag; ids `dark-legacy` and
 - The rank in a floating ring, as in the List (`RankBadge outlined`).
 
 **Editing:** theme switches close any open edit popover.
+
+## Minimal themes
+
+Minimal Light and Minimal Dark (the theme's `minimal` flag; ids `minimal-light` and `minimal-dark`) draw a ranking as plain text, like a printed list: flat `#fff7f2` with ink type, or `#0a0a0f` with cream, and the brand red for the numbers. No background image.
+
+- **Header:** centred, as the Classic themes', with a bigger title: twice readable up to 3.6× (108 px at 1080 wide) or an eighth of the height. The subtitle is half the title. Margins are the Classic ones.
+- **Texture and credit:** an ASCII-character gradient in the accent falls from the top to the middle, and "Presented by" is centred at the very top, in a clearing of it, above the title (shared with Market Map; see Themes in [market-map.md](market-map.md)). The header still moves down onto a short list; the credit stays at the top.
+- **Always List**, whatever the View (`utils/minimalList.ts`, `components/MinimalListRow.tsx`). The View, Columns and Rank controls are hidden.
+- **Row:** the rank right-aligned in a gutter (Outfit 700, `--canvas-red`), the name (400, `--canvas-text`), and the value, when the sheet has one, right-aligned in `--canvas-text-dim` at 0.85 of the name. No logos, so none are looked up: no low-res warning, and Download doesn't wait for logos. Descriptions aren't shown.
+- **Columns:** rows fill each column top to bottom, ranked down the first column first, in 1 to 5 columns: as many as gives the biggest names (fewest columns within 2%). Each column is as wide as its own longest row, so one long name only widens its column. Columns are spread up to 4 names apart and the block is centred, with the header just above it.
+- **Name size:** one size for every name, as big as fits the height (rows 1.6 names tall) and width, up to 2× readable. Only when it gains more than 15% does a long name shrink on its own, never below 0.8 of the others.
+- **Measured (Vertical):** a hundred names lay out in four columns of 25, like a printed "top 100", at about 19 px (6.5pt on a phone), below readable, so the legibility warning shows. Ten names with values fill one column at about 57 px, held by the height.
 
 ## Sidebar
 

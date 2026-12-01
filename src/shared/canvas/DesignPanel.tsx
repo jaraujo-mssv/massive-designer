@@ -1,9 +1,9 @@
 import { useId } from "react";
-import type { Icon } from "@phosphor-icons/react";
+import { Moon, Sun, type Icon } from "@phosphor-icons/react";
 import { Label } from "@/shared/components/ui/label";
 import { Switch } from "@/shared/components/ui/switch";
 import { ThemePicker, ThemePreviewProps } from "./ThemePicker";
-import type { CanvasThemeId } from "./themes";
+import { canvasThemeOf, getCanvasTheme, type CanvasAppearance, type CanvasThemeId } from "./themes";
 
 export interface SizeOption<T extends string> {
   id: T;
@@ -59,7 +59,7 @@ export function Segmented<V extends string>({
   );
 }
 
-/** The one place a canvas tool's design is edited: size, theme, Presented by. */
+/** The one place a canvas tool's design is edited: size, theme and its appearance, Presented by. */
 export function DesignPanel<T extends string>({
   sizes,
   size,
@@ -73,6 +73,7 @@ export function DesignPanel<T extends string>({
   children,
 }: DesignPanelProps<T>) {
   const themeLabelId = useId();
+  const { family, appearance } = getCanvasTheme(theme);
   return (
     <div className="p-4 space-y-4 border-b border-border-subtle">
       <div className="space-y-2">
@@ -89,6 +90,18 @@ export function DesignPanel<T extends string>({
           Theme
         </Label>
         <ThemePicker value={theme} onChange={onThemeChange} Preview={themePreview} labelledBy={themeLabelId} />
+      </div>
+
+      <div className="space-y-2">
+        <Label className="text-xs font-medium text-text-dim uppercase tracking-wide">Appearance</Label>
+        <Segmented<CanvasAppearance>
+          options={[
+            { id: "light", label: "Light", icon: Sun },
+            { id: "dark", label: "Dark", icon: Moon },
+          ]}
+          value={appearance}
+          onChange={(a) => onThemeChange(canvasThemeOf(family, a))}
+        />
       </div>
 
       {afterTheme}

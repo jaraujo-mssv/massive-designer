@@ -12,12 +12,13 @@ interface CategoryCardProps {
 /**
  * A category in the Columns layout: its name at the top left and its
  * companies listed below. Modern: no card, the name in bold plain text in the
- * category colour (rules between categories are drawn by MapCanvas). Legacy:
- * the old tool's filled card with a solid stroke and the name in plain bold.
+ * category colour (rules between categories are drawn by MapCanvas). Minimal:
+ * the same, with the category colour red and no rules. Legacy: the old tool's
+ * filled card with a solid stroke and the name in plain bold.
  */
 export function CategoryCard({ card, metrics: m, onEdit }: CategoryCardProps) {
   const { rect, header, rows } = card;
-  const modern = m.look === "modern";
+  const modern = m.look !== "legacy";
   return (
     <div
       style={{
@@ -54,7 +55,7 @@ export function CategoryCard({ card, metrics: m, onEdit }: CategoryCardProps) {
           fontWeight: m.headerWeight,
           lineHeight: COLUMN_LINE_HEIGHT,
           whiteSpace: "nowrap",
-          // Modern: the category colour (see theme-canvas.css).
+          // Modern and minimal: the category colour (see theme-canvas.css).
           color: modern ? "var(--canvas-category)" : "var(--canvas-text)",
         }}
       >

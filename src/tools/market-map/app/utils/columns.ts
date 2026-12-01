@@ -10,13 +10,15 @@ import { PILL_WEIGHT } from './pills';
  * everything by hand; here the column count and font size are picked
  * automatically, like the tiles.
  *
- * Two looks share the arrangement (`ColumnLook`): `legacy`, the old tool's
+ * Three looks share the arrangement (`ColumnLook`): `legacy`, the old tool's
  * (filled cards, plain names; its proportions at 16px names as multiples of
- * the name size `f`), and `modern`, the Dark/Light themes' (no cards: plain
- * category names, a slim pill per company, rules between categories).
+ * the name size `f`), `modern`, the Dark/Light themes' (no cards: plain
+ * category names, a slim pill per company, rules between categories), and
+ * `minimal`, the Minimal themes' (text only: the category name in red over its
+ * companies' names, no logos, pills or rules).
  */
 
-export type ColumnLook = 'legacy' | 'modern';
+export type ColumnLook = 'legacy' | 'modern' | 'minimal';
 
 export const COLUMN_LINE_HEIGHT = 1.2;
 /**
@@ -100,6 +102,33 @@ function metricsAt(f: number, look: ColumnLook): ColumnMetrics {
       // The old cards' 3px stroke and 8px corners.
       border: 3,
       radius: 8,
+    };
+  }
+  if (look === 'minimal') {
+    // Text only: no logo, so the measuring gives names the column's full width.
+    // Rows are plain lines, a little more open than the pills; the gutter keeps
+    // columns apart without rules.
+    const padding = clamp(f * 0.6, 10, 20);
+    return {
+      look,
+      fontSize: f,
+      nameWeight: 400,
+      moreWeight: 400,
+      headerSize: f * 1.1,
+      headerWeight: HEADER_WEIGHT,
+      headerPadX: 0,
+      headerPadY: 0,
+      logo: 0,
+      logoGap: 0,
+      rowPadX: 0,
+      rowPadY: f * 0.1,
+      namePadX: 0,
+      rowGap: f * 0.3,
+      padding,
+      insetX: 0,
+      gutter: padding * 2,
+      border: 0,
+      radius: 0,
     };
   }
   // No card: the name is plain text and the rows reach the column's edges, with
@@ -418,7 +447,8 @@ function bestAt(s: Search, lo: number, hi: number): Attempt | null {
  * tallest then keeps spreading, past the caps, until its bottom is level with
  * the tallest's, so every column ends at the same height; columns are
  * top-aligned. The modern look's rules are centred in the gaps between cards
- * and between columns.
+ * and between columns. The minimal look has no rules to line up with, so its
+ * columns share one row spacing and end where their text ends.
  */
 function finalize(a: Attempt, box: Box, gap: number, readable: boolean, hidden: HiddenGroup[]): ColumnsLayout {
   const { m, colW, colGap, cards, cols } = a;
@@ -433,7 +463,7 @@ function finalize(a: Attempt, box: Box, gap: number, readable: boolean, hidden: 
     });
 
   // First toward the canvas's height, within the caps.
-  const capped = cols.map((col) => {
+  let capped = cols.map((col) => {
     const colH = columnHeight(col.map((i) => cards[i].h), gap);
     const rowGaps = col.reduce((sum, i) => sum + cards[i].rowGaps, 0);
     const extraRow = rowGaps > 0 ? Math.min((box.h - colH) / rowGaps, (ROW_GAP_MAX - 1) * m.rowGap) : 0;
@@ -441,6 +471,19 @@ function finalize(a: Attempt, box: Box, gap: number, readable: boolean, hidden: 
     const extraCard = col.length > 1 ? Math.min(Math.max(0, box.h - spread) / (col.length - 1), (CARD_GAP_MAX - 1) * gap) : 0;
     return { col, rowGaps, extraRow, extraCard, h: spread + extraCard * (col.length - 1) };
   });
+  // Minimal: every column takes the spacing the fullest one has room for, so rows line up across columns.
+  const level = m.look !== 'minimal';
+  if (!level) {
+    const shared = (values: number[]) => (values.length ? Math.min(...values) : 0);
+    const extraRow = shared(capped.filter((p) => p.rowGaps > 0).map((p) => p.extraRow));
+    const extraCard = shared(capped.filter((p) => p.col.length > 1).map((p) => p.extraCard));
+    capped = capped.map((p) => ({
+      ...p,
+      extraRow,
+      extraCard,
+      h: columnHeight(cardHeights(p.col, extraRow), gap) + extraCard * (p.col.length - 1),
+    }));
+  }
   const blockH = Math.max(...capped.map((p) => p.h));
   // Then a shorter column spreads on until it ends level with the tallest: between its
   // rows; else (one company per card) between its cards; else (one card of one
@@ -449,7 +492,7 @@ function finalize(a: Attempt, box: Box, gap: number, readable: boolean, hidden: 
     const short = blockH - p.h;
     let { extraRow, extraCard } = p;
     let grow = 0;
-    if (short > 0.5) {
+    if (level && short > 0.5) {
       if (p.rowGaps > 0) extraRow += short / p.rowGaps;
       else if (p.col.length > 1) extraCard += short / (p.col.length - 1);
       else grow = short;

@@ -63,6 +63,53 @@
   --canvas-legacy-card-border: #2c2a30;
 }
 
+/* Minimal themes (themes.ts `minimal`): text only on a flat ground, in the brand
+   registers (brand/BRAND.md): ink on soft orange, cream on near-black, one red
+   accent for the numbers and category names. No background image, so the export
+   is the flat `--canvas-bg`. The card, pill and border values only show in the
+   empty state and the theme previews. */
+.canvas-minimal-light {
+  --canvas-bg: #fff7f2;
+  --canvas-card-bg: #ffffff;
+  --canvas-card-bg-2: #f6ece5;
+  --canvas-pill-bg: #ffffff;
+  --canvas-pill-wash-opacity: 0;
+  --canvas-category: var(--canvas-red);
+  --canvas-text: #171615;
+  --canvas-text-85: rgba(23, 22, 21, 0.85);
+  --canvas-text-70: rgba(23, 22, 21, 0.7);
+  --canvas-text-dim: rgba(23, 22, 21, 0.5);
+  --canvas-red: #d54635;
+  --canvas-border: rgba(23, 22, 21, 0.1);
+  --canvas-border-12: rgba(23, 22, 21, 0.12);
+  --canvas-border-15: rgba(23, 22, 21, 0.15);
+  --canvas-border-strong: rgba(23, 22, 21, 0.35);
+  --canvas-tint-08: rgba(23, 22, 21, 0.08);
+  --canvas-export-bg-image: none;
+  --canvas-export-bg-size: cover;
+}
+
+.canvas-minimal-dark {
+  --canvas-bg: #0a0a0f;
+  --canvas-card-bg: #121117;
+  --canvas-card-bg-2: #1a1920;
+  --canvas-pill-bg: #121117;
+  --canvas-pill-wash-opacity: 0;
+  --canvas-category: var(--canvas-red);
+  --canvas-text: #faf4ec;
+  --canvas-text-85: rgba(250, 244, 236, 0.85);
+  --canvas-text-70: rgba(250, 244, 236, 0.7);
+  --canvas-text-dim: rgba(250, 244, 236, 0.55);
+  --canvas-red: #d74939;
+  --canvas-border: rgba(250, 244, 236, 0.08);
+  --canvas-border-12: rgba(250, 244, 236, 0.12);
+  --canvas-border-15: rgba(250, 244, 236, 0.15);
+  --canvas-border-strong: rgba(250, 244, 236, 0.35);
+  --canvas-tint-08: rgba(250, 244, 236, 0.08);
+  --canvas-export-bg-image: none;
+  --canvas-export-bg-size: cover;
+}
+
 /* Click-to-edit (src/shared/canvas/edit): pills, tiles and category names show an
    outline on hover, and keep it while their popover is open. Outline is drawn
    outside the element, so overflow: hidden doesn't clip it, and it's CSS only:

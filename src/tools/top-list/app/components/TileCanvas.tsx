@@ -3,6 +3,7 @@ import type { LegibleSizes } from "@/shared/canvas/legibility";
 import type { Layout, ListItem, ListView } from "../utils/parseSheet";
 import { gridRects } from "../utils/grid";
 import { LegacyListLayout, legacyListLayout } from "../utils/legacyList";
+import { MinimalListLayout, minimalListLayout } from "../utils/minimalList";
 import { ListColumns, ListFit, listFit, ListRank, listRank, listRects, listRowContent, NUMBER_GAP, RankStyle } from "../utils/list";
 import { RANK_INSIDE, RANK_WEIGHT, rankBadgeSize, tileContent, tileRankSize } from "../utils/tiers";
 import { allocateAreas } from "../utils/minArea";
@@ -10,6 +11,7 @@ import { insetAndSnap, Rect, squarify } from "@/shared/canvas/squarify";
 import { formatValue } from "../utils/value";
 import { LegacyListRow } from "./LegacyListRow";
 import { ListRow } from "./ListRow";
+import { MinimalListRow } from "./MinimalListRow";
 import { RankBadge, Tile } from "./Tile";
 
 /** The share of a rank badge outside its item, over the gap (and above the first row). */
@@ -20,6 +22,8 @@ interface TileCanvasProps {
   view: ListView;
   /** A legacy theme: the old columns of cards in List, and the old card look on tiles. */
   legacy: boolean;
+  /** A minimal theme: a text-only numbered list, whatever the view (minimalList.ts). */
+  minimal: boolean;
   layout: Layout;
   /** List only (not legacy): one or two columns, or by the count. */
   columns: ListColumns;
@@ -38,7 +42,7 @@ interface TileCanvasProps {
   onLegibilityChange?: (report: LegibilityReport) => void;
   /**
    * Reports the empty space above what's drawn, so the header can sit on it:
-   * the legacy List's block of cards is centred; every other layout fills the box (0).
+   * the legacy and minimal Lists' blocks are centred; every other layout fills the box (0).
    */
   onTopSpaceChange?: (px: number) => void;
   /** Click-to-edit; leave out to make the tiles read-only (e.g. while exporting). */
@@ -68,6 +72,7 @@ function valueText(item: ListItem, symbol: string): string | null {
 export function TileCanvas({
   view,
   legacy,
+  minimal,
   layout,
   columns,
   rankStyle,
@@ -123,10 +128,23 @@ export function TileCanvas({
     listRank?: ListRank;
     /** The legacy List's shared card metrics, when that's what's drawn. */
     legacyList?: LegacyListLayout;
+    /** The minimal List's rows and sizes, when that's what's drawn. */
+    minimalList?: MinimalListLayout;
     /** Diameter of the rank badges floating over each item's top-left corner, or 0 for none (Bento). */
     rankSize: number;
   } => {
     if (box.w === 0 || box.h === 0 || items.length === 0) return { tiles: [], atMinimum: 0, rankSize: 0 };
+    if (minimal) {
+      const entries = items.map((i) => ({ name: i.name, value: valueText(i, symbol), rank: i.rank }));
+      const minimalList = minimalListLayout(entries, box, legible);
+      if (!minimalList) return { tiles: [], atMinimum: 0, rankSize: 0 };
+      return {
+        tiles: items.map((item, i) => ({ item, rect: minimalList.rects[i], sizing: undefined })),
+        atMinimum: 0,
+        minimalList,
+        rankSize: 0,
+      };
+    }
     // Rank badges overhang their item's top-left corner, so the first row is laid out
     // that much lower, clear of the header: once to size the badges, then again below them.
     if (view === "list" && legacy) {
@@ -224,7 +242,7 @@ export function TileCanvas({
       rankSize: 0,
     };
     // fontsVersion re-runs the tiles' text fitting after the font loads.
-  }, [view, legacy, layout, columns, rankStyle, items, symbol, withDescriptions, box.w, box.h, minTileSide, tileGap, legible, fontsVersion]);
+  }, [view, legacy, minimal, layout, columns, rankStyle, items, symbol, withDescriptions, box.w, box.h, minTileSide, tileGap, legible, fontsVersion]);
 
   useEffect(() => {
     onMinimumCountChange?.(placed.atMinimum);
@@ -232,6 +250,11 @@ export function TileCanvas({
 
   // The same content rules the rows and tiles render with, counted for the warning.
   const report = useMemo<LegibilityReport>(() => {
+    // Minimal names share one size, but a long one may be smaller.
+    if (placed.minimalList) {
+      const small = placed.minimalList.nameSizes.filter((s) => s < legible.primary);
+      return { shrunkNames: small.length, smallestName: small.length ? Math.min(...small) : 0, logoOnly: 0 };
+    }
     // Legacy cards all share one size, so either every name is readable or none is.
     if (placed.legacyList) {
       const { shrunk, metrics } = placed.legacyList;
@@ -273,20 +296,35 @@ export function TileCanvas({
     onLegibilityChange?.(report);
   }, [report, onLegibilityChange]);
 
-  // Down to the top of the first card's rank badge.
-  const topSpace = placed.legacyList
-    ? Math.max(0, Math.round(Math.min(...placed.tiles.map((t) => t.rect.y)) - placed.rankSize * RANK_OUTSIDE))
-    : 0;
+  // Down to the top of the first card's rank badge (none in the minimal List).
+  const topSpace =
+    placed.legacyList || placed.minimalList
+      ? Math.max(0, Math.round(Math.min(...placed.tiles.map((t) => t.rect.y)) - placed.rankSize * RANK_OUTSIDE))
+      : 0;
   useEffect(() => {
     onTopSpaceChange?.(topSpace);
   }, [topSpace, onTopSpaceChange]);
 
   return (
     <div ref={boxRef} style={{ position: "relative", width: "100%", height: "100%" }}>
-      {placed.tiles.map(({ item, rect, sizing }) => {
+      {placed.tiles.map(({ item, rect, sizing }, i) => {
         const key = `${item.id}-${item.logoUrl}`;
         const value = valueText(item, symbol);
         const onClick = onEdit && ((el: HTMLElement) => onEdit(item.id, el));
+        if (placed.minimalList) {
+          return (
+            <MinimalListRow
+              key={item.id}
+              rect={rect}
+              layout={placed.minimalList}
+              nameSize={placed.minimalList.nameSizes[i]}
+              rank={item.rank}
+              name={item.name}
+              value={value}
+              onClick={onClick}
+            />
+          );
+        }
         if (placed.legacyList) {
           return (
             <LegacyListRow

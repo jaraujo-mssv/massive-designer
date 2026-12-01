@@ -33,6 +33,7 @@ import { EXAMPLES } from "./constants";
 import { MAX_COLUMNS, MAX_STRETCH } from "./utils/columns";
 import type { FitMode } from "./utils/layout";
 import { Category, parseSheet } from "./utils/parseSheet";
+import { placeholderCategories } from "./utils/placeholder";
 
 const EXPORT_AREA_ID = "market-map-export-area";
 const MAP_VIEWS: readonly MapView[] = ["columns", "tiles"];
@@ -73,9 +74,19 @@ export default function App() {
   const { width: canvasW, height: canvasH, label: sizeLabel } = CANVAS_SIZES.find((s) => s.id === size)!;
   // The smallest pill text that still reads once a feed shrinks the image on a phone.
   const minFont = legibleSizes(canvasW).primary;
-  // Legacy themes draw the old tool's columns of cards, whatever the Layout.
-  const legacy = getCanvasTheme(theme).legacy;
-  const shownView: MapView = legacy ? "columns" : view;
+  // Legacy themes draw the old tool's columns of cards, and minimal ones plain columns of
+  // names, whatever the Layout.
+  const { legacy, minimal } = getCanvasTheme(theme);
+  const shownView: MapView = legacy || minimal ? "columns" : view;
+  // Drawn faded on the empty canvas: a typical map, or a hundred companies for Minimal.
+  const placeholder = useMemo(() => placeholderCategories(minimal), [minimal]);
+  // Minimal centres a big title, about two lines: twice the readable name size, and at most
+  // 2.8 times that or a tenth of the canvas height (as Top List's Classic), leaving the map its room.
+  const titleFit = useMemo(() => {
+    if (!minimal) return undefined;
+    const min = minFont * 2;
+    return { min, max: Math.max(min, Math.min(minFont * 2.8, canvasH / 10)) };
+  }, [minimal, minFont, canvasH]);
   // A count picked for a bigger map still fits after categories are removed.
   const maxColumns = Math.max(1, Math.min(MAX_COLUMNS, categories.length));
   const pickedColumns = columnCount === null ? undefined : Math.min(columnCount, maxColumns);
@@ -162,7 +173,8 @@ export default function App() {
     setIsExporting(true);
     try {
       // Logos still being looked up would be captured half-way (the sheet's broken one).
-      await whenLogosSettled();
+      // Minimal draws none.
+      if (!minimal) await whenLogosSettled();
       await exportCanvasJpg(element, {
         width: canvasW,
         height: canvasH,
@@ -219,22 +231,27 @@ export default function App() {
         showPresentedBy={showPresentedBy}
         onShowPresentedByChange={setShowPresentedBy}
         designExtra={
-          // Legacy themes are always the old columns, so there's nothing to pick.
+          // Legacy themes are always the old columns, so there's nothing to pick. Minimal ones
+          // are always columns too, but keep the column count.
           !legacy && (
             <div className="space-y-2">
-              <Label className="text-xs font-medium text-text-dim uppercase tracking-wide">Layout</Label>
-              <Segmented
-                options={[
-                  { id: "columns" as const, label: "Columns", icon: Columns },
-                  { id: "tiles" as const, label: "Tiles", icon: SquaresFour },
-                ]}
-                value={view}
-                onChange={(v) => {
-                  setEditing(null);
-                  setView(v);
-                }}
-              />
-              {view === "columns" && categories.length > 0 && (
+              {!minimal && (
+                <>
+                  <Label className="text-xs font-medium text-text-dim uppercase tracking-wide">Layout</Label>
+                  <Segmented
+                    options={[
+                      { id: "columns" as const, label: "Columns", icon: Columns },
+                      { id: "tiles" as const, label: "Tiles", icon: SquaresFour },
+                    ]}
+                    value={view}
+                    onChange={(v) => {
+                      setEditing(null);
+                      setView(v);
+                    }}
+                  />
+                </>
+              )}
+              {shownView === "columns" && categories.length > 0 && (
                 <ColumnCountPicker
                   value={pickedColumns ?? null}
                   autoValue={fit?.columns}
@@ -316,7 +333,7 @@ export default function App() {
               )}
             </SidebarWarning>
           ),
-          lowResLogos.length > 0 && <LowResWarning key="low-res" names={lowResLogos} />,
+          !minimal && lowResLogos.length > 0 && <LowResWarning key="low-res" names={lowResLogos} />,
         ]}
       >
         <CanvasFrame
@@ -324,7 +341,12 @@ export default function App() {
           exportId={EXPORT_AREA_ID}
           width={canvasW}
           height={canvasH}
-          spacing={FRAME_SPACING[size]}
+          spacing={
+            minimal
+              ? // The subtitle at half the title (CanvasFrame keeps it no smaller), so the big title stays the one statement.
+                { ...FRAME_SPACING[size], subtitleFontSize: FRAME_SPACING[size].titleFontSize / 2 }
+              : FRAME_SPACING[size]
+          }
           theme={theme}
           title={title}
           onTitleChange={setTitle}
@@ -332,14 +354,28 @@ export default function App() {
           onSubtitleChange={setDate}
           showPresentedBy={showPresentedBy}
           presentedById="massiveLogo_grad_marketmap"
+          headerStyle={minimal ? "centered" : "side"}
+          titleFit={titleFit}
           corner={<VersionSwitch confirmLeave={confirmDiscard} />}
           empty={categories.length === 0}
+          placeholder={
+            <MapCanvas
+              categories={placeholder}
+              view={shownView}
+              legacy={legacy}
+              minimal={minimal}
+              tileGap={TILE_GAP}
+              fitMode={fitMode}
+              minFont={minFont}
+            />
+          }
           onLoadExample={loadFirstExample}
         >
           <MapCanvas
             categories={categories}
             view={shownView}
             legacy={legacy}
+            minimal={minimal}
             tileGap={TILE_GAP}
             fitMode={fitMode}
             minFont={minFont}

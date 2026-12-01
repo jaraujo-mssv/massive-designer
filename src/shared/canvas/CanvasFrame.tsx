@@ -1,8 +1,9 @@
 import { forwardRef, useEffect, useMemo, useRef, useState } from "react";
 import { RichTextEditor } from "@/shared/components/RichTextEditor";
+import { AsciiTexture, TextureClearing } from "./AsciiTexture";
 import { wrapLines } from "./measureText";
 import { PresentedBy } from "./PresentedBy";
-import { CanvasThemeId, canvasThemeClass } from "./themes";
+import { CanvasThemeId, canvasThemeClass, getCanvasTheme } from "./themes";
 import { useFitScale } from "./useFitScale";
 
 export interface FrameSpacing {
@@ -27,6 +28,8 @@ const SUBTITLE_LINES = 1;
  * then wraps instead: smaller, it stops reading as the title's H2.
  */
 const SUBTITLE_MIN_SHARE = 0.5;
+/** The stand-in layout under the empty canvas's prompt: there, but plainly not the data. */
+const PLACEHOLDER_OPACITY = 0.4;
 
 /** The text's paragraphs as plain text: the editor's line breaks start new ones. */
 function textParagraphs(html: string): string[] {
@@ -84,8 +87,14 @@ interface CanvasFrameProps {
   headerOffset?: number;
   /** Over the preview's top-left corner, outside the exported image: the New | Legacy switch (VersionSwitch). */
   corner?: React.ReactNode;
-  /** Shows the "Import a spreadsheet" placeholder instead of `children`. */
+  /** Shows the "Import a spreadsheet" prompt instead of `children`. */
   empty: boolean;
+  /**
+   * While `empty`: the tool's layout filled with stand-in companies, drawn faded
+   * under the prompt, so the canvas shows what the theme looks like before a
+   * sheet is loaded. Left out, the prompt sits in a dashed box.
+   */
+  placeholder?: React.ReactNode;
   onLoadExample: () => void;
   children: React.ReactNode;
 }
@@ -113,6 +122,7 @@ export const CanvasFrame = forwardRef<HTMLDivElement, CanvasFrameProps>(function
     headerOffset = 0,
     corner,
     empty,
+    placeholder,
     onLoadExample,
     children,
   },
@@ -121,7 +131,14 @@ export const CanvasFrame = forwardRef<HTMLDivElement, CanvasFrameProps>(function
   const containerRef = useRef<HTMLDivElement>(null);
   const scale = useFitScale(containerRef, width, height);
   const centered = headerStyle === "centered";
-  const footer = centered && showPresentedBy;
+  // Minimal themes: the ASCII texture from the top, and "Presented by" centred at the very top,
+  // above the title, in a clearing of the texture (PresentedBy is about 214 × 43 px).
+  const minimal = getCanvasTheme(theme).minimal;
+  const topCredit = minimal && showPresentedBy;
+  const footer = centered && showPresentedBy && !minimal;
+  const clearing: TextureClearing | undefined = topCredit
+    ? { x: width / 2, y: spacing.sitePadding + 43 / 2, rx: 214 / 2 + 40, ry: 43 / 2 + 24 }
+    : undefined;
   const titleStyle = {
     fontFamily: "Outfit, sans-serif",
     lineHeight: 1.1,
@@ -188,12 +205,23 @@ export const CanvasFrame = forwardRef<HTMLDivElement, CanvasFrameProps>(function
             overflow: "hidden",
             display: "flex",
             flexDirection: "column",
+            // For the texture: placed in this box and drawn under its content, but over its
+            // background, in the preview and in the export (which drops the transform) alike.
+            position: "relative",
+            isolation: "isolate",
           }}
         >
+          {minimal && <AsciiTexture width={width} height={height} theme={theme} clearing={clearing} />}
+          {topCredit && (
+            <div className="flex justify-center shrink-0" style={{ padding: `${spacing.sitePadding}px ${spacing.sitePadding}px 0` }}>
+              <PresentedBy gradientId={presentedById} align="center" />
+            </div>
+          )}
           <div
             className="flex items-center gap-6 shrink-0"
             style={{
-              padding: `${spacing.sitePadding}px ${spacing.sitePadding}px ${spacing.headerBottomPadding}px`,
+              // Under the credit, the title follows it a header gap down instead of a margin.
+              padding: `${topCredit ? spacing.headerBottomPadding : spacing.sitePadding}px ${spacing.sitePadding}px ${spacing.headerBottomPadding}px`,
               // Moved, not laid out again: the body keeps its height, so its content stays where it is.
               position: headerOffset ? "relative" : undefined,
               top: headerOffset || undefined,
@@ -234,7 +262,35 @@ export const CanvasFrame = forwardRef<HTMLDivElement, CanvasFrameProps>(function
               padding: `0 ${spacing.sitePadding}px ${footer ? spacing.headerBottomPadding : spacing.sitePadding}px`,
             }}
           >
-            {empty ? (
+            {empty && placeholder ? (
+              <div className="relative h-full">
+                <div aria-hidden style={{ position: "absolute", inset: 0, opacity: PLACEHOLDER_OPACITY, pointerEvents: "none" }}>
+                  {placeholder}
+                </div>
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div
+                    className="flex flex-col items-center gap-3"
+                    style={{
+                      padding: "28px 44px",
+                      borderRadius: 20,
+                      backgroundColor: "var(--canvas-bg)",
+                      border: "1px solid var(--canvas-border-15)",
+                      color: "var(--canvas-text-70)",
+                      fontFamily: "Outfit, sans-serif",
+                      fontSize: 22,
+                    }}
+                  >
+                    Import a spreadsheet to start
+                    <button
+                      onClick={onLoadExample}
+                      style={{ color: "var(--canvas-red)", fontSize: 18, textDecoration: "underline" }}
+                    >
+                      Load an example
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ) : empty ? (
               <div
                 className="h-full flex flex-col items-center justify-center gap-3 rounded-lg"
                 style={{

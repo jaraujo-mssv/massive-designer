@@ -1,7 +1,33 @@
 import { MockBar, MockCanvas, MockHeader, MockLogo, ThemePreviewProps } from "@/shared/canvas/ThemePicker";
 
-/** The Top List in a theme card: ranked rows, or under a legacy theme, the old two columns of cards. */
-export function ThemePreview({ legacy }: ThemePreviewProps) {
+/**
+ * The Top List in a theme card: ranked rows, under a legacy theme the old two
+ * columns of cards, or under a minimal one plain columns of red numbers and names.
+ */
+export function ThemePreview({ legacy, minimal }: ThemePreviewProps) {
+  if (minimal) {
+    return (
+      <MockCanvas>
+        <MockHeader centered />
+        <span style={{ flex: 1, display: "flex", alignItems: "center", gap: 4, padding: "0 2px" }}>
+          {[0, 1, 2].map((c) => (
+            <span key={c} style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 3 }}>
+              {[0, 1, 2, 3, 4].map((r) => {
+                const i = c * 5 + r;
+                return (
+                  <span key={r} style={{ display: "flex", alignItems: "center", gap: 2 }}>
+                    <MockBar w={3} h={2} color="var(--canvas-red)" />
+                    <MockBar w={`${45 + (i * 13) % 40}%`} h={2} color="var(--canvas-text)" />
+                  </span>
+                );
+              })}
+            </span>
+          ))}
+        </span>
+      </MockCanvas>
+    );
+  }
+
   if (legacy) {
     return (
       <MockCanvas>

@@ -3,11 +3,13 @@
  *
  * `gradientId` must be unique per page: SVG gradient ids are global, so two
  * copies with the same id would both resolve to whichever rendered first.
+ * `align` sets "PRESENTED BY" over the wordmark's right end (default) or its middle.
  */
-export function PresentedBy({ gradientId }: { gradientId: string }) {
+export function PresentedBy({ gradientId, align = 'end' }: { gradientId: string; align?: 'end' | 'center' }) {
   return (
-    <div className="flex flex-col items-end justify-center" style={{ gap: '4px' }}>
-      <div style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 700, fontSize: '14px', letterSpacing: '1px', color: 'var(--canvas-text-dim)' }}>
+    <div className={`flex flex-col ${align === 'center' ? 'items-center' : 'items-end'} justify-center`} style={{ gap: '4px' }}>
+      {/* One line: the JPG export sets text a hair wider than the page, which could wrap "BY" onto the wordmark. */}
+      <div style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 700, fontSize: '14px', letterSpacing: '1px', color: 'var(--canvas-text-dim)', whiteSpace: 'nowrap' }}>
         PRESENTED BY
       </div>
       <svg width="214" height="25" viewBox="0 0 428 49" fill="none" xmlns="http://www.w3.org/2000/svg">

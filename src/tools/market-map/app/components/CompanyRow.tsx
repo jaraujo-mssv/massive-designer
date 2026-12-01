@@ -14,14 +14,18 @@ interface CompanyRowProps {
 /**
  * A company in a Columns card: logo, then name. In the modern look it's a
  * slim pill as wide as its sub-column, tinted by its logo (as CompanyPill);
- * in the legacy look there's nothing around them, as the old tool drew it.
- * The logo is found as in CompanyPill. A "+N more" row is text only.
+ * in the legacy look there's nothing around them, as the old tool drew it;
+ * in the minimal look it's the name alone. The logo is found as in
+ * CompanyPill. A "+N more" row is text only.
  */
 export function CompanyRow({ row, metrics: m, onClick }: CompanyRowProps) {
   const { company } = row;
   const more = company.more ?? false;
   const modern = m.look === "modern";
-  const resolved = useResolvedLogo(more ? "" : company.logoUrl, more ? undefined : company.website);
+  const minimal = m.look === "minimal";
+  // Minimal draws no logos, so it doesn't look them up either.
+  const noLogo = more || minimal;
+  const resolved = useResolvedLogo(noLogo ? "" : company.logoUrl, noLogo ? undefined : company.website);
   // A logo that still fails to draw shows initials until the lookup settles on another.
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const src = resolved && resolved !== failedSrc ? resolved : null;
@@ -54,7 +58,7 @@ export function CompanyRow({ row, metrics: m, onClick }: CompanyRowProps) {
       }}
     >
       {modern && !more && <PillWash src={src} name={company.name} size={row.w} blur={Math.max(8, row.h * 0.5)} />}
-      {more ? (
+      {minimal ? null : more ? (
         // Legacy "+N more" lines up with the names; a modern one starts at the pill's edge.
         !modern && <div style={{ width: m.logo, flexShrink: 0 }} />
       ) : src ? (
@@ -79,7 +83,13 @@ export function CompanyRow({ row, metrics: m, onClick }: CompanyRowProps) {
           position: "relative",
           minWidth: 0,
           padding: `0 ${m.namePadX}px`,
-          color: more ? (modern ? "var(--canvas-text-85)" : "var(--canvas-text-70)") : modern ? "var(--canvas-text)" : "var(--canvas-text-85)",
+          color: more
+            ? modern
+              ? "var(--canvas-text-85)"
+              : "var(--canvas-text-70)"
+            : modern || minimal
+              ? "var(--canvas-text)"
+              : "var(--canvas-text-85)",
           fontWeight: more ? m.moreWeight : m.nameWeight,
         }}
       >

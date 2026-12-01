@@ -17,15 +17,14 @@ export const EXAMPLES: Example[] = [
     url: 'https://docs.google.com/spreadsheets/d/1hgMyGkGtOg6850S59g3qW-Abz7McdwdiWsZutC6pnfs/edit?usp=sharing',
   },
   {
-    label: 'Browser Infra',
-    hint: '7 categories · 62 companies',
-    // Links to a specific tab (gid): the loader keeps it.
-    url: 'https://docs.google.com/spreadsheets/d/1iY8WKP0t_bSdhIuGXK_0BROmUSHULGQV9XE0vZ9s2Fk/edit?gid=884297033#gid=884297033',
+    label: 'Agentic Browser',
+    hint: '8 categories · 87 companies',
+    url: 'https://docs.google.com/spreadsheets/d/1A8zoXPQ46Y_WEUVEF26IIZFVJg-Vj6cqAmcWEvovYrc/edit',
   },
   {
-    label: 'YC Fall 2025',
-    hint: '4 categories · 1 to 23 companies each',
-    url: 'https://docs.google.com/spreadsheets/d/1k7W24PG0ymjH3TQFZoHfVn_IzZ5-_EPTAkjgC54FZq0/edit',
+    label: 'AEO & GEO',
+    hint: '4 categories · 43 companies',
+    url: 'https://docs.google.com/spreadsheets/d/1DtW2uRLxWxgBNEdrJ_ypSVG6rJ66763hzSisdF3rZ-I/edit',
   },
   {
     label: 'YC Summer 2026',

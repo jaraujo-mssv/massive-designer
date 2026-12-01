@@ -144,7 +144,7 @@ Both turn a spreadsheet of companies into a branded JPG. They share `src/shared/
 
 - `CanvasFrame.tsx` (title and subtitle header, "Presented by", theme class), `DesignPanel.tsx`,
   `SheetSidebar.tsx` (upload `.csv`/`.tsv`, paste a Google Sheets URL, Examples), `ThemePicker.tsx`.
-- `themes.ts` and `sizes.ts`: the four themes (below) and three sizes: Vertical 1080×1350 (default), Square
+- `themes.ts` and `sizes.ts`: the six themes (below) and three sizes: Vertical 1080×1350 (default), Square
   1080×1080, Horizontal 1920×1080.
 - `useSheetLoader.ts` + `src/shared/utils/googleSheets.ts`: loads `?e=<sheet id or URL>` once on mount. The sheet
   must be shared as "Anyone with the link can view". `sheetText.ts` reads the `__TITLE__`, `__DATE__` and `__COLUMNS__`
@@ -305,7 +305,9 @@ pipeline uses. Read both before designing anything. This section only covers how
   (`theme-market-map.css`, `theme-top-list.css`). JetBrains Mono only for code (rule 4).
 - **Tailwind:** `font-display` / `font-body` = Outfit, `font-mono` = JetBrains Mono.
 - **Two font loads, both needed:** Google Fonts loads Outfit in `index.html` (400–900) and in `src/styles/fonts.css`
-  (300–800). Canvas text is measured in Outfit, so a font change also changes layouts.
+  (300–900). The JPG export embeds the fonts from `fonts.css`, so a weight missing there exports in the nearest one
+  (900 titles came out as 800, a line shorter than the preview). Canvas text is measured in Outfit, so a font change
+  also changes layouts.
 
 **Canvas themes.** In `src/styles/theme-canvas.css`; the list is in `src/shared/canvas/themes.ts`. The Light themes
 are on cream, which the brand guide lists as legacy for new designs; the live tools keep it.
@@ -315,9 +317,17 @@ are on cream, which the brand guide lists as legacy for new designs; the live to
 | Light | `#f5ece0` | `#faf4ec` | `#1a1b2a` | `#c9382a` | `/canvas-bg-light.jpg` |
 | Dark | `#0d0c17` | `#1a1920` | `#faf4ec` | `#e05642` | `/bg.jpg` |
 | Classic Light (default) / Classic Dark | as above | | | | `/bg-light.jpg` / `/bg.jpg` |
+| Minimal Light | `#fff7f2` | | `#171615` | `#d54635` | none (flat) |
+| Minimal Dark | `#0a0a0f` | | `#faf4ec` | `#d74939` | none (flat) |
 
-The picker lists them Classic Light, Classic Dark, Light, Dark. The Classic themes (`theme.legacy`, ids
-`light-legacy` and `dark-legacy`) reproduce the pre-revamp look and layout; they aren't called Legacy, which is the
-New | Legacy switch's word for the old editor. Tools branch on `theme.legacy`, never on the id.
+The Design panel shows three Theme cards, Classic, Minimal and Modern (each theme's `family`), and an Appearance
+switch, Light | Dark (its `appearance`); each pair is one theme id (`canvasThemeOf`). The Classic themes
+(`theme.legacy`, ids `light-legacy` and `dark-legacy`) reproduce the pre-revamp look and layout; they aren't called
+Legacy, which is the New | Legacy switch's word for the old editor. The Minimal themes (`theme.minimal`, ids
+`minimal-light` and `minimal-dark`) are text only, in the brand registers: a centred title, then Top List as a
+numbered list in up to five columns (`utils/minimalList.ts`) and Market Map as plain columns (`ColumnLook`
+`minimal`), with no logos, cards, tiles or rules; an ASCII-character gradient in the accent falls from the top to
+the middle (`AsciiTexture.tsx`, drawn by `CanvasFrame`), and "Presented by" is centred at the very top, in it. Tools branch on `theme.legacy` and
+`theme.minimal`, never on the id.
 
 **Logos.** `public/logo.svg` (white wordmark) is the header logo. Every other logo file is in `brand/assets.md`.

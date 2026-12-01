@@ -28,6 +28,8 @@ interface MapCanvasProps {
   view: MapView;
   /** A legacy theme: the old tool's look (Columns only). */
   legacy: boolean;
+  /** A minimal theme: text only (Columns only). */
+  minimal: boolean;
   tileGap: number;
   fitMode: FitMode;
   /** The smallest pill name size that reads on a phone, in canvas px (`legibleSizes`). */
@@ -47,6 +49,7 @@ export function MapCanvas({
   categories,
   view,
   legacy,
+  minimal,
   tileGap,
   fitMode,
   minFont,
@@ -90,9 +93,17 @@ export function MapCanvas({
   const columns = useMemo(
     () =>
       view === "columns"
-        ? layoutColumns(categories, box, tileGap, fitMode, minFont, legacy ? "legacy" : "modern", columnCount)
+        ? layoutColumns(
+            categories,
+            box,
+            tileGap,
+            fitMode,
+            minFont,
+            minimal ? "minimal" : legacy ? "legacy" : "modern",
+            columnCount,
+          )
         : null,
-    [view, legacy, categories, box.w, box.h, tileGap, fitMode, minFont, columnCount, fontsVersion],
+    [view, legacy, minimal, categories, box.w, box.h, tileGap, fitMode, minFont, columnCount, fontsVersion],
   );
   const layout = columns ?? tiles;
 

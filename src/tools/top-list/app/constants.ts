@@ -37,9 +37,9 @@ export const EXAMPLES: Example[] = [
     url: 'https://docs.google.com/spreadsheets/d/1YzwSpmhVROdUBmNX1--VVv3IbxyaF9IJp0u-j7y_da4/edit?usp=sharing',
   },
   {
-    label: '10 Web Scraping APIs',
+    label: 'Top 10 ETL Platforms',
     hint: 'Grid',
-    url: 'https://docs.google.com/spreadsheets/d/1GXCobV9IGahDOv17rM0r2HBzyXUF4v64EaX0mwfQCF0/edit',
+    url: 'https://docs.google.com/spreadsheets/d/1mLRdLKbJfgKb7hCjIE_XK5M5eFaxa80GMKakBYB4icc/edit',
   },
   {
     label: 'Top 10 AI SDRs',

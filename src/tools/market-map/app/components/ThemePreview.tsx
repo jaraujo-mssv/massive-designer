@@ -118,11 +118,36 @@ function ColumnsMock({ legacy }: { legacy: boolean }) {
   );
 }
 
+/** Minimal: a centred header over plain columns, each category's name in red over its names. */
+function MinimalMock() {
+  return (
+    <MockCanvas>
+      <MockHeader centered />
+      <span style={{ flex: 1, display: "flex", gap: 4, padding: "0 2px" }}>
+        {COLUMNS.map((cards, c) => (
+          <span key={c} style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 4 }}>
+            {cards.map((rows, k) => (
+              <span key={k} style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                <MockBar w="60%" h={2.5} color="var(--canvas-category)" />
+                {Array.from({ length: rows }, (_, r) => (
+                  <MockBar key={r} w={`${40 + ((c * 7 + k * 5 + r) * 11) % 45}%`} h={2} color="var(--canvas-text)" />
+                ))}
+              </span>
+            ))}
+          </span>
+        ))}
+      </span>
+    </MockCanvas>
+  );
+}
+
 /**
  * The Market Map in a theme card, in the chosen layout: columns of cards or
- * tiles and pills. Legacy themes are always the old columns.
+ * tiles and pills. Legacy themes are always the old columns, minimal ones
+ * always plain columns.
  */
-export function ThemePreview({ legacy, view }: ThemePreviewProps & { view: MapView }) {
+export function ThemePreview({ legacy, minimal, view }: ThemePreviewProps & { view: MapView }) {
+  if (minimal) return <MinimalMock />;
   if (legacy || view === "columns") return <ColumnsMock legacy={legacy} />;
 
   return (

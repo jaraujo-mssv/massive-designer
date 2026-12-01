@@ -28,6 +28,7 @@ import { ThemePreview } from "./components/ThemePreview";
 import { DEFAULT_SIZE, EXAMPLES, PRESETS, SIZES, TopListSizeId } from "./constants";
 import { ListColumns, ONE_COLUMN_MAX, RankStyle } from "./utils/list";
 import { Layout, ListItem, ListView, parseSheet } from "./utils/parseSheet";
+import { placeholderItems } from "./utils/placeholder";
 
 const EXPORT_AREA_ID = "top-list-export-area";
 const LIST_VIEWS: readonly ListView[] = ["list", "grid"];
@@ -78,15 +79,22 @@ export default function App() {
   const legible = useMemo(() => legibleSizes(canvasW), [canvasW]);
   // Legacy themes (Classic in the picker) draw the old cards (and in List, the old columns)
   // with a centred header, and keep a wider margin.
-  const legacy = getCanvasTheme(theme).legacy;
+  // Minimal themes draw a text-only numbered list, whatever the view, with the same centred
+  // header and margin.
+  const { legacy, minimal } = getCanvasTheme(theme);
+  const shownView: ListView = minimal ? "list" : view;
+  // Drawn faded on the empty canvas: a top 10, or a hundred for Minimal's long rankings.
+  const placeholder = useMemo(() => placeholderItems(minimal ? 100 : 10), [minimal]);
   // Their title fills about two lines: always bigger than any name, value or rank in the
   // list (twice the readable name size), and at most 2.8 times that (84px at 1080 wide)
-  // or a tenth of the canvas height, so Horizontal keeps its room for the list.
+  // or a tenth of the canvas height, so Horizontal keeps its room for the list. Minimal's
+  // title is the image's one big element: up to 3.6 times (108px) or an eighth of the height.
   const titleFit = useMemo(() => {
-    if (!legacy) return undefined;
+    if (!legacy && !minimal) return undefined;
     const min = legible.primary * 2;
-    return { min, max: Math.max(min, Math.min(legible.primary * 2.8, canvasH / 10)) };
-  }, [legacy, legible, canvasH]);
+    const max = minimal ? Math.min(legible.primary * 3.6, canvasH / 8) : Math.min(legible.primary * 2.8, canvasH / 10);
+    return { min, max: Math.max(min, max) };
+  }, [legacy, minimal, legible, canvasH]);
   const logoUrls = useMemo(() => items.map((i) => i.logoUrl), [items]);
   const logoSources = useMemo(() => ({ logoDevToken: logoDevTokenFrom(logoUrls) }), [logoUrls]);
   const lowResLogos = useLowResLogos(items, logoSources.logoDevToken);
@@ -152,7 +160,8 @@ export default function App() {
     setIsExporting(true);
     try {
       // Logos still being looked up would be captured half-way (the sheet's broken one).
-      await whenLogosSettled();
+      // Minimal draws none.
+      if (!minimal) await whenLogosSettled();
       await exportCanvasJpg(element, {
         width: canvasW,
         height: canvasH,
@@ -186,7 +195,7 @@ export default function App() {
 
   // What didn't fit at a phone-readable size; shown above Download.
   const tip =
-    view === "list" && !legacy && columns === "one" && items.length > ONE_COLUMN_MAX
+    shownView === "list" && !legacy && !minimal && columns === "one" && items.length > ONE_COLUMN_MAX
       ? "Try Auto columns, or fewer companies."
       : size === "vertical"
         ? "Try fewer companies."
@@ -211,7 +220,7 @@ export default function App() {
     ...summary,
     // Live count, so it follows edits.
     headline: `${items.length} companies · ${
-      view === "list"
+      shownView === "list"
         ? summary.layout === "bento"
           ? "List, ranked by value"
           : "List, in rank order"
@@ -244,50 +253,53 @@ export default function App() {
         showPresentedBy={showPresentedBy}
         onShowPresentedByChange={setShowPresentedBy}
         designExtra={
-          <>
-            <div className="space-y-2">
-              <Label className="text-xs font-medium text-text-dim uppercase tracking-wide">Layout</Label>
-              <Segmented
-                options={[
-                  { id: "list" as const, label: "List", icon: ListNumbers },
-                  { id: "grid" as const, label: "Grid", icon: SquaresFour },
-                ]}
-                value={view}
-                onChange={setView}
-              />
-            </div>
-            {/* The legacy List keeps the old columns, but has the rank styles too. */}
-            {view === "list" && (
-              <>
-                {!legacy && (
+          // Minimal is always a plain numbered list, so there's nothing to pick.
+          !minimal && (
+            <>
+              <div className="space-y-2">
+                <Label className="text-xs font-medium text-text-dim uppercase tracking-wide">Layout</Label>
+                <Segmented
+                  options={[
+                    { id: "list" as const, label: "List", icon: ListNumbers },
+                    { id: "grid" as const, label: "Grid", icon: SquaresFour },
+                  ]}
+                  value={view}
+                  onChange={setView}
+                />
+              </div>
+              {/* The legacy List keeps the old columns, but has the rank styles too. */}
+              {view === "list" && (
+                <>
+                  {!legacy && (
+                    <div className="space-y-2">
+                      <Label className="text-xs font-medium text-text-dim uppercase tracking-wide">Columns</Label>
+                      <Segmented
+                        options={[
+                          { id: "auto" as const, label: "Auto" },
+                          { id: "one" as const, label: "One" },
+                        ]}
+                        value={columns}
+                        onChange={setColumns}
+                      />
+                    </div>
+                  )}
                   <div className="space-y-2">
-                    <Label className="text-xs font-medium text-text-dim uppercase tracking-wide">Columns</Label>
+                    <Label className="text-xs font-medium text-text-dim uppercase tracking-wide">Rank</Label>
                     <Segmented
                       options={[
-                        { id: "auto" as const, label: "Auto" },
-                        { id: "one" as const, label: "One" },
+                        { id: "badge" as const, label: "Badge" },
+                        { id: "number" as const, label: "Number" },
+                        { id: "tab" as const, label: "Tab" },
+                        { id: "circle" as const, label: "Circle" },
                       ]}
-                      value={columns}
-                      onChange={setColumns}
+                      value={legacy ? classicRank : rankStyle}
+                      onChange={legacy ? setClassicRank : setRankStyle}
                     />
                   </div>
-                )}
-                <div className="space-y-2">
-                  <Label className="text-xs font-medium text-text-dim uppercase tracking-wide">Rank</Label>
-                  <Segmented
-                    options={[
-                      { id: "badge" as const, label: "Badge" },
-                      { id: "number" as const, label: "Number" },
-                      { id: "tab" as const, label: "Tab" },
-                      { id: "circle" as const, label: "Circle" },
-                    ]}
-                    value={legacy ? classicRank : rankStyle}
-                    onChange={legacy ? setClassicRank : setRankStyle}
-                  />
-                </div>
-              </>
-            )}
-          </>
+                </>
+              )}
+            </>
+          )
         }
         summary={sidebarSummary}
         editPanel={
@@ -328,7 +340,7 @@ export default function App() {
         logoUrls={logoUrls}
         warnings={[
           legibilityWarning && <Fragment key="legibility">{legibilityWarning}</Fragment>,
-          lowResLogos.length > 0 && <LowResWarning key="low-res" names={lowResLogos} />,
+          !minimal && lowResLogos.length > 0 && <LowResWarning key="low-res" names={lowResLogos} />,
         ]}
       >
         <CanvasFrame
@@ -336,7 +348,14 @@ export default function App() {
           exportId={EXPORT_AREA_ID}
           width={canvasW}
           height={canvasH}
-          spacing={legacy ? { ...preset, sitePadding: preset.classicSitePadding } : preset}
+          spacing={
+            minimal
+              ? // The subtitle at half the title (CanvasFrame keeps it no smaller), so the big title stays the one statement.
+                { ...preset, sitePadding: preset.classicSitePadding, subtitleFontSize: preset.titleFontSize / 2 }
+              : legacy
+                ? { ...preset, sitePadding: preset.classicSitePadding }
+                : preset
+          }
           theme={theme}
           title={title}
           onTitleChange={setTitle}
@@ -344,16 +363,34 @@ export default function App() {
           onSubtitleChange={setDate}
           showPresentedBy={showPresentedBy}
           presentedById="massiveLogo_grad_toplist"
-          headerStyle={legacy ? "centered" : "side"}
+          headerStyle={legacy || minimal ? "centered" : "side"}
           titleFit={titleFit}
-          headerOffset={items.length > 0 ? listTopSpace : 0}
+          // The placeholder reports its own space while nothing is loaded.
+          headerOffset={listTopSpace}
           corner={<VersionSwitch confirmLeave={confirmDiscard} />}
           empty={items.length === 0}
+          placeholder={
+            <TileCanvas
+              view={view}
+              legacy={legacy}
+              minimal={minimal}
+              layout={layout}
+              columns={columns}
+              rankStyle={legacy ? classicRank : rankStyle}
+              items={placeholder}
+              symbol={symbol}
+              minTileSide={preset.minTileSide}
+              legible={legible}
+              onTopSpaceChange={setListTopSpace}
+              tileGap={preset.tileGap}
+            />
+          }
           onLoadExample={loadFirstExample}
         >
           <TileCanvas
             view={view}
             legacy={legacy}
+            minimal={minimal}
             layout={layout}
             columns={columns}
             rankStyle={legacy ? classicRank : rankStyle}

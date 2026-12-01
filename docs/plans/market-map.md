@@ -75,14 +75,20 @@ Inside a tile, the category name is centred at the top as plain bold text (`1.1f
 
 ## Themes
 
-Four themes, shared with Top List (`src/shared/canvas/themes.ts`), in the picker's order: **Classic Light** (the default in both tools), **Classic Dark**, **Light** and **Dark**. Each theme is a `.canvas-<id>` class of `--canvas-*` variables in `src/styles/theme-canvas.css`.
+Six themes, shared with Top List (`src/shared/canvas/themes.ts`), in the picker's order: **Classic Light** (the default in both tools), **Classic Dark**, **Light**, **Dark**, **Minimal Light** and **Minimal Dark**. Each theme is a `.canvas-<id>` class of `--canvas-*` variables in `src/styles/theme-canvas.css`.
 
 - **The legacy themes recreate the pre-revamp tools' look.** In Market Map they're always drawn in Columns, the old tool's arrangement, so the Layout control is hidden while one is picked. The old tools used the same palettes as Dark and Light, so the legacy classes share those colours through grouped selectors.
   - Only two things are set apart. Classic Light uses the old flat cream grid (`/bg-light.jpg`, without the glow), and `--canvas-legacy-card-border` carries the old card stroke: `#2c2a30` on dark, `--canvas-border` on light.
   - The rest of the old recipe lives in components, switched by the theme's `legacy` flag, so tools never compare theme ids.
   - Nothing is added to `.canvas-dark` / `.canvas-light`, which the frozen Legacy apps and Partnership Post also use.
-- **Picker:** the Design panel shows the themes as a sideways-scrolling row of cards (`src/shared/canvas/ThemePicker.tsx`).
-  - Each card is a small live preview drawn inside that theme's class, so it always matches the canvas. Each tool supplies its own mock (`components/ThemePreview.tsx`). Market Map's follows the chosen Layout, and its legacy cards always show the old columns.
+- **The Minimal themes are text only** (the theme's `minimal` flag), in the brand registers on a flat ground (`#fff7f2` with ink type, `#0a0a0f` with cream; no background image, `exportBg: ''`).
+  - Market Map draws them in Columns only (`ColumnLook` `minimal`): each category's name in bold `--canvas-category` (red) over its companies' names in plain 400, with no logos (none are looked up), pills, cards or rules. The Layout control is hidden; the column count stays.
+  - Without rules to line up with, every column takes the row spacing the fullest one has room for, and columns end where their text ends.
+  - The header is centred, with the title fitted to about two lines (twice readable, up to 2.8×) and the subtitle half the title.
+  - **Texture** (both tools, `src/shared/canvas/AsciiTexture.tsx`, drawn by `CanvasFrame` under everything else): an ASCII-art gradient falling from the top to the middle of the canvas, like the dark canvas's red glow in characters. Characters from `.·:-=+*#%` in Outfit (mono is only for code) sit on an 84-column grid, denser and stronger towards the top (12–50% opacity) in `--canvas-red`, broken up by seeded value noise, so the preview and the export match. It's a `<canvas>` at 2×, which the JPG export copies.
+  - **"Presented by"** is centred at the very top, above the title, its caption centred over the wordmark (`PresentedBy align="center"`), in a clearing where the texture fades out so it stays readable. There's no footer: the body runs to the bottom margin.
+- **Picker:** the Design panel shows three **Theme** cards, Classic, Minimal and Modern (each theme's `family`, `CANVAS_FAMILIES`), and under them an **Appearance** switch, Light | Dark (its `appearance`). A card picks its family in the current appearance; the switch keeps the family (`canvasThemeOf`). The six theme ids and what's remembered are unchanged.
+  - Each card is a small live preview drawn inside its theme's class in the current appearance, so it always matches the canvas. Each tool supplies its own mock (`components/ThemePreview.tsx`). Market Map's follows the chosen Layout, and its legacy cards always show the old columns.
   - The row is a Radix radio group (arrow keys move and select).
   - An edge fade and arrow buttons show when there's more to scroll.
   - Picking a card scrolls only the row, never the sidebar. It has no scroll snapping, which would pull a card scrolled part-way into view back out.
@@ -171,14 +177,17 @@ Measured on a 234-company map (YC Summer 2026, Vertical): about 4.5 s with no fe
 
 ## Sidebar
 
-The shared `SheetSidebar` (see Top List): Design panel; Data ("N categories · M companies", skipped rows, duplicates); Import and Examples while nothing is loaded; **Unload map**; Download JPG. On phones the sections open in a drawer and Download sits in a bottom bar (see [mobile-layout.md](mobile-layout.md)).
+The shared `SheetSidebar` (see Top List): Design panel; Data ("N categories · M companies", skipped rows, duplicates); Import and Examples while nothing is loaded; **Unload map**; Download JPG. Before a sheet is loaded, the canvas draws the chosen layout and theme with stand-in categories and companies (`utils/placeholder.ts`: 8 categories, 46 companies, or 12 and 100 under Minimal) faded under the "Import a spreadsheet to start" prompt, as Top List does. On phones the sections open in a drawer and Download sits in a bottom bar (see [mobile-layout.md](mobile-layout.md)).
 
 Examples (`constants.ts`, from the Master Spreadsheet's Market Maps tab):
 
 1. AI Agents: 15 categories, 88 companies
 2. LLM Search Stack: 10 categories, 44 companies
-3. Browser Infra: 7 categories, 62 companies. Its link points at a tab, so it also covers the `gid` fix.
-4. YC Fall 2025: 4 categories, 1 to 23 companies each
+3. Agentic Browser: 8 categories, 87 companies, with long names ("Samsung Browser (with Perplexity)")
+4. AEO & GEO: 4 categories, 43 companies
+5. YC Summer 2026: 13 categories, 234 companies, the Hide / Shrink case
+
+Browser Infra and YC Fall 2025 were removed in Nov 2026: their sheets stopped being shared (Google answers 410).
 
 ## Removed from the old Market Map
 
@@ -220,7 +229,7 @@ src/shared/canvas/        shared with Top List
   useSheetLoader.ts       loadSheet, ?e= on open, clearSheetParam
   sheetText.ts            readSheetTable (metadata rows, aliases), escapeHtml, htmlToText
   sizes.ts                the three sizes, header spacing, tile gap
-  themes.ts               the four themes and their `legacy` flag
+  themes.ts               the six themes and their `legacy` and `minimal` flags
   ThemePicker.tsx         the row of theme cards, and the mock pieces the tools' previews use
   squarify.ts, measureText.ts, DesignPanel.tsx, PresentedBy.tsx, exportJpg.ts
 ```

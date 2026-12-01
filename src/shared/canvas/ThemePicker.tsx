@@ -1,12 +1,14 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import * as RadioGroup from "@radix-ui/react-radio-group";
 import { CaretLeft, CaretRight, Check } from "@phosphor-icons/react";
-import { CANVAS_THEMES, CanvasThemeId, canvasThemeClass } from "./themes";
+import { CANVAS_FAMILIES, CanvasThemeId, canvasThemeClass, canvasThemeOf, getCanvasTheme } from "./themes";
 
 /** What a tool's theme preview is told about the theme it's drawn in. */
 export interface ThemePreviewProps {
   /** Draw the legacy arrangement (columns of cards) rather than the modern one. */
   legacy: boolean;
+  /** Draw the text-only arrangement: a centred header over plain columns, the numbers or categories in red. */
+  minimal: boolean;
 }
 
 /** Stand-ins for real logos in the previews. */
@@ -84,10 +86,12 @@ interface ThemePickerProps {
 }
 
 /**
- * The themes as a row of cards, each a small live preview drawn with that
- * theme's own `--canvas-*` variables and background, so it always matches the
- * canvas. The row scrolls sideways, and a mouse can drag it; a fade and an
- * arrow show there's more.
+ * The theme families (Classic, Minimal, Modern) as a row of cards, each a small
+ * live preview drawn with its theme's own `--canvas-*` variables and background
+ * in the current appearance (light or dark, picked beside it in DesignPanel),
+ * so it always matches the canvas. A card picks its family in that appearance.
+ * The row scrolls sideways when it doesn't fit, and a mouse can drag it; a fade
+ * and an arrow show there's more.
  */
 export function ThemePicker({ value, onChange, Preview = GenericPreview, labelledBy }: ThemePickerProps) {
   const scrollerRef = useRef<HTMLDivElement>(null);
@@ -195,34 +199,37 @@ export function ThemePicker({ value, onChange, Preview = GenericPreview, labelle
           dragging ? "cursor-grabbing [&_*]:cursor-grabbing" : ""
         }`}
       >
-        {CANVAS_THEMES.map((t) => (
-          <RadioGroup.Item
-            key={t.id}
-            value={t.id}
-            data-theme-id={t.id}
-            className="group shrink-0 w-28 flex flex-col gap-1.5 text-left outline-none cursor-pointer"
-          >
-            <span
-              className={`${canvasThemeClass(t.id)} relative block w-full aspect-[4/3] rounded-lg overflow-hidden ring-1 ring-border-subtle ring-offset-2 ring-offset-surface transition-shadow group-data-[state=unchecked]:group-hover:ring-text-dim group-data-[state=checked]:ring-2 group-data-[state=checked]:ring-brand group-focus-visible:ring-2 group-focus-visible:ring-brand-light`}
-              style={{
-                backgroundColor: "var(--canvas-bg)",
-                backgroundImage: "var(--canvas-export-bg-image)",
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-              }}
+        {CANVAS_FAMILIES.map((family) => {
+          const t = getCanvasTheme(canvasThemeOf(family.id, getCanvasTheme(value).appearance));
+          return (
+            <RadioGroup.Item
+              key={family.id}
+              value={t.id}
+              data-theme-id={t.id}
+              className="group flex-1 min-w-24 flex flex-col gap-1.5 text-left outline-none cursor-pointer"
             >
-              <span aria-hidden>
-                <Preview legacy={t.legacy} />
+              <span
+                className={`${canvasThemeClass(t.id)} relative block w-full aspect-[4/3] rounded-lg overflow-hidden ring-1 ring-border-subtle ring-offset-2 ring-offset-surface transition-shadow group-data-[state=unchecked]:group-hover:ring-text-dim group-data-[state=checked]:ring-2 group-data-[state=checked]:ring-brand group-focus-visible:ring-2 group-focus-visible:ring-brand-light`}
+                style={{
+                  backgroundColor: "var(--canvas-bg)",
+                  backgroundImage: "var(--canvas-export-bg-image)",
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                }}
+              >
+                <span aria-hidden>
+                  <Preview legacy={t.legacy} minimal={t.minimal} />
+                </span>
+                <span className="absolute top-1 right-1 size-4 rounded-full bg-brand text-white hidden items-center justify-center group-data-[state=checked]:flex">
+                  <Check size={10} weight="bold" />
+                </span>
               </span>
-              <span className="absolute top-1 right-1 size-4 rounded-full bg-brand text-white hidden items-center justify-center group-data-[state=checked]:flex">
-                <Check size={10} weight="bold" />
+              <span className="text-xs truncate text-text-dim group-data-[state=checked]:text-text-primary group-data-[state=checked]:font-medium">
+                {family.label}
               </span>
-            </span>
-            <span className="text-xs truncate text-text-dim group-data-[state=checked]:text-text-primary group-data-[state=checked]:font-medium">
-              {t.label}
-            </span>
-          </RadioGroup.Item>
-        ))}
+            </RadioGroup.Item>
+          );
+        })}
       </RadioGroup.Root>
 
       {more.left && (

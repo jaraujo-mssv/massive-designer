@@ -24,6 +24,9 @@ window.HIRING_PHOTOS = {
   "event-ambassador-sf.webp": { seam: 54, shift: -77, arrow: [777, 651], zoom: 1.269 },
   "ops-playbook.webp": { seam: 51, shift: -7, arrow: [830, 752], zoom: 1.2 },
   "beach-lounger.webp": { seam: 52, shift: 76, arrow: [696, 650] },
+  "paperwork-cat.webp": { seam: 52, shift: 40, arrow: [905, 680] },
+  "living-room-mailroom.webp": { seam: 56, shift: 60, arrow: [835, 560] },
+  "calendar-tetris.webp": { seam: 51, shift: 0, arrow: [990, 440] },
 };
 
 // Fit the wash and the photo to the photo the post shows (an upload or a link gets middling values), and return

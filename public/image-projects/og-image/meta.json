@@ -1,7 +1,7 @@
 {
   "id": "og-image",
   "title": "Open Graph image",
-  "description": "A link preview (og:image), 1200×630: the logo over a three-line headline, left-aligned, the red words ending its last line, an ASCII gradient in red on the left, and on the right a column of AI agents at work through Massive, each in a minimal window (no title text but the browser's, only the system's controls) from a different system or app: Cursor (Windows 11), Claude Code (macOS), Gemini CLI (GNOME), Codex (Windows Terminal), Copilot (VS Code's terminal panel) and a browser agent (Chrome), the first and last running off the canvas as if it scrolled on.",
+  "description": "A link preview (og:image), 1200×630: the logo over a three-line headline, left-aligned, the red words ending its last line, an ASCII gradient in red on the left, and on the right a column of AI agents at work through Massive, each in a minimal window (no title text but the browser's, only the system's controls) from a different system or app: Cursor (Windows 11), Claude Code (macOS), Gemini CLI (GNOME), Codex (Windows Terminal), Copilot (VS Code's terminal panel) and a browser agent (Chrome), the first and last running off the canvas as if it scrolled on, and a faint grain over it all so the fades don’t band.",
   "group": "templates",
   "category": "product",
   "series": "Social media kit",

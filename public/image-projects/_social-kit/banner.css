@@ -140,3 +140,15 @@
 .codex .hint {
   padding-left: 1.2em; /* under the text, past the bullet */
 }
+
+/* Opt-in: a faint grain over the whole canvas, as its last element (<div class="grain" aria-hidden="true">). It
+   dithers long, low-contrast fades on the dark ground (the OG images' windows), which otherwise show as tinted
+   vertical bands. At 2% the grain itself doesn't show. grain.png is a 128 px tile of random grey. */
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("grain.png") repeat;
+  background-size: 128px 128px;
+  opacity: 0.02;
+}

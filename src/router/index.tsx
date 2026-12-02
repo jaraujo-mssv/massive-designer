@@ -10,6 +10,7 @@ const DitherApp = lazy(() => import('@/tools/dither/app/App'))
 const GeminiApp = lazy(() => import('@/tools/gemini/app/App'))
 const ImagesApp = lazy(() => import('@/tools/images/app/App'))
 const LogoEncoderApp = lazy(() => import('@/tools/logo-encoder/app/App'))
+const MailSignApp = lazy(() => import('@/tools/mail-sign/app/App'))
 const MarketMapApp = lazy(() => import('@/tools/market-map/app/App'))
 // Pre-revamp versions, behind each tool's New | Legacy switch (same URL).
 const MarketMapLegacyApp = lazy(() => import('@/tools/market-map-legacy/app/App'))
@@ -144,6 +145,14 @@ export const router = createBrowserRouter([
     element: (
       <ToolLayout themeClass="tool-logo-encoder">
         <LogoEncoderApp />
+      </ToolLayout>
+    ),
+  },
+  {
+    path: '/mail-sign',
+    element: (
+      <ToolLayout themeClass="tool-mail-sign">
+        <MailSignApp />
       </ToolLayout>
     ),
   },

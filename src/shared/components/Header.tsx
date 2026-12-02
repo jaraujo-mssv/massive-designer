@@ -12,6 +12,7 @@ import {
 import {
   CaretDown,
   DotsNine,
+  EnvelopeSimple,
   Handshake,
   IdentificationCard,
   ImageSquare,
@@ -61,6 +62,7 @@ const tools: Tool[] = [
   { label: 'Images', blurb: 'Post images and templates, by link or by hand', route: '/images', icon: Images, group: 'posts' },
   { label: 'Partnership Post', blurb: "A partnership post: Massive with a partner's logo", route: '/partnership-post', icon: Handshake, group: 'posts' },
   { label: 'Social Media Kit', blurb: 'LinkedIn and X banners, sized to upload', route: '/social-media-kit', icon: IdentificationCard, group: 'posts' },
+  { label: 'Email Signature', blurb: 'Your Gmail signature, on brand, ready to paste', route: '/mail-sign', icon: EnvelopeSimple, group: 'posts' },
   { label: 'Team Photo', blurb: "The team's faces on pastel grounds", route: '/team-photo', icon: UsersThree, group: 'posts' },
   { label: 'Video', blurb: 'Videos and LinkedIn GIFs, from script to render', route: '/video', icon: VideoCamera, group: 'video-print', localOnly: true },
   { label: 'Merch', blurb: 'Buttons, stickers, tees and the rest, print-ready', route: '/merch', icon: TShirt, group: 'video-print' },

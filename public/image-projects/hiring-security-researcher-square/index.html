@@ -107,7 +107,7 @@
       .aside .note {
         position: absolute;
         left: 84px;
-        top: 890px;
+        bottom: 150px;
         font-family: "Caveat", cursive;
         font-size: 56px;
         font-weight: 700;
@@ -127,6 +127,13 @@
         stroke-linecap: round;
         stroke-linejoin: round;
       }
+      /* The Massive wordmark, bottom left under the handwritten note. */
+      .logo {
+        position: absolute;
+        left: 72px;
+        bottom: 46px;
+        height: 58px;
+      }
     </style>
   </head>
   <body>
@@ -143,6 +150,8 @@
           <span class="swipe" data-field="role">Security Researcher</span>
         </div>
       </div>
+
+      <img class="logo" src="../_brand/logo-massive-positive.svg" alt="Massive" />
 
       <div class="aside" data-field-show="showAside">
         <div class="note" data-field="aside">Home lab: encouraged.</div>

@@ -108,8 +108,8 @@ The Library groups, filters and sorts on these, so set them on every image:
 `video:<id>` for a still of a video, or `new` for a layout still to design. They show in the Library as dashed
 placeholders with their brief and the `--plan` command that starts them.
 
-**The hiring posts** are square: "We’re hiring", the role on the red brush stroke and a handwritten note, built on
-`hiring-photo-square` (`hiring-benefits-square` keeps its own perks layout). They share their photos: `_hiring/<name>.webp`,
+**The hiring posts** are square: "We’re hiring", the role on the red brush stroke, a handwritten note (pinned by its
+bottom, so a second line grows upward) and the ink wordmark bottom left, built on `hiring-photo-square` (`hiring-benefits-square` keeps its own perks layout). They share their photos: `_hiring/<name>.webp`,
 offered as the photo field's ready-made options, and `_hiring/hiring.js`, which holds each photo's settings (`seam`:
 where its empty left side ends, as a % of the canvas; `shift`: px to slide it right when its subject sits too far left;
 `arrow`: the canvas point the note's arrow lands on; `zoom`, optional: scales it from its bottom edge, so a head reaches

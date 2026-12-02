@@ -50,8 +50,8 @@ export const PARAM = { query: "q", group: "g", sort: "s", view: "v", category: "
 export type ViewKey = keyof typeof PARAM;
 export const DEFAULTS: Record<ViewKey, string> = {
   query: "",
-  group: "category",
-  sort: "name",
+  group: "none",
+  sort: "updated",
   view: "grid",
   category: "all",
   status: "all",

@@ -4545,8 +4545,8 @@
     },
     {
       "id": "hiring-business-ops-cat-square",
-      "title": "Hiring: Business Operations Associate (Paperwork cat)",
-      "description": "Business Operations Associate, on the paperwork cat photo: one of three versions of the post. The role isn't on joinmassive.com/careers yet, so there's no location, pay or link on it.",
+      "title": "Hiring: Business Operations Associate (On the beach)",
+      "description": "Business Operations Associate, on the beach photo with the note “Office: Anywhere…”: one of three versions of the post. The role isn't on joinmassive.com/careers yet, so there's no location, pay or link on it.",
       "group": "massive",
       "category": "hiring",
       "template": "hiring-photo-square",
@@ -4564,14 +4564,14 @@
       "scale": 2,
       "format": "square",
       "formats": null,
-      "updated": "2026-12-02T14:24:07.521Z",
+      "updated": "2026-12-02T14:26:07.298Z",
       "brief": null,
       "fields": [
         {
           "id": "photo",
           "label": "Photo",
           "type": "image",
-          "default": "../_hiring/paperwork-cat.webp",
+          "default": "../_hiring/beach-lounger.webp",
           "options": [
             {
               "value": "../_hiring/home-office.webp",

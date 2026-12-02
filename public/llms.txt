@@ -460,7 +460,7 @@ Finished designs, which can also be re-rendered with changes. Each link lists th
 - Hiring: Benefits (`hiring-benefits-square`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=hiring-benefits-square
 - Hiring: Business Operations Associate (Calendar Tetris) (`hiring-business-ops-calendar-square`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=hiring-business-ops-calendar-square
 - Hiring: Business Operations Associate (Living-room mailroom) (`hiring-business-ops-mailroom-square`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=hiring-business-ops-mailroom-square
-- Hiring: Business Operations Associate (Paperwork cat) (`hiring-business-ops-cat-square`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=hiring-business-ops-cat-square
+- Hiring: Business Operations Associate (On the beach) (`hiring-business-ops-cat-square`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=hiring-business-ops-cat-square
 - Hiring: Event Ambassador (San Francisco) (`hiring-event-ambassador-square`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=hiring-event-ambassador-square
 - Hiring: GTM Representative (Field & Events) (`hiring-gtm-field-square`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=hiring-gtm-field-square
 - Hiring: NYC Event Ambassadors (`hiring-event-ambassador-nyc-square`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=hiring-event-ambassador-nyc-square

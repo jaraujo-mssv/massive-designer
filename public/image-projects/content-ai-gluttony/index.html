@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <title>AI Gluttony: 14 minutes, 1 glance</title>
+    <link rel="stylesheet" href="../_brand/massive.css" />
+    <style>
+      /* Two tall tiles with one figure each: the first on paper-red, the second on white. The numbers share one size, and step down together. */
+      #canvas {
+        width: 1080px;
+        height: 1350px;
+      }
+      .stack {
+        position: absolute;
+        inset: 88px 72px 72px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .headline {
+        font-size: 76px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        text-align: center;
+        text-wrap: balance;
+      }
+      .pair {
+        flex: 1;
+        width: 100%;
+        margin: 56px 0 48px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+      .tile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 48px 24px 56px;
+        border-radius: 28px;
+        text-align: center;
+      }
+      .tile.left {
+        background: var(--m-paper-red);
+        color: #ffffff;
+      }
+      .tile.right {
+        background: #ffffff;
+        border: 2px solid var(--m-ink);
+      }
+      .label {
+        font-size: 44px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .number {
+        margin: auto 0 0;
+        font-size: 340px;
+        font-weight: 900;
+        line-height: 0.82;
+        letter-spacing: -0.05em;
+        white-space: nowrap;
+      }
+      .unit {
+        margin: 44px 0 auto;
+        font-size: 68px;
+        font-weight: 700;
+        line-height: 1.02;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+      }
+      .caption {
+        font-size: 48px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: var(--m-paper-red);
+      }
+      .source {
+        margin-top: 16px;
+        font-size: 26px;
+        color: rgba(23, 22, 21, 0.62);
+      }
+      .source:empty {
+        display: none;
+      }
+      .logo {
+        height: 76px;
+        margin: 12px 0 -32px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas" class="soft-orange">
+      <div class="stack">
+        <div class="headline" data-field="headline">Reading the same website</div>
+        <div class="pair">
+          <div class="tile left">
+            <div class="label" data-field="leftLabel">Claude</div>
+            <div class="number" data-field="leftNumber">14</div>
+            <div class="unit" data-field="leftUnit">minutes</div>
+          </div>
+          <div class="tile right">
+            <div class="label" data-field="rightLabel">A person</div>
+            <div class="number" data-field="rightNumber">1</div>
+            <div class="unit" data-field="rightUnit">glance</div>
+          </div>
+        </div>
+        <div class="caption" data-field="caption">AI Gluttony</div>
+        <div class="source" data-field="source">AI agent traffic grew nearly 8,000% in 2025 (HUMAN Security)</div>
+        <img class="logo" src="../_brand/logo-massive-positive.svg" alt="Massive" data-field-show="logo" />
+      </div>
+    </div>
+    <script>
+      window.onFields = () => {
+        const fit = (selector, from, min, width) => {
+          const els = [...document.querySelectorAll(selector)];
+          for (let size = from; size >= min; size -= 4) {
+            els.forEach((el) => (el.style.fontSize = `${size}px`));
+            if (els.every((el) => el.scrollWidth <= width)) break;
+          }
+        };
+        fit(".number", 340, 120, 368);
+        // A unit of two or three words is set smaller, so both tiles keep it to two lines.
+        const long = [...document.querySelectorAll(".unit")].some((el) => el.textContent.length > 12);
+        document.querySelectorAll(".unit").forEach((el) => (el.style.fontSize = long ? "54px" : "68px"));
+      };
+    </script>
+    <script src="../_lib/image-kit.js"></script>
+  </body>
+</html>

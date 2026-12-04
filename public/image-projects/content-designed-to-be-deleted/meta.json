@@ -1,0 +1,49 @@
+{
+  "id": "content-designed-to-be-deleted",
+  "title": "Designed to be deleted",
+  "description": "Two bars, 4:5 light: revenue per payer, Hinge $33.13 and Tinder $17.56 (Match Group, Q1 2026), drawn to scale. “The app designed to be deleted earns almost double.”",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": null,
+  "status": "draft",
+  "tags": [
+    "content",
+    "jason-grad",
+    "dating-apps",
+    "incentives",
+    "numbers"
+  ],
+  "source": "Match Group’s Q1 2026 earnings call (fool.com transcript, May 5, 2026), read 2026-12-03: revenue per payer $33.13 at Hinge, $17.56 at Tinder. The transcript doesn’t say “per month”, so the image doesn’t either.",
+  "width": 1080,
+  "height": 1350,
+  "fields": [
+    {
+      "id": "headline",
+      "label": "Headline",
+      "type": "text",
+      "default": "The app designed to be deleted earns almost double",
+      "hint": "Up to about 55 characters."
+    },
+    {
+      "id": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "Revenue per payer",
+      "hint": "What both figures are."
+    },
+    {
+      "id": "source",
+      "label": "Source",
+      "type": "text",
+      "default": "Source: Match Group, Q1 2026 results",
+      "hint": "Small line at the bottom."
+    },
+    {
+      "id": "logo",
+      "label": "Massive logo",
+      "type": "toggle",
+      "default": false
+    }
+  ]
+}

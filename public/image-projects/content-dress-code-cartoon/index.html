@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1440" />
+    <title>We barely have a dress code (cartoon)</title>
+    <link rel="stylesheet" href="../_brand/massive.css" />
+    <style>
+      /* A single-panel cartoon with its caption under it, as content-sent-back-to-a-building is set: the drawing, and the
+         line centred below in Caslon italic. The paper is white, as the drawing's own is, so the two read as one page.
+         Caslon by request (New Yorker caption style): Libre Caslon Text (SIL Open Font License, assets/OFL.txt). */
+      @font-face {
+        font-family: "Libre Caslon Text";
+        src: url("assets/LibreCaslonText-Italic.ttf") format("truetype");
+        font-weight: 400 700;
+        font-style: italic;
+      }
+      #canvas {
+        width: 1080px;
+        height: 1440px;
+        background: #ffffff;
+        color: var(--m-ink);
+      }
+      .stack {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 84px;
+      }
+      .cartoon {
+        display: block;
+        width: 940px;
+        max-height: 900px;
+        object-fit: contain;
+      }
+      .caption {
+        width: 900px;
+        max-height: 260px;
+        font-family: "Libre Caslon Text", Georgia, serif;
+        font-style: italic;
+        font-weight: 400;
+        /* The italic joins its st pairs by default, which reads as an accent at this size. */
+        font-variant-ligatures: none;
+        font-size: 48px;
+        line-height: 1.34;
+        text-align: center;
+        text-wrap: balance;
+        white-space: pre-line;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas">
+      <div class="stack">
+        <img class="cartoon" src="assets/drawing-2.webp" alt="" data-field-src="photo" />
+        <div class="caption" data-field="caption">“We barely have a dress code.”</div>
+      </div>
+    </div>
+    <script src="../_lib/image-kit.js"></script>
+  </body>
+</html>

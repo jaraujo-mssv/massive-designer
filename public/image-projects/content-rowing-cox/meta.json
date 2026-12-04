@@ -1,0 +1,41 @@
+{
+  "id": "content-rowing-cox",
+  "title": "The cox isn’t rowing",
+  "description": "A photo, 3:4: a rowing eight pulling hard at dawn, seen from behind the cox, the only one not rowing.",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": null,
+  "status": "draft",
+  "tags": [
+    "content",
+    "photo",
+    "ai generated",
+    "vova",
+    "leadership",
+    "rowing",
+    "team"
+  ],
+  "source": "Generated 2026-12-03 with ElevenLabs (gpt-image-2.6-sunburst, 3:4, 2K, high), flow USm5APIRjTs78kTEWtSn, from the brief (assets/prompt.txt).",
+  "width": 1080,
+  "height": 1440,
+  "fields": [
+    {
+      "id": "image",
+      "label": "Take",
+      "type": "image",
+      "default": "assets/take-1.webp",
+      "options": [
+        {
+          "value": "assets/take-1.webp",
+          "label": "Take 1"
+        },
+        {
+          "value": "assets/take-2.webp",
+          "label": "Take 2"
+        }
+      ],
+      "hint": "Pick a take, or upload another 3:4 image."
+    }
+  ]
+}

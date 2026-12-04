@@ -1,0 +1,96 @@
+{
+  "id": "content-whatsapp-hotel-speed-test",
+  "title": "WhatsApp: speed test from the hotel",
+  "description": "A phone screenshot of a WhatsApp chat, 3:4, cropped to start at the first message: a guest asks the hotel’s staff “could you send me a screenshot of a speed test from inside the place”, and they answer with a speed test screenshot and a caption. The speed, the ping and the network name are censored with static, and the photo has a thumbs up reaction. The speed test is generic: no brand, IP address or provider.",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": "Phone screenshots",
+  "status": "draft",
+  "tags": [
+    "content",
+    "screenshot",
+    "phone",
+    "whatsapp",
+    "hotel",
+    "speed-test"
+  ],
+  "source": "The brief (Dec 2026): the question, and a reference screenshot of a mobile speed test (its logo, IP address, provider and city left out). The staff’s reply, the network name and the speed test’s figures are placeholders of ours. Type: Inter (SIL Open Font License), in place of the phone’s own; icons: Lucide (ISC); emoji: the thumbs up sent with the brief. Wallpaper: WhatsApp’s default light background (gist.github.com/abdurrahmanekr/2747d704edec93a06e454eba2653e0df), upscaled.",
+  "width": 1080,
+  "height": 1440,
+  "fields": [
+    {
+      "id": "message",
+      "label": "Question",
+      "type": "text",
+      "default": "could you send me a screenshot of a speed test from inside the place",
+      "hint": "Two lines; about 70 characters. No caps or punctuation, as people type."
+    },
+    {
+      "id": "reply",
+      "label": "Staff's reply",
+      "type": "text",
+      "default": "sure this is from our lobby",
+      "hint": "The caption under the photo; about 28 characters fits one line. No caps or punctuation."
+    },
+    {
+      "id": "state",
+      "label": "Speed test",
+      "type": "select",
+      "default": "result",
+      "options": [
+        {
+          "value": "result",
+          "label": "Result"
+        },
+        {
+          "value": "connecting",
+          "label": "Connecting…"
+        }
+      ],
+      "hint": "Connecting… is the reference's state, with no figures."
+    },
+    {
+      "id": "censor",
+      "label": "Censor speed, ping and network",
+      "type": "toggle",
+      "default": true,
+      "hint": "Static over the download and ping figures and the network name."
+    },
+    {
+      "id": "reaction",
+      "label": "Thumbs up reaction",
+      "type": "toggle",
+      "default": true,
+      "hint": "On the photo, at its bottom left."
+    },
+    {
+      "id": "mbps",
+      "label": "Download (Mbps)",
+      "type": "text",
+      "default": "48.6",
+      "hint": "A number; the gauge follows it."
+    },
+    {
+      "id": "ping",
+      "label": "Ping, idle (ms)",
+      "type": "text",
+      "default": "21",
+      "hint": "A whole number."
+    },
+    {
+      "id": "pingLoad",
+      "label": "Ping, downloading (ms)",
+      "type": "text",
+      "default": "46",
+      "hint": "A whole number."
+    },
+    {
+      "id": "network",
+      "label": "Network name",
+      "type": "text",
+      "default": "Hotel_Guest",
+      "hint": "A short Wi-Fi name; about 16 characters."
+    }
+  ]
+}

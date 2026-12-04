@@ -1,0 +1,44 @@
+{
+  "id": "content-whatsapp-giving-up",
+  "title": "WhatsApp: Are you giving up on this?",
+  "description": "A phone screenshot of a WhatsApp chat: one sent message, “Are you giving up on this?”, read, and below it the reply's typing bubble with its three dots. The still of the GIF in the Video tab.",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": "Phone screenshots",
+  "status": "draft",
+  "tags": [
+    "content",
+    "screenshot",
+    "phone",
+    "whatsapp",
+    "sales",
+    "gif"
+  ],
+  "source": "video-projects/gif-whatsapp-giving-up",
+  "width": 1080,
+  "height": 1350,
+  "fields": [
+    {
+      "id": "message",
+      "label": "Message",
+      "type": "text",
+      "default": "Are you giving up on this?",
+      "hint": "One or two lines; about 30 characters a line."
+    },
+    {
+      "id": "contact",
+      "label": "Contact name",
+      "type": "text",
+      "default": "Prospect",
+      "hint": "A short name."
+    },
+    {
+      "id": "typing",
+      "label": "Typing bubble",
+      "type": "toggle",
+      "default": true,
+      "hint": "Off leaves the message unanswered, the contact online."
+    }
+  ]
+}

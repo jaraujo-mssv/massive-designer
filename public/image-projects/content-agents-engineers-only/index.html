@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <title>For agents and engineers only</title>
+    <link rel="stylesheet" href="../_brand/massive.css" />
+    <style>
+      /* A support ticket’s internal comment in a plain app window (as content-ask-before-doing draws one): the line it opens with, what was done (the details are grey bars, since no real ticket is shown), and two linked tickets. The bottom pane is the next ticket. Paper-red is the one accent. */
+      #canvas {
+        width: 1080px;
+        height: 1350px;
+      }
+      #canvas {
+        --line: rgba(23, 22, 21, 0.14);
+        --hair: rgba(23, 22, 21, 0.08);
+        --mid: rgba(23, 22, 21, 0.72);
+        --dim: rgba(23, 22, 21, 0.55);
+        --chrome: #f7f6f5;
+        --tint: rgba(213, 70, 53, 0.08);
+        --tint-line: rgba(213, 70, 53, 0.24);
+      }
+      .stack {
+        position: absolute;
+        inset: 84px 80px 52px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .head {
+        text-align: center;
+      }
+      .headline {
+        font-size: 96px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        white-space: nowrap;
+      }
+      .subhead {
+        margin-top: 18px;
+        font-size: 46px;
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        color: var(--m-paper-red);
+      }
+      .window {
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        overflow: hidden;
+      }
+      .titlebar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: 60px;
+        padding: 0 26px;
+        background: var(--chrome);
+        border-bottom: 1px solid var(--hair);
+      }
+      .titlebar b {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: rgba(23, 22, 21, 0.14);
+      }
+      .titlebar span {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-size: 22px;
+        font-weight: 600;
+        color: var(--dim);
+      }
+      .pane {
+        padding: 32px 40px 36px;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .avatar {
+        display: grid;
+        place-items: center;
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        background: var(--tint);
+        border: 1px solid var(--tint-line);
+      }
+      svg.i {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .avatar svg {
+        width: 30px;
+        height: 30px;
+        color: var(--m-paper-red);
+      }
+      .who {
+        flex: 1;
+        font-size: 27px;
+        font-weight: 600;
+      }
+      .who .dim {
+        color: var(--dim);
+        font-weight: 400;
+      }
+      .badge {
+        padding: 8px 18px;
+        border-radius: 999px;
+        background: var(--tint);
+        border: 1px solid var(--tint-line);
+        color: var(--m-paper-red);
+        font-size: 22px;
+        font-weight: 600;
+      }
+      .opening {
+        margin-top: 28px;
+        font-size: 50px;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+      }
+      .h {
+        margin-top: 28px;
+        font-size: 28px;
+        font-weight: 700;
+      }
+      .steps {
+        margin-top: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .steps div {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 25px;
+        font-weight: 600;
+        color: var(--dim);
+      }
+      .steps b {
+        width: 16px;
+        font-weight: 600;
+      }
+      .steps i {
+        height: 16px;
+        border-radius: 8px;
+        background: rgba(23, 22, 21, 0.12);
+      }
+      .links {
+        margin-top: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .links div {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 16px 20px;
+        background: var(--chrome);
+        border: 1px solid var(--hair);
+        border-radius: 12px;
+        font-size: 27px;
+        font-weight: 600;
+      }
+      .links svg {
+        width: 28px;
+        height: 28px;
+        color: var(--m-paper-red);
+      }
+      .next {
+        padding: 26px 40px 30px;
+        background: var(--chrome);
+        border-top: 1px solid var(--hair);
+      }
+      .next ol {
+        position: relative;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .next ol::before {
+        content: "";
+        position: absolute;
+        left: 5px;
+        top: 18px;
+        bottom: 18px;
+        width: 2px;
+        background: rgba(23, 22, 21, 0.12);
+      }
+      .next li {
+        position: relative;
+        display: grid;
+        grid-template-columns: 12px 1fr;
+        column-gap: 22px;
+        align-items: center;
+        font-size: 27px;
+        line-height: 1.3;
+      }
+      .next li i {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(23, 22, 21, 0.35);
+      }
+      .next li.now {
+        font-weight: 700;
+      }
+      .next li.now i {
+        background: var(--m-paper-red);
+        box-shadow: 0 0 0 5px rgba(213, 70, 53, 0.16);
+      }
+      .logo {
+        display: block;
+        height: 80px;
+        margin: 0 auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas" class="soft-orange">
+      <div class="stack">
+        <div class="head">
+          <div class="headline" data-field="headline">Already written down.</div>
+          <div class="subhead" data-field="subhead">For whoever handles the next ticket.</div>
+        </div>
+        <div class="window">
+          <div class="titlebar"><b></b><b></b><b></b><span>Support ticket</span></div>
+          <div class="pane">
+            <div class="top">
+              <div class="avatar"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></svg></div>
+              <div class="who">Engineer <span class="dim">· Comment</span></div>
+              <div class="badge">Internal</div>
+            </div>
+            <div class="opening">“<span data-field="opening">For agents and engineers only.</span>”</div>
+            <div class="h">What I did</div>
+            <div class="steps">
+              <div><b>1</b><i style="width: 620px"></i></div>
+              <div><b>2</b><i style="width: 720px"></i></div>
+              <div><b>3</b><i style="width: 480px"></i></div>
+            </div>
+            <div class="h">Related tickets</div>
+            <div class="links">
+              <div><svg class="i" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.800 1.700" /><path d="M14 11a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7 7l1.700-1.700" /></svg>A past case with a similar situation</div>
+              <div><svg class="i" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.800 1.700" /><path d="M14 11a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7 7l1.700-1.700" /></svg>One where the same issue was found before</div>
+            </div>
+          </div>
+          <div class="next">
+            <ol>
+              <li><i></i><span>New ticket comes in</span></li>
+              <li class="now"><i></i><span>The agent looks for previous cases first</span></li>
+            </ol>
+          </div>
+        </div>
+        <img class="logo" src="../_brand/logo-massive-positive.svg" alt="Massive" data-field-show="logo" />
+      </div>
+    </div>
+    <script>
+      // The headline steps down until it fits one line.
+      window.onFields = () => {
+        const el = document.querySelector(".headline");
+        for (let size = 96; size >= 56; size -= 4) {
+          el.style.fontSize = `${size}px`;
+          if (el.scrollWidth <= el.clientWidth) break;
+        }
+      };
+    </script>
+    <script src="../_lib/image-kit.js"></script>
+  </body>
+</html>

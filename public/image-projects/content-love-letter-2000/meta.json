@@ -1,0 +1,50 @@
+{
+  "id": "content-love-letter-2000",
+  "title": "Love Letter, May 2000",
+  "description": "A 2000-style mail window, 4:5 light, its subject “ILOVEYOU”, and below it a yellow folder labelled MSKERNEL32.VBS that a pink envelope bounces off. Generic: no Microsoft look or logo.",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": null,
+  "status": "draft",
+  "tags": [
+    "content",
+    "ken-bechtel",
+    "virus",
+    "retro",
+    "email"
+  ],
+  "source": "The post, and the public record of the ILOVEYOU worm (en.wikipedia.org/wiki/ILOVEYOU): the subject line, the request to check the attached love letter, and the file name. The window is made up, in no real mail program’s design.",
+  "width": 1080,
+  "height": 1350,
+  "fields": [
+    {
+      "id": "subject",
+      "label": "Subject",
+      "type": "text",
+      "default": "ILOVEYOU",
+      "hint": "The mail’s subject."
+    },
+    {
+      "id": "body",
+      "label": "Message",
+      "type": "text",
+      "default": "Kindly check the attached love letter coming from me.",
+      "hint": "One sentence."
+    },
+    {
+      "id": "attachment",
+      "label": "Attachment",
+      "type": "text",
+      "default": "LOVE-LETTER-FOR-YOU.TXT.vbs",
+      "hint": "A file name."
+    },
+    {
+      "id": "folder",
+      "label": "Folder name",
+      "type": "text",
+      "default": "MSKERNEL32.VBS",
+      "hint": "A file name."
+    }
+  ]
+}

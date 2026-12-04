@@ -1,0 +1,63 @@
+{
+  "id": "content-two-calendars",
+  "title": "Who decides the workday",
+  "description": "Two week calendars side by side, 4:5 light: the last job, its days filled by alerts at any hour; and now, decided by me, with the extra mile in the evening.",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": null,
+  "status": "draft",
+  "tags": [
+    "content",
+    "marco",
+    "remote-work",
+    "calendar",
+    "culture"
+  ],
+  "source": "The brief (Dec 2026); the copy is the post’s own.",
+  "width": 1080,
+  "height": 1350,
+  "fields": [
+    {
+      "id": "headline",
+      "label": "Headline",
+      "type": "text",
+      "default": "The freedom to decide when and how I work",
+      "hint": "Up to about 45 characters."
+    },
+    {
+      "id": "leftTitle",
+      "label": "Left title",
+      "type": "text",
+      "default": "My last job",
+      "hint": "Two or three words."
+    },
+    {
+      "id": "leftLabel",
+      "label": "Left label",
+      "type": "text",
+      "default": "Decided by alerts",
+      "hint": "Two or three words."
+    },
+    {
+      "id": "rightTitle",
+      "label": "Right title",
+      "type": "text",
+      "default": "At Massive",
+      "hint": "Two or three words."
+    },
+    {
+      "id": "rightLabel",
+      "label": "Right label",
+      "type": "text",
+      "default": "Decided by me",
+      "hint": "Two or three words."
+    },
+    {
+      "id": "logo",
+      "label": "Massive logo",
+      "type": "toggle",
+      "default": true
+    }
+  ]
+}

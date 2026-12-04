@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <title>Who decides the workday</title>
+    <link rel="stylesheet" href="../_brand/massive.css" />
+    <style>
+      /* Two calendars of the same week. On the left the blocks land wherever an alert did, evenings included, and some days run long while others are ordinary. On the right the same five days are planned, with one evening block: the extra mile. No real calendar is drawn. */
+      #canvas {
+        width: 1080px;
+        height: 1350px;
+      }
+      #canvas {
+        --line: rgba(23, 22, 21, 0.16);
+      }
+      .stack {
+        position: absolute;
+        inset: 88px 72px 52px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .headline {
+        width: 936px;
+        font-size: 84px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        text-align: center;
+        text-wrap: balance;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 452px 452px;
+        gap: 32px;
+      }
+      .title {
+        font-size: 28px;
+        font-weight: 500;
+        color: rgba(23, 22, 21, 0.66);
+      }
+      .label {
+        margin-top: 2px;
+        font-size: 46px;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+      }
+      .right .label {
+        color: var(--m-paper-red);
+      }
+      .cal {
+        position: relative;
+        margin-top: 24px;
+        width: 452px;
+        height: 668px;
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        overflow: hidden;
+      }
+      .days {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        height: 58px;
+        align-items: center;
+        text-align: center;
+        font-size: 22px;
+        font-weight: 600;
+        color: rgba(23, 22, 21, 0.66);
+        border-bottom: 1px solid var(--line);
+      }
+      .grid {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 58px;
+        bottom: 0;
+      }
+      .grid .v,
+      .grid .h {
+        position: absolute;
+        background: rgba(23, 22, 21, 0.08);
+      }
+      .grid .v {
+        top: 0;
+        bottom: 0;
+        width: 1px;
+      }
+      .grid .h {
+        left: 0;
+        right: 0;
+        height: 1px;
+      }
+      .grid .h.eve {
+        background: rgba(23, 22, 21, 0.3);
+      }
+      .block {
+        position: absolute;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+      }
+      .left .block {
+        background: #2a2826;
+      }
+      .left .block svg {
+        width: 30px;
+        height: 30px;
+        fill: none;
+        stroke: #ffffff;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .right .block {
+        background: #f9d9d4;
+      }
+      .right .block.mile {
+        background: var(--m-paper-red);
+      }
+      .eve-label {
+        position: absolute;
+        left: 14px;
+        font-size: 18px;
+        font-weight: 600;
+        color: rgba(23, 22, 21, 0.6);
+      }
+      .foot-note {
+        margin-top: 18px;
+        font-size: 26px;
+        font-weight: 500;
+        line-height: 1.25;
+        color: rgba(23, 22, 21, 0.75);
+      }
+      .foot-note i {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        margin-right: 10px;
+        border-radius: 5px;
+        vertical-align: -2px;
+      }
+      .logo {
+        display: block;
+        height: 80px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas" class="soft-orange">
+      <div class="stack">
+        <div class="headline" data-field="headline">The freedom to decide when and how I work</div>
+        <div class="pair">
+          <div class="left">
+            <div class="title" data-field="leftTitle">My last job</div>
+            <div class="label" data-field="leftLabel">Decided by alerts</div>
+            <div class="cal"><div class="days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div><div class="grid" id="l"></div></div>
+            <div class="foot-note"><i style="background: #2a2826"></i>An alert</div>
+          </div>
+          <div class="right">
+            <div class="title" data-field="rightTitle">At Massive</div>
+            <div class="label" data-field="rightLabel">Decided by me</div>
+            <div class="cal"><div class="days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div><div class="grid" id="r"></div></div>
+            <div class="foot-note"><i style="background: var(--m-paper-red)"></i>The extra mile, in the evening</div>
+          </div>
+        </div>
+        <img class="logo" src="../_brand/logo-massive-positive.svg" alt="Massive" data-field-show="logo" />
+      </div>
+    </div>
+    <script>
+      // A grid is 610 px of day: the evening starts at 440. Blocks are [day, top, height, kind].
+      const BELL = '<svg viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.410 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></svg>';
+      const build = (id, blocks, bell) => {
+        const grid = document.getElementById(id);
+        for (let d = 1; d < 5; d++) grid.insertAdjacentHTML("beforeend", `<div class="v" style="left:${d * 90.4}px"></div>`);
+        for (let y = 88; y < 600; y += 88) grid.insertAdjacentHTML("beforeend", `<div class="h${y === 440 ? " eve" : ""}" style="top:${y}px"></div>`);
+        for (const [d, top, height, kind] of blocks)
+          grid.insertAdjacentHTML(
+            "beforeend",
+            `<div class="block ${kind || ""}" style="left:${d * 90.4 + 7}px;top:${top}px;width:76px;height:${height}px">${bell && height > 40 ? BELL : ""}</div>`,
+          );
+      };
+      build("l", [
+        [0, 20, 64], [0, 108, 46], [0, 186, 92], [0, 300, 60], [0, 378, 118], [0, 512, 70],
+        [1, 70, 60], [1, 250, 70],
+        [2, 8, 58], [2, 82, 120], [2, 222, 54], [2, 292, 96], [2, 406, 64], [2, 488, 106],
+        [3, 150, 60], [3, 330, 64],
+        [4, 34, 86], [4, 140, 48], [4, 210, 132], [4, 360, 52], [4, 428, 60], [4, 520, 62],
+      ], true);
+      build("r", [
+        [0, 32, 148], [0, 212, 148],
+        [1, 32, 148], [1, 212, 148],
+        [2, 212, 148], [2, 462, 118, "mile"],
+        [3, 32, 148], [3, 212, 148],
+        [4, 32, 148], [4, 212, 100],
+      ]);
+      document.querySelectorAll(".grid").forEach((g) => g.insertAdjacentHTML("beforeend", '<div class="eve-label" style="top:414px;left:104px">Evening</div>'));
+    </script>
+    <script src="../_lib/image-kit.js"></script>
+  </body>
+</html>

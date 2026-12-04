@@ -1,0 +1,91 @@
+{
+  "id": "content-ai-gluttony",
+  "title": "AI Gluttony: 14 minutes, 1 glance",
+  "description": "Two figures side by side, 4:5 light: Claude took 14 minutes to read a website, a person 1 glance. The fields also make the first draft’s pair, 41 visits for one question and 14 minutes for one site.",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": null,
+  "status": "draft",
+  "tags": [
+    "content",
+    "jason-grad",
+    "agents",
+    "ai-gluttony",
+    "numbers"
+  ],
+  "source": "The post: 14 minutes, 1 glance and 41 visits are the author’s own; the 8,000% is HUMAN Security’s, as the post quotes it.",
+  "width": 1080,
+  "height": 1350,
+  "fields": [
+    {
+      "id": "headline",
+      "label": "Headline",
+      "type": "text",
+      "default": "Reading the same website",
+      "hint": "Up to about 30 characters."
+    },
+    {
+      "id": "leftLabel",
+      "label": "Left label",
+      "type": "text",
+      "default": "Claude",
+      "hint": "A name or a date."
+    },
+    {
+      "id": "leftNumber",
+      "label": "Left number",
+      "type": "text",
+      "default": "14",
+      "hint": "Up to 3 characters."
+    },
+    {
+      "id": "leftUnit",
+      "label": "Left unit",
+      "type": "text",
+      "default": "minutes",
+      "hint": "One or two words."
+    },
+    {
+      "id": "rightLabel",
+      "label": "Right label",
+      "type": "text",
+      "default": "A person",
+      "hint": "A name or a date."
+    },
+    {
+      "id": "rightNumber",
+      "label": "Right number",
+      "type": "text",
+      "default": "1",
+      "hint": "Up to 3 characters."
+    },
+    {
+      "id": "rightUnit",
+      "label": "Right unit",
+      "type": "text",
+      "default": "glance",
+      "hint": "One or two words."
+    },
+    {
+      "id": "caption",
+      "label": "Line under the numbers",
+      "type": "text",
+      "default": "AI Gluttony",
+      "hint": "A few words."
+    },
+    {
+      "id": "source",
+      "label": "Source",
+      "type": "text",
+      "default": "AI agent traffic grew nearly 8,000% in 2025 (HUMAN Security)",
+      "hint": "Small line at the bottom; empty to leave it out."
+    },
+    {
+      "id": "logo",
+      "label": "Massive logo",
+      "type": "toggle",
+      "default": false
+    }
+  ]
+}

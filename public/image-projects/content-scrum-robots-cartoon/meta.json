@@ -1,0 +1,48 @@
+{
+  "id": "content-scrum-robots-cartoon",
+  "title": "Scrum, with robots (cartoon)",
+  "description": "A New Yorker-style single-panel cartoon, 3:4: one man sticks notes on a board for a stand-up of robots.",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": null,
+  "status": "draft",
+  "tags": [
+    "content",
+    "cartoon",
+    "illustration",
+    "humour",
+    "ryan",
+    "agents",
+    "scrum"
+  ],
+  "source": "Drawings generated 2026-12-03 with ElevenLabs (gpt-image-2.6-sunburst, 1:1, 2K, high), flow USm5APIRjTs78kTEWtSn, whitened and trimmed, from the brief (assets/prompt.txt). Caption type: Libre Caslon Text Italic (SIL Open Font License, assets/OFL.txt), as content-scam-strong-word-cartoon.",
+  "width": 1080,
+  "height": 1440,
+  "fields": [
+    {
+      "id": "photo",
+      "label": "Drawing",
+      "type": "image",
+      "default": "assets/drawing-1.webp",
+      "options": [
+        {
+          "value": "assets/drawing-1.webp",
+          "label": "Drawing 1"
+        },
+        {
+          "value": "assets/drawing-2.webp",
+          "label": "Drawing 2"
+        }
+      ],
+      "hint": "Pick one of the two drawings."
+    },
+    {
+      "id": "caption",
+      "label": "Caption",
+      "type": "text",
+      "default": "“Scrum was designed to help humans build software.”",
+      "hint": "One sentence in quotes; about 80 characters."
+    }
+  ]
+}

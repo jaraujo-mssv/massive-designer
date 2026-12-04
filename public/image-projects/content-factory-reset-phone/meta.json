@@ -1,0 +1,62 @@
+{
+  "id": "content-factory-reset-phone",
+  "title": "The factory reset is step 3",
+  "description": "A phone face up on a desk, 3:4, its screen a three-step list: “1. Delete accounts”, “2. Restart”, “3. Factory reset”.",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": null,
+  "status": "draft",
+  "tags": [
+    "content",
+    "photo",
+    "ai generated",
+    "ken-bechtel",
+    "phone",
+    "privacy",
+    "how-to"
+  ],
+  "source": "The photo, its screen blank, was generated 2026-12-03 with ElevenLabs (gpt-image-2.6-sunburst, 3:4, 2K, high), flow USm5APIRjTs78kTEWtSn, from the brief (assets/prompt.txt).",
+  "width": 1080,
+  "height": 1440,
+  "fields": [
+    {
+      "id": "photo",
+      "label": "Photo",
+      "type": "image",
+      "default": "assets/phone-1.webp",
+      "options": [
+        {
+          "value": "assets/phone-1.webp",
+          "label": "Phone 1"
+        },
+        {
+          "value": "assets/phone-2.webp",
+          "label": "Phone 2"
+        }
+      ],
+      "hint": "Both have the blank screen the list is set on."
+    },
+    {
+      "id": "step1",
+      "label": "Step 1",
+      "type": "text",
+      "default": "Delete accounts",
+      "hint": "One or two words."
+    },
+    {
+      "id": "step2",
+      "label": "Step 2",
+      "type": "text",
+      "default": "Restart",
+      "hint": "One or two words."
+    },
+    {
+      "id": "step3",
+      "label": "Step 3",
+      "type": "text",
+      "default": "Factory reset",
+      "hint": "One or two words."
+    }
+  ]
+}

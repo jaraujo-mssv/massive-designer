@@ -1,0 +1,10 @@
+{
+  "id": "gif-whatsapp-giving-up",
+  "name": "WhatsApp: Are you giving up on this?",
+  "group": "massive",
+  "kind": "native",
+  "status": "draft",
+  "source": "The brief (Dec 2026): the message, and the typing bubble below it. The contact name is a placeholder of ours. Wallpaper: WhatsApp’s default light background (gist.github.com/abdurrahmanekr/2747d704edec93a06e454eba2653e0df), upscaled.",
+  "output": "gif",
+  "alt": "Animated phone screenshot of a WhatsApp chat. One sent message reads “Are you giving up on this?”, marked as read. Below it a reply bubble with three typing dots appears, stops, and appears again."
+}

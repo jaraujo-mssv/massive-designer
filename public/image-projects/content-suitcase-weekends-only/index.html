@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1440" />
+    <title>Suitcase: open weekends only</title>
+    <link rel="stylesheet" href="../_brand/massive.css" />
+    <style>
+      /* A finished AI image, not a layout: four takes of one prompt (assets/prompt.txt), full bleed. The image field
+         picks one. */
+      #canvas {
+        width: 1080px;
+        height: 1440px;
+        background: #17120e;
+      }
+      #canvas img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas">
+      <img data-field-src="image" src="assets/take-2.webp" alt="Suitcase: open weekends only" />
+    </div>
+    <script src="../_lib/image-kit.js"></script>
+  </body>
+</html>

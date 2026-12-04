@@ -1,0 +1,42 @@
+{
+  "id": "content-infostealer-downloads",
+  "title": "What people were downloading when they got infected",
+  "description": "A bar chart, 4:5 dark: the software people were downloading when they got infected (Flare), gaming first at 43%, and the post’s two figures, 1 in 4 and 1 in 2.",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": null,
+  "status": "draft",
+  "tags": [
+    "content",
+    "marco",
+    "security",
+    "chart",
+    "infostealers"
+  ],
+  "source": "Flare, “One out of four infostealer victims…” (flare.io, published May 11, 2026; 10,198 users, 2025 logs), read 2026-12-03. The categories add up to 98%, as published. “Adult content” is Flare’s “Porn”.",
+  "width": 1080,
+  "height": 1350,
+  "fields": [
+    {
+      "id": "headline",
+      "label": "Headline",
+      "type": "text",
+      "default": "What people were downloading when they got infected",
+      "hint": "Up to about 55 characters."
+    },
+    {
+      "id": "source",
+      "label": "Source",
+      "type": "text",
+      "default": "Source: Flare, 10,198 infected users, 2025 logs. Shares are rounded.",
+      "hint": "Names the source."
+    },
+    {
+      "id": "logo",
+      "label": "Massive logo",
+      "type": "toggle",
+      "default": true
+    }
+  ]
+}

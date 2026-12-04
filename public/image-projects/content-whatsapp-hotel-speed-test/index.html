@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1440" />
+    <title>WhatsApp: speed test from the hotel</title>
+    <link rel="stylesheet" href="../_brand/massive.css" />
+    <style>
+      /* A phone screenshot of a WhatsApp chat, cropped to start at the first message: a guest asks the hotel's staff for a
+         speed test from inside the place, and they answer with a screenshot of one, captioned. The speed test is a
+         generic one (no brand, IP or provider), drawn from the brief's reference. Drawn at 390 px wide, a phone's own
+         width, and scaled up. Inter (SIL OFL, from assets/) stands in for the phone's own type, and the wallpaper
+         is WhatsApp's default light background, upscaled, as in content-whatsapp-giving-up. The thumbs up is an image
+         (the one sent with the brief), so it looks the same wherever the page is rendered. */
+      @font-face {
+        font-family: "Inter UI";
+        src: url("assets/inter.woff2") format("woff2");
+        font-weight: 400 700;
+      }
+      #canvas {
+        width: 1080px;
+        height: 1440px;
+        background: #e5ddd5;
+        overflow: hidden;
+      }
+      .phone {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 390px;
+        height: 520px;
+        overflow: hidden;
+        transform: scale(2.76923);
+        transform-origin: 0 0;
+        background: #e5ddd5;
+        color: #0a0a0a;
+        font-family: "Inter UI", sans-serif;
+      }
+      .wall {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 390px;
+        height: 520px;
+      }
+      svg.ic {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .sent,
+      .got {
+        position: absolute;
+        font-size: 17px;
+        line-height: 1.3;
+        letter-spacing: -0.015em;
+        box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.14);
+      }
+      .sent {
+        right: 14px;
+        top: 16px;
+        width: 306px;
+        padding: 8px 12px 22px 13px;
+        background: #d9fdd3;
+        border-radius: 16px 16px 4px 16px;
+      }
+      .got {
+        left: 14px;
+        width: calc(var(--shot) + 8px);
+        padding: 4px 4px 22px;
+        background: #fff;
+        border-radius: 16px 16px 16px 4px;
+      }
+      .caption {
+        padding: 7px 8px 0;
+      }
+      .meta {
+        position: absolute;
+        right: 10px;
+        bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 11px;
+        line-height: 1;
+        letter-spacing: 0;
+        color: #566455;
+      }
+      .got .meta {
+        color: #62676b;
+      }
+      .reaction {
+        position: absolute;
+        left: 8px;
+        bottom: -17px;
+        width: 32px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fff;
+        border: 0.5px solid rgba(0, 0, 0, 0.1);
+        border-radius: 12px;
+        box-shadow: 0 0.5px 1.5px rgba(0, 0, 0, 0.2);
+      }
+      .reaction img {
+        height: 17px;
+      }
+
+      /* The speed test: a phone screen 430 px wide, scaled to the photo's width (--shot, set in onFields) */
+      .shot {
+        position: relative;
+        width: var(--shot);
+        height: calc(var(--shot) * 486 / 430);
+        overflow: hidden;
+        background: #000;
+        border-radius: 12px;
+      }
+      .screen {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 430px;
+        height: 486px;
+        transform: scale(var(--shot-scale));
+        transform-origin: 0 0;
+        color: #fff;
+      }
+      .bar {
+        position: absolute;
+        left: 22px;
+        right: 22px;
+        top: 0;
+        height: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .rule {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 58px;
+        height: 3px;
+        background: linear-gradient(90deg, #b07cff, #3fd0e0 55%, #7fb6ff);
+      }
+      .panel {
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        top: 72px;
+        bottom: 14px;
+        background: #141414;
+        border-radius: 14px;
+      }
+      .label {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 16px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 9px;
+        font-size: 22px;
+        font-weight: 500;
+        color: #b4b4b8;
+      }
+      .ping {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 54px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 22px;
+        font-size: 20px;
+        color: #b4b4b8;
+      }
+      .ping span {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        color: #fff;
+      }
+      .ping b:empty {
+        display: none;
+      }
+      .gauge {
+        position: absolute;
+        left: 50%;
+        top: 86px;
+        width: 336px;
+        height: 336px;
+        margin-left: -168px;
+      }
+      .value {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 212px;
+        text-align: center;
+        font-size: 78px;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: -0.04em;
+      }
+      .noise {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .status {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 350px;
+        text-align: center;
+        font-size: 21px;
+        color: #9aa0ad;
+      }
+
+      /* The input bar */
+      .bottom {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 80px;
+        background: #f7f5f2;
+        border-top: 0.5px solid rgba(0, 0, 0, 0.14);
+      }
+      .input {
+        position: absolute;
+        left: 12px;
+        right: 14px;
+        top: 9px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .field {
+        flex: 1;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 0 10px;
+        background: #fff;
+        border: 0.5px solid rgba(0, 0, 0, 0.16);
+        border-radius: 18px;
+        color: #5b6064;
+      }
+      .homebar {
+        position: absolute;
+        left: 50%;
+        bottom: 8px;
+        width: 130px;
+        height: 4.5px;
+        margin-left: -65px;
+        background: #0a0a0a;
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas">
+      <div class="phone" style="--shot: 232px; --shot-scale: 0.53953">
+        <img class="wall" src="assets/wallpaper.webp" alt="" />
+        <div class="sent">
+          <span data-field="message">could you send me a screenshot of a speed test from inside the place</span>
+          <div class="meta">14:26 <svg width="17" height="11" viewBox="0 0 17 11" fill="none" stroke="#3aa5e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m1 6 3 3.2L10.5 1.6" /><path d="m7.8 8.4.8.8L15.6 1.6" /></svg></div>
+        </div>
+        <div class="got">
+          <div class="shot">
+            <div class="screen">
+              <div class="bar">
+                <div class="brand">
+                  <svg class="ic" width="28" height="28" viewBox="0 0 24 24" style="stroke-width: 2.1"><path d="m12 14 4-4" /><path d="M3.34 19a10 10 0 1 1 17.32 0" /></svg>
+                  Speed test
+                </div>
+                <svg class="ic" width="26" height="26" viewBox="0 0 24 24"><path d="M3 6h18" /><path d="M3 12h18" /><path d="M3 18h18" /></svg>
+              </div>
+              <div class="rule"></div>
+              <div class="panel">
+                <div class="label">
+                  <svg class="ic" width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 8v8" /><path d="m8 12 4 4 4-4" /></svg>
+                  Download Mbps
+                </div>
+                <div class="ping">
+                  Ping ms
+                  <span><svg class="ic" width="19" height="19" viewBox="0 0 24 24" style="color: #e0b53c"><circle cx="12" cy="12" r="10" /><path d="M8 10h8l-2-2" /><path d="M16 14H8l2 2" /></svg><b id="ping" style="font-weight: 500"></b><canvas id="noisePing"></canvas></span>
+                  <span><svg class="ic" width="19" height="19" viewBox="0 0 24 24" style="color: #2fd0c0"><circle cx="12" cy="12" r="10" /><path d="M12 8v8" /><path d="m8 12 4 4 4-4" /></svg><b id="pingLoad" style="font-weight: 500"></b><canvas id="noisePingLoad"></canvas></span>
+                </div>
+                <svg class="gauge" viewBox="0 0 300 300" fill="none" stroke-linecap="butt">
+                  <defs>
+                    <linearGradient id="arc" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2fd0c0" /><stop offset="1" stop-color="#4aa8ff" /></linearGradient>
+                  </defs>
+                  <path id="track" stroke="#26263a" stroke-width="22" />
+                  <path id="fill" stroke="url(#arc)" stroke-width="22" />
+                  <path id="needle" />
+                </svg>
+                <div class="value" id="value"></div>
+                <div class="status" id="status"></div>
+                <canvas class="noise" id="noiseValue" style="top: 209px"></canvas>
+                <canvas class="noise" id="noiseStatus" style="top: 347px"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="caption" data-field="reply">sure this is from our lobby</div>
+          <div class="meta">14:31</div>
+          <div class="reaction" data-field-show="reaction"><img src="assets/thumbs-up.png" alt="" /></div>
+        </div>
+        <div class="bottom">
+          <div class="input">
+            <svg class="ic" width="25" height="25" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+            <div class="field"><svg class="ic" width="21" height="21" viewBox="0 0 24 24"><path d="M15.5 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z" /><path d="M15 3v6h6" /></svg></div>
+            <svg class="ic" width="24" height="24" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /><circle cx="12" cy="13" r="3" /></svg>
+            <svg class="ic" width="23" height="23" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><path d="M12 19v3" /></svg>
+          </div>
+          <div class="homebar"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      // The gauge: a 270° arc open at the bottom, as in the reference. The fill follows the download figure on a
+      // square-root scale up to 500 Mbps, so ordinary Wi-Fi figures read apart.
+      const C = 150;
+      const R = 122;
+      const point = (turn, r) => {
+        const a = ((135 + 270 * turn) * Math.PI) / 180;
+        return [C + r * Math.cos(a), C + r * Math.sin(a)];
+      };
+      const arc = (from, to) => {
+        const [x1, y1] = point(from, R);
+        const [x2, y2] = point(to, R);
+        return `M${x1} ${y1}A${R} ${R} 0 ${(to - from) * 270 > 180 ? 1 : 0} 1 ${x2} ${y2}`;
+      };
+      // Censoring: a block of seeded grey static. The figures and the network name under it aren't drawn at all.
+      const CELL = 6;
+      const noise = (canvas, cols, rows, seed) => {
+        const Z = 6;
+        canvas.width = cols * CELL * Z;
+        canvas.height = rows * CELL * Z;
+        canvas.style.width = `${cols * CELL}px`;
+        canvas.style.height = `${rows * CELL}px`;
+        const ctx = canvas.getContext("2d");
+        for (let i = 0; i < cols * rows; i++) {
+          seed = (seed * 16807) % 2147483647;
+          const v = Math.round(38 + 196 * (seed / 2147483647));
+          ctx.fillStyle = `rgb(${v}, ${v}, ${v + 4})`;
+          ctx.fillRect((i % cols) * CELL * Z, Math.floor(i / cols) * CELL * Z, CELL * Z, CELL * Z);
+        }
+      };
+      noise(document.getElementById("noiseValue"), 33, 14, 48271);
+      noise(document.getElementById("noiseStatus"), 24, 5, 69621);
+      noise(document.getElementById("noisePing"), 6, 4, 16807);
+      noise(document.getElementById("noisePingLoad"), 6, 4, 39373);
+      window.onFields = (values) => {
+        const $ = (id) => document.getElementById(id);
+        const done = values.state !== "connecting";
+        const censored = done && values.censor !== false;
+        for (const id of ["noiseValue", "noiseStatus", "noisePing", "noisePingLoad"]) $(id).style.display = censored ? "" : "none";
+        const mbps = parseFloat(values.mbps) || 0;
+        const turn = Math.min(1, Math.sqrt(mbps / 500));
+        $("track").setAttribute("d", arc(0, 1));
+        $("fill").setAttribute("d", done && turn > 0.004 ? arc(0, turn) : "");
+        const [nx, ny] = point(0, 84);
+        $("needle").setAttribute("d", done ? "" : `M${C} ${C}L${nx} ${ny}`);
+        $("needle").setAttribute("stroke", "#8f8f95");
+        $("needle").setAttribute("stroke-width", "9");
+        $("value").textContent = done && !censored ? values.mbps : "";
+        $("ping").textContent = censored ? "" : done ? values.ping : "—";
+        $("pingLoad").textContent = censored ? "" : done ? values.pingLoad : "—";
+        $("status").textContent = !done ? "Connecting…" : censored ? "" : values.network;
+
+        // The answer hangs below the question; its photo is as large as leaves the whole bubble, and the
+        // reaction hanging off it, above the input bar.
+        const phone = document.querySelector(".phone");
+        const sent = document.querySelector(".sent");
+        const got = document.querySelector(".got");
+        got.style.top = `${sent.offsetTop + sent.offsetHeight + 12}px`;
+        const below = values.reaction !== false ? 25 : 14;
+        let shot = 270;
+        do phone.style.setProperty("--shot", `${shot}px`);
+        while (got.offsetTop + got.offsetHeight > 520 - 80 - below && (shot -= 2) > 150);
+        phone.style.setProperty("--shot-scale", shot / 430);
+      };
+    </script>
+    <script src="../_lib/image-kit.js"></script>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "id": "content-soc-alerts",
+  "title": "Most alerts didn’t need a closer look",
+  "description": "A chart, 4:5 dark: every alert of a shift as a square. Night, about 100, 10 to 20 needing a closer look; day, around 30, 4 or 5 that mattered. The post’s own estimates.",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": null,
+  "status": "draft",
+  "tags": [
+    "content",
+    "marco",
+    "security",
+    "chart",
+    "alerts"
+  ],
+  "source": "The post’s own figures (“my own estimates”): night about 100 alerts, 10 to 20 needing a closer look; day around 30, 4 or 5 that mattered.",
+  "width": 1080,
+  "height": 1350,
+  "fields": [
+    {
+      "id": "headline",
+      "label": "Headline",
+      "type": "text",
+      "default": "Most alerts didn’t need a closer look",
+      "hint": "Up to about 40 characters."
+    },
+    {
+      "id": "note",
+      "label": "Note",
+      "type": "text",
+      "default": "Alerts per shift in my first SOC role (my own estimates)",
+      "hint": "Says whose figures they are."
+    },
+    {
+      "id": "logo",
+      "label": "Massive logo",
+      "type": "toggle",
+      "default": true
+    }
+  ]
+}

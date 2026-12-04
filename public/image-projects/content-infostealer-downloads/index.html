@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <title>What people were downloading when they got infected</title>
+    <link rel="stylesheet" href="../_brand/massive.css" />
+    <style>
+      /* Flare’s software categories as direct-labelled bars, the largest in red, and under them the two shares the post quotes. DATA is the whole chart. */
+      #canvas {
+        width: 1080px;
+        height: 1350px;
+      }
+      .stack {
+        position: absolute;
+        inset: 80px 80px 60px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .headline {
+        font-size: 76px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+      }
+      .bars {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        row-gap: 16px;
+        align-items: center;
+      }
+      .bars .k {
+        font-size: 29px;
+        font-weight: 500;
+      }
+      .bars .t {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .bars .t i {
+        height: 42px;
+        border-radius: 0 5px 5px 0;
+        background: rgba(250, 244, 236, 0.34);
+      }
+      .bars .t.top i {
+        background: var(--m-red);
+      }
+      .bars .t b {
+        font-size: 32px;
+        font-weight: 800;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+      .facts div {
+        padding: 26px 30px 28px;
+        background: rgba(26, 25, 32, 0.9);
+        border: 1px solid rgba(250, 244, 236, 0.12);
+        border-radius: 18px;
+      }
+      .facts b {
+        display: block;
+        font-size: 62px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.035em;
+      }
+      .facts span {
+        display: block;
+        margin-top: 12px;
+        font-size: 27px;
+        line-height: 1.25;
+        color: var(--m-cream-mid);
+      }
+      .source {
+        font-size: 24px;
+        color: var(--m-cream-dim);
+      }
+      .logo {
+        align-self: center;
+        height: 32px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas">
+      <img class="m-bg-dark" src="../_code-reviews/bg-glow.jpg" alt="" />
+      <div class="stack">
+        <div class="headline" data-field="headline">What people were downloading when they got infected</div>
+        <div class="bars" id="bars"></div>
+        <div class="facts">
+          <div><b>1 in 4</b><span>infected people also had access to company systems</span></div>
+          <div><b>1 in 2</b><span>when it came from an infected productivity tool</span></div>
+        </div>
+        <div class="source" data-field="source">Source: Flare, 10,198 infected users, 2025 logs. Shares are rounded.</div>
+        <img class="logo" src="../_brand/logo-massive.svg" alt="Massive" data-field-show="logo" />
+      </div>
+    </div>
+    <script>
+      const DATA = [
+        ["Gaming", 43],
+        ["Essential software", 24],
+        ["Generic file sharing", 10],
+        ["Creative", 9],
+        ["Business", 4],
+        ["Repair tools", 4],
+        ["Dev tools", 3],
+        ["Adult content", 1],
+      ];
+      document.getElementById("bars").innerHTML = DATA.map(
+        ([name, share], i) =>
+          `<div class="k">${name}</div><div class="t${i ? "" : " top"}"><i style="width:${(share / 43) * 520}px"></i><b>${share}%</b></div>`,
+      ).join("");
+    </script>
+    <script src="../_lib/image-kit.js"></script>
+  </body>
+</html>

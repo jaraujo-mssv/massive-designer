@@ -1,0 +1,49 @@
+{
+  "id": "content-suitcase-weekends-only",
+  "title": "Suitcase: open weekends only",
+  "description": "A photo, 3:4: a single carry-on in the corner of a hotel room, a small shop-style sign hanging from its handle: “Open weekends only.”",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": null,
+  "status": "draft",
+  "tags": [
+    "content",
+    "photo",
+    "ai generated",
+    "suitcase",
+    "hotel",
+    "travel",
+    "sign"
+  ],
+  "source": "Generated 2026-12-02 with ElevenLabs (gpt-image-2.6-sunburst, 3:4, 2K, high), flow USm5APIRjTs78kTEWtSn, four takes, from the brief (assets/prompt.txt).",
+  "width": 1080,
+  "height": 1440,
+  "fields": [
+    {
+      "id": "image",
+      "label": "Take",
+      "type": "image",
+      "default": "assets/take-2.webp",
+      "options": [
+        {
+          "value": "assets/take-1.webp",
+          "label": "Take 1"
+        },
+        {
+          "value": "assets/take-2.webp",
+          "label": "Take 2"
+        },
+        {
+          "value": "assets/take-3.webp",
+          "label": "Take 3"
+        },
+        {
+          "value": "assets/take-4.webp",
+          "label": "Take 4"
+        }
+      ],
+      "hint": "Pick one of the four takes, or upload another 3:4 image."
+    }
+  ]
+}

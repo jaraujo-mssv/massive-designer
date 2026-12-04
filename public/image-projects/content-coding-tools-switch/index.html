@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <title>No brand loyalty: AI coding tools</title>
+    <link rel="stylesheet" href="../_brand/massive.css" />
+    <style>
+      /* Three tools, two readings each, January in grey and May to July in red, on one scale. DATA is the whole chart; null is a figure the post doesn’t give. */
+      #canvas {
+        width: 1080px;
+        height: 1350px;
+      }
+      .stack {
+        position: absolute;
+        inset: 84px 80px 64px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .headline {
+        font-size: 80px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+      }
+      .note {
+        margin-top: 24px;
+        font-size: 32px;
+        color: var(--m-cream-mid);
+      }
+      .legend {
+        display: flex;
+        gap: 40px;
+        margin-top: 20px;
+        font-size: 30px;
+        font-weight: 600;
+      }
+      .legend i {
+        display: inline-block;
+        width: 26px;
+        height: 26px;
+        margin-right: 12px;
+        border-radius: 6px;
+        vertical-align: -3px;
+      }
+      .chart {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+      }
+      .row h2 {
+        margin-bottom: 14px;
+        font-size: 38px;
+        font-weight: 700;
+      }
+      .row div {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .row div + div {
+        margin-top: 8px;
+      }
+      .row i {
+        height: 54px;
+        border-radius: 0 6px 6px 0;
+      }
+      .row b {
+        font-size: 40px;
+        font-weight: 800;
+      }
+      .row .was i,
+      .legend .was {
+        background: rgba(250, 244, 236, 0.4);
+      }
+      .row .now i,
+      .legend .now {
+        background: var(--m-red);
+      }
+      .row .was b {
+        font-weight: 600;
+        color: var(--m-cream-mid);
+      }
+      .source {
+        font-size: 25px;
+        color: var(--m-cream-dim);
+      }
+      .logo {
+        align-self: center;
+        height: 32px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas">
+      <img class="m-bg-dark" src="../_code-reviews/bg-glow.jpg" alt="" />
+      <div class="stack">
+        <div>
+          <div class="headline" data-field="headline">Developers have no brand loyalty when it comes to AI coding tools</div>
+          <div class="note" data-field="note">Share of developers using each tool at work</div>
+          <div class="legend"><span><i class="was"></i>January</span><span><i class="now"></i>May–July</span></div>
+        </div>
+        <div class="chart" id="chart"></div>
+        <div class="source" data-field="source">Source: JetBrains, 2026 developer survey</div>
+        <img class="logo" src="../_brand/logo-massive.svg" alt="Massive" data-field-show="logo" />
+      </div>
+    </div>
+    <script>
+      const DATA = [
+        ["Claude Code", 18, 39],
+        ["GitHub Copilot", null, 21],
+        ["OpenAI Codex", 3, 16],
+      ];
+      const bar = (kind, value) => (value === null ? "" : `<div class="${kind}"><i style="width:${(value / 39) * 780}px"></i><b>${value}%</b></div>`);
+      document.getElementById("chart").innerHTML = DATA.map(([name, was, now]) => `<div class="row"><h2>${name}</h2>${bar("was", was)}${bar("now", now)}</div>`).join("");
+    </script>
+    <script src="../_lib/image-kit.js"></script>
+  </body>
+</html>

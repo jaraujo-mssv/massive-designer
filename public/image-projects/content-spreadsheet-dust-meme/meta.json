@@ -1,0 +1,49 @@
+{
+  "id": "content-spreadsheet-dust-meme",
+  "title": "Spreadsheet turning to dust (meme)",
+  "description": "A two-panel film-still meme, 3:4: a plain spreadsheet with the headers First name, Last name, Job title, Company and Email, the last three columns faded and empty, then crumbling to dust in front of Jason Gellman.",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": null,
+  "status": "draft",
+  "tags": [
+    "content",
+    "photo",
+    "ai generated",
+    "meme",
+    "spreadsheet",
+    "enrichment",
+    "jason-gellman"
+  ],
+  "source": "Generated 2026-12-02 with ElevenLabs (gpt-image-2.6-sunburst, 3:4, 2K, high), flow USm5APIRjTs78kTEWtSn, four takes, from the brief (assets/prompt.txt). After the brief’s reference meme, its staging only. Likeness: Jason Gellman, from the studio portrait. The names in the rows are made up.",
+  "width": 1080,
+  "height": 1440,
+  "fields": [
+    {
+      "id": "image",
+      "label": "Take",
+      "type": "image",
+      "default": "assets/take-4.webp",
+      "options": [
+        {
+          "value": "assets/take-1.webp",
+          "label": "Take 1"
+        },
+        {
+          "value": "assets/take-2.webp",
+          "label": "Take 2"
+        },
+        {
+          "value": "assets/take-3.webp",
+          "label": "Take 3"
+        },
+        {
+          "value": "assets/take-4.webp",
+          "label": "Take 4"
+        }
+      ],
+      "hint": "Pick one of the four takes, or upload another 3:4 image."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "content-bar-table-bubbles",
+  "title": "If we disagreed, you were in",
+  "description": "A small bar table with two drinks and two empty chairs, 3:4, and over it two overlapping speech bubbles: a green check and a red cross.",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": null,
+  "status": "draft",
+  "tags": [
+    "content",
+    "photo",
+    "ai generated",
+    "ken-bechtel",
+    "bar",
+    "debate",
+    "community"
+  ],
+  "source": "The photo was generated 2026-12-03 with ElevenLabs (gpt-image-2.6-sunburst, 3:4, 2K, high), flow USm5APIRjTs78kTEWtSn, from the brief (assets/prompt.txt).",
+  "width": 1080,
+  "height": 1440,
+  "fields": [
+    {
+      "id": "photo",
+      "label": "Photo",
+      "type": "image",
+      "default": "assets/bar-1.webp",
+      "options": [
+        {
+          "value": "assets/bar-1.webp",
+          "label": "Table 1"
+        },
+        {
+          "value": "assets/bar-2.webp",
+          "label": "Table 2"
+        }
+      ],
+      "hint": "Both leave the wall empty for the bubbles."
+    }
+  ]
+}

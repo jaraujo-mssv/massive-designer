@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <title>WhatsApp: Are you giving up on this?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=JetBrains+Mono:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="lib/loop-kit.js"></script>
+    <link rel="stylesheet" href="lib/frame-kit.css" />
+    <link rel="stylesheet" href="lib/massive.css" />
+    <style>
+      /* A phone screenshot of a WhatsApp chat, edge to edge: one sent message and, below it, the reply's typing bubble.
+         Drawn at 360 px wide and scaled up 3×. Inter (SIL OFL, from assets/) stands in for the phone's own type. The
+         wallpaper (assets/wallpaper.webp) is WhatsApp's default light background, upscaled. */
+      @font-face {
+        font-family: "Inter UI";
+        src: url("assets/fonts/inter.woff2") format("woff2");
+        font-weight: 400 700;
+      }
+      /* No background on html, body or #stage: the GIF capture makes them transparent.
+         The ground is the .m-ground child below. */
+      html,
+      body {
+        width: 1080px;
+        height: 1350px;
+        overflow: hidden;
+      }
+      #stage {
+        position: relative;
+        width: 1080px;
+        height: 1350px;
+        overflow: hidden;
+        color: #0a0a0a;
+      }
+      .phone {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 360px;
+        height: 450px;
+        overflow: hidden;
+        transform: scale(3);
+        transform-origin: 0 0;
+        background: #e5ddd5;
+        color: #0a0a0a;
+        font-family: "Inter UI", sans-serif;
+      }
+      .wall {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 360px;
+        height: 450px;
+      }
+      svg.ic {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .top {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 92px;
+        background: #f7f5f2;
+        border-bottom: 0.5px solid rgba(0, 0, 0, 0.14);
+      }
+      .time {
+        position: absolute;
+        left: 32px;
+        top: 13px;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      .signals {
+        position: absolute;
+        right: 24px;
+        top: 16px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .chat {
+        position: absolute;
+        left: 8px;
+        right: 16px;
+        top: 45px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+      }
+      .avatar {
+        width: 36px;
+        height: 36px;
+        margin: 0 10px 0 4px;
+        overflow: hidden;
+        background: #d5d9dc;
+        border-radius: 50%;
+      }
+      .who {
+        flex: 1;
+        min-width: 0;
+      }
+      .contact {
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: -0.015em;
+      }
+      .presence {
+        position: relative;
+        height: 15px;
+        font-size: 12px;
+        line-height: 15px;
+        color: #62676b;
+      }
+      .presence span {
+        position: absolute;
+        left: 0;
+        top: 0;
+        white-space: nowrap;
+      }
+      .call {
+        display: flex;
+        gap: 18px;
+      }
+      .day {
+        position: absolute;
+        left: 50%;
+        top: 106px;
+        transform: translateX(-50%);
+        padding: 4px 11px;
+        background: #fff;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 500;
+        color: #5b6064;
+        box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.12);
+      }
+      .sent {
+        position: absolute;
+        right: 14px;
+        top: 152px;
+        max-width: 290px;
+        padding: 9px 12px 22px 13px;
+        background: #d9fdd3;
+        border-radius: 16px 16px 4px 16px;
+        font-size: 19px;
+        line-height: 1.28;
+        letter-spacing: -0.015em;
+        box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.14);
+      }
+      .meta {
+        position: absolute;
+        right: 10px;
+        bottom: 5px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 11px;
+        line-height: 1;
+        letter-spacing: 0;
+        color: #566455;
+      }
+      .typing {
+        position: absolute;
+        left: 14px;
+        top: 232px;
+        width: 78px;
+        height: 46px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        background: #fff;
+        border-radius: 16px 16px 16px 4px;
+        box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.14);
+        transform-origin: 0 100%;
+      }
+      .typing i {
+        width: 10px;
+        height: 10px;
+        background: #8d9498;
+        border-radius: 50%;
+      }
+      .bottom {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 80px;
+        background: #f7f5f2;
+        border-top: 0.5px solid rgba(0, 0, 0, 0.14);
+      }
+      .input {
+        position: absolute;
+        left: 12px;
+        right: 14px;
+        top: 9px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .field {
+        flex: 1;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 0 10px;
+        background: #fff;
+        border: 0.5px solid rgba(0, 0, 0, 0.16);
+        border-radius: 18px;
+        color: #5b6064;
+      }
+      .homebar {
+        position: absolute;
+        left: 50%;
+        bottom: 8px;
+        width: 122px;
+        height: 4.5px;
+        margin-left: -61px;
+        background: #0a0a0a;
+        border-radius: 3px;
+      }
+      .m-ground {
+        background: #e5ddd5;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- One design, a few moving parts. Phase 0 is the still: it must read as a finished image. -->
+    <div id="stage" data-composition-id="gif-whatsapp-giving-up" data-start="0" data-duration="5" data-fps="15" data-width="1080" data-height="1350">
+      <div class="m-ground"></div>
+      <div class="phone">
+        <img class="wall" src="assets/wallpaper.webp" alt="" />
+        <div class="top">
+          <div class="time">9:41</div>
+          <div class="signals">
+            <svg width="17" height="11" viewBox="0 0 18 12" fill="#0a0a0a"><rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="5.5" width="3" height="6.5" rx="1" /><rect x="10" y="3" width="3" height="9" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" /></svg>
+            <svg width="16" height="11" viewBox="0 0 17 12" fill="none" stroke="#0a0a0a" stroke-width="1.9" stroke-linecap="round"><path d="M1.4 4.3a10.2 10.2 0 0 1 14.2 0" /><path d="M4 7.1a6.4 6.4 0 0 1 9 0" /><circle cx="8.5" cy="10.1" r="1" fill="#0a0a0a" stroke-width="0.8" /></svg>
+            <svg width="25" height="12" viewBox="0 0 27 13" fill="none"><rect x="0.5" y="0.5" width="23" height="12" rx="3.6" stroke="#0a0a0a" stroke-opacity="0.4" /><rect x="2" y="2" width="17" height="9" rx="2.3" fill="#0a0a0a" /><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="#0a0a0a" fill-opacity="0.45" /></svg>
+          </div>
+          <div class="chat">
+            <svg class="ic" width="26" height="26" viewBox="0 0 24 24" style="stroke-width: 2.2"><path d="m15 18-6-6 6-6" /></svg>
+            <div class="avatar"><svg width="36" height="36" viewBox="0 0 36 36" fill="#fff"><circle cx="18" cy="14" r="6.4" /><path d="M5.5 34c0-7.5 5.6-11.5 12.5-11.5S30.5 26.5 30.5 34v3h-25z" /></svg></div>
+            <div class="who">
+              <div class="contact">Prospect</div>
+              <div class="presence"><span class="on">online</span><span class="ty">typing…</span></div>
+            </div>
+            <div class="call">
+              <svg class="ic" width="23" height="23" viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" /><rect x="2" y="6" width="14" height="12" rx="2" /></svg>
+              <svg class="ic" width="21" height="21" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+            </div>
+          </div>
+        </div>
+        <div class="day">Today</div>
+        <div class="sent">
+          <span>Are you giving up on this?</span>
+          <div class="meta">9:41 <svg width="17" height="11" viewBox="0 0 17 11" fill="none" stroke="#3aa5e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m1 6 3 3.2L10.5 1.6" /><path d="m7.8 8.4.8.8L15.6 1.6" /></svg></div>
+        </div>
+        <div class="typing"><i></i><i></i><i></i></div>
+        <div class="bottom">
+          <div class="input">
+            <svg class="ic" width="25" height="25" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+            <div class="field"><svg class="ic" width="21" height="21" viewBox="0 0 24 24"><path d="M15.5 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z" /><path d="M15 3v6h6" /></svg></div>
+            <svg class="ic" width="24" height="24" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /><circle cx="12" cy="13" r="3" /></svg>
+            <svg class="ic" width="23" height="23" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><path d="M12 19v3" /></svg>
+          </div>
+          <div class="homebar"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (() => {
+        const { clamp, wave } = LoopKit;
+        const bubble = document.querySelector(".typing");
+        const dots = [...bubble.querySelectorAll("i")];
+        const online = document.querySelector(".presence .on");
+        const typing = document.querySelector(".presence .ty");
+
+        // Phase 0 is the still: the bubble is up and typing. It types, stops, and after a pause the bubble appears again.
+        const GONE = 0.6;
+        const BACK = 0.82;
+        const POP = 0.05;
+
+        // A pure function of the loop phase p (0 → 1). The dots run five whole cycles per loop.
+        function render(p) {
+          let s = 1;
+          if (p >= GONE && p < BACK) s = 0;
+          else if (p >= BACK) s = 1 - Math.pow(1 - clamp((p - BACK) / POP), 3);
+          bubble.style.visibility = s > 0 ? "visible" : "hidden";
+          bubble.style.transform = `scale(${0.5 + 0.5 * s})`;
+          bubble.style.opacity = clamp(s * 1.6);
+          const up = s > 0;
+          typing.style.visibility = up ? "visible" : "hidden";
+          online.style.visibility = up ? "hidden" : "visible";
+          dots.forEach((d, i) => {
+            const w = wave(p, 5, -i * 0.16);
+            d.style.transform = `translateY(${(2.5 - 5 * w).toFixed(2)}px)`;
+            d.style.opacity = 0.45 + 0.55 * w;
+          });
+        }
+
+        const tl = gsap.timeline({ paused: true });
+        LoopKit.drive(tl, document.getElementById("stage"), render);
+        window.__timelines["gif-whatsapp-giving-up"] = tl;
+      })();
+    </script>
+  </body>
+</html>

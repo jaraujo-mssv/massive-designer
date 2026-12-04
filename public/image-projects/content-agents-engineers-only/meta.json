@@ -1,0 +1,49 @@
+{
+  "id": "content-agents-engineers-only",
+  "title": "For agents and engineers only",
+  "description": "A support-ticket comment, 4:5 light: it opens “For agents and engineers only.”, says what was done and links related tickets; under it, the next ticket, where the agent looks for previous cases first.",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": null,
+  "status": "draft",
+  "tags": [
+    "content",
+    "gianni",
+    "support",
+    "agents",
+    "engineering"
+  ],
+  "source": "The brief (Dec 2026); the steps are the post’s own. Starts from content-ask-before-doing.",
+  "width": 1080,
+  "height": 1350,
+  "fields": [
+    {
+      "id": "headline",
+      "label": "Headline",
+      "type": "text",
+      "default": "Already written down.",
+      "hint": "Two to four words."
+    },
+    {
+      "id": "subhead",
+      "label": "Subhead",
+      "type": "text",
+      "default": "For whoever handles the next ticket.",
+      "hint": "One short sentence."
+    },
+    {
+      "id": "opening",
+      "label": "Comment’s first line",
+      "type": "text",
+      "default": "For agents and engineers only.",
+      "hint": "The line the comment opens with."
+    },
+    {
+      "id": "logo",
+      "label": "Massive logo",
+      "type": "toggle",
+      "default": true
+    }
+  ]
+}

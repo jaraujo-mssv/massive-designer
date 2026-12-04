@@ -1,0 +1,42 @@
+{
+  "id": "content-shopping-receipt",
+  "title": "They’re shopping instead (receipt)",
+  "description": "A till receipt, 4:5 light: “They’re shopping instead”, with the three acquisitions of the post (MongoDB–Firebolt, Cohere–Cubic, Amazon–Decart) as its items.",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": null,
+  "status": "draft",
+  "tags": [
+    "content",
+    "vova",
+    "acquisitions",
+    "big-tech",
+    "receipt"
+  ],
+  "source": "The post’s three deals, each read on the buyer’s or seller’s own page 2026-12-03: MongoDB–Firebolt (Nov 17, 2026), Cohere–cubic (Nov 13), Amazon–Decart optimisation technology and team (agreed, Nov 23). None of them states a price, so there are none.",
+  "width": 1080,
+  "height": 1350,
+  "fields": [
+    {
+      "id": "headline",
+      "label": "Headline",
+      "type": "text",
+      "default": "North America’s biggest tech companies have stopped building.",
+      "hint": "Up to about 65 characters."
+    },
+    {
+      "id": "title",
+      "label": "Receipt title",
+      "type": "text",
+      "default": "They’re shopping instead",
+      "hint": "Two to four words."
+    },
+    {
+      "id": "logo",
+      "label": "Massive logo",
+      "type": "toggle",
+      "default": true
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <title>They’re shopping instead (receipt)</title>
+    <link rel="stylesheet" href="../_brand/massive.css" />
+    <style>
+      /* A paper receipt with its edges cut to a zigzag, set in Outfit like everything else. The items are DATA: buyer, what was bought, what it is, and how the deal was announced. */
+      #canvas {
+        width: 1080px;
+        height: 1350px;
+      }
+      .stack {
+        position: absolute;
+        inset: 76px 72px 48px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .headline {
+        font-size: 70px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        text-align: center;
+        text-wrap: balance;
+      }
+      .paper {
+        position: relative;
+        width: 712px;
+        margin: 46px 0 auto;
+        padding: 58px 60px 60px;
+        background: #ffffff;
+        filter: drop-shadow(0 14px 26px rgba(90, 50, 30, 0.16));
+      }
+      .paper svg.edge {
+        position: absolute;
+        left: 0;
+        width: 712px;
+        height: 18px;
+      }
+      .paper svg.edge.t {
+        top: -17px;
+      }
+      .paper svg.edge.b {
+        bottom: -17px;
+      }
+      h2 {
+        font-size: 52px;
+        white-space: nowrap;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.035em;
+        text-align: center;
+        color: var(--m-paper-red);
+      }
+      .date {
+        margin-top: 12px;
+        font-size: 26px;
+        text-align: center;
+        color: rgba(23, 22, 21, 0.65);
+      }
+      .rule {
+        height: 0;
+        margin: 28px 0;
+        border-top: 3px dashed rgba(23, 22, 21, 0.3);
+      }
+      .item {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        column-gap: 20px;
+        align-items: baseline;
+      }
+      .item + .item {
+        margin-top: 26px;
+      }
+      .item b {
+        font-size: 40px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .item em {
+        font-style: normal;
+        font-size: 30px;
+        font-weight: 600;
+      }
+      .item span {
+        grid-column: 1 / -1;
+        font-size: 28px;
+        line-height: 1.25;
+        color: rgba(23, 22, 21, 0.7);
+      }
+      .total {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-size: 46px;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+      }
+      .code {
+        display: flex;
+        justify-content: center;
+        gap: 0;
+        height: 70px;
+        margin-top: 34px;
+      }
+      .code i {
+        background: var(--m-ink);
+      }
+      .logo {
+        height: 76px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas" class="soft-orange">
+      <div class="stack">
+        <div class="headline" data-field="headline">North America’s biggest tech companies have stopped building.</div>
+        <div class="paper">
+          <svg class="edge t" viewBox="0 0 712 18"><path id="t" fill="#ffffff" /></svg>
+          <svg class="edge b" viewBox="0 0 712 18"><path id="b" fill="#ffffff" /></svg>
+          <h2 data-field="title">They’re shopping instead</h2>
+          <div class="date">November 2026</div>
+          <div class="rule"></div>
+          <div id="items"></div>
+          <div class="rule"></div>
+          <div class="total"><span>Items</span><span>3</span></div>
+          <div class="code" id="code"></div>
+        </div>
+        <img class="logo" src="../_brand/logo-massive-positive.svg" alt="Massive" data-field-show="logo" />
+      </div>
+    </div>
+    <script>
+      const DATA = [
+        ["MongoDB", "Firebolt", "An analytics database", "acquired"],
+        ["Cohere", "Cubic", "A code-review startup", "acquired"],
+        ["Amazon", "Decart’s optimisation technology", "With its founders and engineering team", "agreed"],
+      ];
+      document.getElementById("items").innerHTML = DATA.map(
+        ([buyer, what, note, deal]) =>
+          `<div class="item"><b>${buyer}</b><em>${deal}</em><span><strong style="color:#171615">${what}</strong>${what.length > 20 ? "<br />" : " · "}${note}</span></div>`,
+      ).join("");
+      // The torn edges, and a barcode of seeded bars (it encodes nothing).
+      let topEdge = "M0 18", bottomEdge = "M0 0";
+      for (let x = 0; x < 712; x += 17.8) {
+        topEdge += `L${x + 8.9} 4L${x + 17.8} 18`;
+        bottomEdge += `L${x + 8.9} 14L${x + 17.8} 0`;
+      }
+      document.getElementById("t").setAttribute("d", topEdge + "Z");
+      document.getElementById("b").setAttribute("d", bottomEdge + "Z");
+      let seed = 48271;
+      const code = document.getElementById("code");
+      for (let i = 0; i < 46; i++) {
+        seed = (seed * 16807) % 2147483647;
+        const bar = document.createElement("i");
+        bar.style.width = `${3 + (seed % 3) * 3}px`;
+        bar.style.marginRight = `${3 + (seed % 5) * 1.5}px`;
+        code.append(bar);
+      }
+    </script>
+    <script src="../_lib/image-kit.js"></script>
+  </body>
+</html>

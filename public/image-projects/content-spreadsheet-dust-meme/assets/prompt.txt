@@ -1,0 +1,11 @@
+A two-panel reaction-meme image, vertical 3:4: two film stills of the same shot, one above the other, each exactly half the height and the full width, separated by a thin black line. Cinematic photoreal film-still look: very dark, warm amber-brown light, dusty air, a dark rubble-strewn ground out of focus behind, shallow depth of field, slight film grain, a tragic blockbuster death scene played completely straight.
+
+Same framing in both panels. RIGHT third: the man from the reference photo, close in the foreground, head and shoulder only, in profile from slightly behind, his face turned left toward the spreadsheet, leaning over it, grief-stricken. Keep his likeness: short dark wavy hair pushed up, full dark trimmed beard and moustache, thick straight eyebrows, his ear, nose and jaw, with a smudge of dust on the cheek. Dark plain jacket. LEFT two thirds: instead of a dying person, a plain paper spreadsheet, as large as a person's head and shoulders, propped up where the dying friend would lie, facing the camera almost straight on, sharp and lit by the same amber light. A white sheet with thin grey grid lines, a light grey header row with bold dark sans-serif text, no toolbar, no software, no logo.
+
+The spreadsheet has exactly five columns of equal width, with these headers, left to right, verbatim, no extra characters, no substitutions: "First name", "Last name", "Job title", "Company", "Email".
+Rows under "First name" and "Last name", plain text: "Dana" "Cole", "Priya" "Nair", "Tom" "Becker", "Lucy" "Hart", "Omar" "Said". The cells under "Job title", "Company" and "Email" are all empty in both panels.
+
+TOP PANEL: the sheet is whole. The last three columns are already faded: paler paper, faint grid lines, their header text greyed out but readable, their cells empty.
+BOTTOM PANEL: the same sheet is disintegrating into dust. The first two columns are still solid and readable; the last three columns are crumbling from their right edge into thousands of fine paper flakes and glowing ash that drift to the right and upward toward the man, the remains of their faded, readable headers still just clinging on, their cells empty. The man watches, helpless.
+
+No other people, no superhero costumes, no caption, no subtitles, no other text, no watermark.

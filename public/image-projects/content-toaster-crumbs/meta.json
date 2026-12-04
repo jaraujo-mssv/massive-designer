@@ -1,0 +1,41 @@
+{
+  "id": "content-toaster-crumbs",
+  "title": "Toaster full of crumbs",
+  "description": "A photo, 3:4: a chrome toaster with its crumb tray pulled out and overflowing, a phone beside it dusted with crumbs. Nobody cleans either of them.",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": null,
+  "status": "draft",
+  "tags": [
+    "content",
+    "photo",
+    "ai generated",
+    "ken-bechtel",
+    "toaster",
+    "phone",
+    "security"
+  ],
+  "source": "Generated 2026-12-03 with ElevenLabs (gpt-image-2.6-sunburst, 3:4, 2K, high), flow USm5APIRjTs78kTEWtSn, from the brief (assets/prompt.txt).",
+  "width": 1080,
+  "height": 1440,
+  "fields": [
+    {
+      "id": "image",
+      "label": "Take",
+      "type": "image",
+      "default": "assets/take-1.webp",
+      "options": [
+        {
+          "value": "assets/take-1.webp",
+          "label": "Phone beside the toaster"
+        },
+        {
+          "value": "assets/take-2.webp",
+          "label": "Phone in the slot"
+        }
+      ],
+      "hint": "Pick a take, or upload another 3:4 image."
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <title>Designed to be deleted</title>
+    <link rel="stylesheet" href="../_brand/massive.css" />
+    <style>
+      /* Two tiles whose heights are the figures, on one baseline. */
+      #canvas {
+        width: 1080px;
+        height: 1350px;
+      }
+      .stack {
+        position: absolute;
+        inset: 84px 72px 64px;
+        display: flex;
+        flex-direction: column;
+      }
+      .headline {
+        font-size: 92px;
+        font-weight: 900;
+        line-height: 0.98;
+        letter-spacing: -0.04em;
+        text-align: center;
+        text-wrap: balance;
+      }
+      .label {
+        margin-top: 26px;
+        font-size: 38px;
+        font-weight: 500;
+        text-align: center;
+        color: rgba(23, 22, 21, 0.7);
+      }
+      .pair {
+        flex: 1;
+        margin: 36px 0 32px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        align-items: end;
+      }
+      .tile {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 38px 40px 40px;
+        border-radius: 28px 28px 10px 10px;
+      }
+      .hinge {
+        height: 704px;
+        background: var(--m-paper-red);
+        color: #ffffff;
+      }
+      .tinder {
+        height: 373px;
+        background: #ffffff;
+        border: 2px solid var(--m-ink);
+      }
+      .tile b {
+        font-size: 118px;
+        font-weight: 900;
+        line-height: 0.9;
+        letter-spacing: -0.05em;
+      }
+      .tile span {
+        font-size: 60px;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+      .source {
+        font-size: 26px;
+        text-align: center;
+        color: rgba(23, 22, 21, 0.62);
+      }
+      .logo {
+        align-self: center;
+        height: 76px;
+        margin: 8px 0 -28px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas" class="soft-orange">
+      <div class="stack">
+        <div class="headline" data-field="headline">The app designed to be deleted earns almost double</div>
+        <div class="label" data-field="label">Revenue per payer</div>
+        <div class="pair">
+          <div class="tile hinge"><b>$33.13</b><span>Hinge</span></div>
+          <div class="tile tinder"><b>$17.56</b><span>Tinder</span></div>
+        </div>
+        <div class="source" data-field="source">Source: Match Group, Q1 2026 results</div>
+        <img class="logo" src="../_brand/logo-massive-positive.svg" alt="Massive" data-field-show="logo" />
+      </div>
+    </div>
+    <script src="../_lib/image-kit.js"></script>
+  </body>
+</html>

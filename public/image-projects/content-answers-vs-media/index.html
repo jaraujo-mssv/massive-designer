@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <title>Built to answer, built to be watched</title>
+    <link rel="stylesheet" href="../_brand/massive.css" />
+    <style>
+      /* The four figures of the post in two columns: three white cards that go down, one red tile that goes up. */
+      #canvas {
+        width: 1080px;
+        height: 1350px;
+      }
+      .stack {
+        position: absolute;
+        inset: 84px 72px 64px;
+        display: flex;
+        flex-direction: column;
+      }
+      .headline {
+        font-size: 76px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        text-align: center;
+        text-wrap: balance;
+      }
+      .cols {
+        flex: 1;
+        margin: 48px 0 32px;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 1fr 400px;
+        gap: 28px;
+      }
+      .col {
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      h2 {
+        font-size: 38px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 20px;
+      }
+      .cards {
+        flex: 1;
+        display: grid;
+        grid-template-rows: 1.2fr 1fr 1fr;
+        min-height: 0;
+        gap: 20px;
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 22px 32px;
+        background: #ffffff;
+        border: 2px solid var(--m-ink);
+        border-radius: 24px;
+      }
+      .card b {
+        font-size: 88px;
+        font-weight: 900;
+        line-height: 0.95;
+        letter-spacing: -0.045em;
+      }
+      .card strong {
+        margin-top: 12px;
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .card span {
+        font-size: 27px;
+        line-height: 1.22;
+        color: rgba(23, 22, 21, 0.7);
+        text-wrap: balance;
+      }
+      .tile {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 32px;
+        background: var(--m-paper-red);
+        color: #ffffff;
+        border-radius: 24px;
+      }
+      .tile b {
+        font-size: 138px;
+        font-weight: 900;
+        line-height: 0.9;
+        letter-spacing: -0.055em;
+      }
+      .tile strong {
+        margin-top: 26px;
+        font-size: 44px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .tile span {
+        margin-top: 8px;
+        font-size: 33px;
+        line-height: 1.22;
+      }
+      .source {
+        font-size: 25px;
+        text-align: center;
+        color: rgba(23, 22, 21, 0.62);
+      }
+      .logo {
+        align-self: center;
+        height: 76px;
+        margin: 8px 0 -28px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas" class="soft-orange">
+      <div class="stack">
+        <div class="headline" data-field="headline">An answer is the easiest thing online to summarize</div>
+        <div class="cols">
+          <div class="col">
+            <h2 data-field="left">Built to answer</h2>
+            <div class="cards">
+              <div class="card"><b>−99%</b><strong>Stack Overflow</strong><span>new questions a month: over 200,000 at the peak, under 1,500 this summer</span></div>
+              <div class="card"><b>−50%</b><strong>Chegg</strong><span>homework-help revenue, last quarter</span></div>
+              <div class="card"><b>−8%</b><strong>Wikipedia</strong><span>human pageviews, in a year</span></div>
+            </div>
+          </div>
+          <div class="col">
+            <h2 data-field="right">Built to be watched</h2>
+            <div class="tile"><b>15.8%</b><strong>YouTube</strong><span>of all US TV viewing in August, a record</span></div>
+          </div>
+        </div>
+        <div class="source" data-field="source">Sources: Stack Exchange, Chegg, Wikimedia, Nielsen</div>
+        <img class="logo" src="../_brand/logo-massive-positive.svg" alt="Massive" data-field-show="logo" />
+      </div>
+    </div>
+    <script src="../_lib/image-kit.js"></script>
+  </body>
+</html>

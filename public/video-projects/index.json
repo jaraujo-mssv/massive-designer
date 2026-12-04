@@ -1952,6 +1952,82 @@
       }
     },
     {
+      "id": "gif-whatsapp-giving-up",
+      "title": "WhatsApp: Are you giving up on this?",
+      "group": "massive",
+      "kind": "native",
+      "brand": null,
+      "status": "draft",
+      "source": "The brief (Dec 2026): the message, and the typing bubble below it. The contact name is a placeholder of ours. Wallpaper: WhatsApp’s default light background (gist.github.com/abdurrahmanekr/2747d704edec93a06e454eba2653e0df), upscaled.",
+      "compositionId": "gif-whatsapp-giving-up",
+      "width": 1080,
+      "height": 1350,
+      "fps": 15,
+      "duration": 5,
+      "path": "/video-projects/gif-whatsapp-giving-up/index.html",
+      "storyboard": null,
+      "script": null,
+      "media": [
+        "assets/fonts/inter.woff2",
+        "assets/wallpaper.webp"
+      ],
+      "output": "gif",
+      "series": null,
+      "alt": "Animated phone screenshot of a WhatsApp chat. One sent message reads “Are you giving up on this?”, marked as read. Below it a reply bubble with three typing dots appears, stops, and appears again.",
+      "gif": {
+        "bytes": 259512,
+        "frames": 75,
+        "fps": 15,
+        "width": 1080,
+        "height": 1350,
+        "duration": 5,
+        "colors": 256,
+        "dither": "sierra2_4a",
+        "loop": 0,
+        "renderedAt": "2026-12-02T20:50:39.092Z",
+        "checks": [
+          {
+            "label": "File size",
+            "value": "0.26 MB",
+            "limit": "under 5.00 MB",
+            "ok": true
+          },
+          {
+            "label": "Frames",
+            "value": "75",
+            "limit": "250 or fewer",
+            "ok": true
+          },
+          {
+            "label": "Shape",
+            "value": "4:5",
+            "limit": "1:1, 4:5 or 1.91:1",
+            "ok": true
+          },
+          {
+            "label": "Length",
+            "value": "5s",
+            "limit": "3–6s",
+            "ok": true
+          },
+          {
+            "label": "Frame rate",
+            "value": "15 fps",
+            "limit": "10–24 fps",
+            "ok": true
+          },
+          {
+            "label": "Loop seam",
+            "value": "smooth",
+            "limit": "last frame flows into the first",
+            "ok": true
+          }
+        ],
+        "url": "/video-projects/gif-whatsapp-giving-up/gif/gif-whatsapp-giving-up.gif?v=2026-12-02T20%3A50%3A39.092Z",
+        "firstFrameUrl": "/video-projects/gif-whatsapp-giving-up/gif/first-frame.jpg?v=2026-12-02T20%3A50%3A39.092Z"
+      }
+    },
+    {
       "id": "holiday-greetings",
       "title": "Holiday greetings",
       "group": "templates",

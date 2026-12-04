@@ -1,0 +1,56 @@
+{
+  "id": "content-scam-strong-word-cartoon",
+  "title": "Scam is a strong word (cartoon)",
+  "description": "A New Yorker-style single-panel cartoon, 3:4: a salesman with Jason Gellman’s likeness on the phone, feet up, and under it in Caslon italic: “Scam is a strong word, my mom just tells people I’m in tech...” Two looser drawings, and two closer to a portrait.",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": null,
+  "status": "draft",
+  "tags": [
+    "content",
+    "cartoon",
+    "illustration",
+    "humour",
+    "sales",
+    "jason-gellman",
+    "ai generated"
+  ],
+  "source": "The brief (Dec 2026). Drawings generated 2026-12-02 with ElevenLabs (gpt-image-2.6-sunburst, 1:1, 2K, high), flow USm5APIRjTs78kTEWtSn, the likeness from Jason Gellman’s studio portrait, whitened and trimmed (assets/prompt-loose.txt, prompt-portrait.txt). Caption type: Libre Caslon Text Italic (SIL Open Font License, assets/OFL.txt), as content-sent-back-to-a-building.",
+  "width": 1080,
+  "height": 1440,
+  "fields": [
+    {
+      "id": "photo",
+      "label": "Drawing",
+      "type": "image",
+      "default": "assets/loose-2.webp",
+      "options": [
+        {
+          "value": "assets/loose-1.webp",
+          "label": "Loose 1"
+        },
+        {
+          "value": "assets/loose-2.webp",
+          "label": "Loose 2"
+        },
+        {
+          "value": "assets/portrait-1.webp",
+          "label": "Portrait 1"
+        },
+        {
+          "value": "assets/portrait-2.webp",
+          "label": "Portrait 2"
+        }
+      ],
+      "hint": "Loose reads as a gag cartoon; Portrait is the closer likeness."
+    },
+    {
+      "id": "caption",
+      "label": "Caption",
+      "type": "text",
+      "default": "“Scam is a strong word, my mom just tells people I’m in tech...”",
+      "hint": "One sentence in quotes; about 80 characters."
+    }
+  ]
+}

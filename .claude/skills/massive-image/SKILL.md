@@ -197,3 +197,6 @@ The tab exports in the browser with modern-screenshot; `image:render` uses Playw
 **A LinkedIn carousel** (a document post) is a series of portrait images, one project per page
 (`<name>-01`, `<name>-02`, …) with the same `series` in `meta.json`. Start page 2 onwards `--from` page 1 so they share
 the layout, then `npm run image:render <name>-01 <name>-02 … -- --pdf <name>` and post `output/images/<name>.pdf`.
+
+**An image for a person’s own post** (the Social Posts queues): decide whether to capture, build or generate it with
+[post-images.md](post-images.md) before making anything.

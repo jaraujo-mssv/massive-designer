@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import type { Connect, ViteDevServer } from 'vite'
 import imageProxy from './api/image-proxy'
+import { socialPostsPlugin } from './src/tools/social-media-post/dev-api'
 
 /**
  * Per-person versions of video templates (dev server only, so their details never ship).
@@ -314,7 +315,7 @@ function imageProxyPlugin() {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), imageProxyPlugin(), renderApiPlugin(), videoVariantsPlugin(), videoRendersPlugin(), contentWritePlugin(), localOnlyPublicDirs()],
+  plugins: [react(), tailwindcss(), imageProxyPlugin(), renderApiPlugin(), videoVariantsPlugin(), videoRendersPlugin(), contentWritePlugin(), socialPostsPlugin(path.resolve(__dirname, 'output/social')), localOnlyPublicDirs()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),

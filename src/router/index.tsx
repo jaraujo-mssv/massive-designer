@@ -50,13 +50,14 @@ function ToolLayout({ children, themeClass }: { children: React.ReactNode; theme
 }
 
 /**
- * Video and Content work on local files (video projects and renders, the campaign docs under content/), so only the
- * dev server has them. In a build `import.meta.env.DEV` is false, this goes unused and Rollup drops it with its
+ * Video, Content and Social Posts work on local files (video projects and renders, the campaign docs under content/,
+ * the queues in output/social/), so only the dev server has them. In a build `import.meta.env.DEV` is false, this goes unused and Rollup drops it with its
  * imports: no chunks, none of content/'s markdown, and the vite.config build step drops their public/ folders.
  * (/trash is the exception: it's live, with only trash.md and the photos it lists.)
  */
 function localOnlyRoutes() {
   const ContentApp = lazy(() => import('@/tools/content/app/App'))
+  const SocialMediaPostApp = lazy(() => import('@/tools/social-media-post/app/App'))
   const VideoApp = lazy(() => import('@/tools/video/app/App'))
   return [
     {
@@ -64,6 +65,14 @@ function localOnlyRoutes() {
       element: (
         <ToolLayout themeClass="tool-content">
           <ContentApp />
+        </ToolLayout>
+      ),
+    },
+    {
+      path: '/social-media-post',
+      element: (
+        <ToolLayout themeClass="tool-social-media-post">
+          <SocialMediaPostApp />
         </ToolLayout>
       ),
     },
@@ -79,7 +88,7 @@ function localOnlyRoutes() {
 }
 
 /** On the deployed site, old links to the local-only tools say why they aren't here. */
-const localOnlyRedirects = ['/content', '/video'].map((path) => ({
+const localOnlyRedirects = ['/content', '/social-media-post', '/video'].map((path) => ({
   path,
   element: (
     <>
@@ -87,7 +96,7 @@ const localOnlyRedirects = ['/content', '/video'].map((path) => ({
       <NotFound
         reason={
           <>
-            Video and Content work on local files, so they only run on the dev server (
+            Video, Content and Social Posts work on local files, so they only run on the dev server (
             <code className="font-mono text-[0.9em] text-text-primary">npm run dev</code>).
           </>
         }

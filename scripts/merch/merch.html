@@ -30,6 +30,14 @@
     letters are ink. Two backs, each 12 cm wide, 1 in below the top of its area, over www.joinmassive.com: Mountain
     (the logo's mountain, level, in halftone) and 404 / EXCUSE NOT FOUND, set as the It's Massive design over the
     mountain in halftone, the gap round the letters cut out of it.
+  - Slogan T-shirts, Massive by Default and Too Big to Rate Limit: the same shirt, print areas and files, in Black
+    only for now. The front is the slogan in slanted Outfit Black, its first line white and its second coral (#f38165),
+    both in halftone, under the logo's mountain fading out downward. Massive by Default's back is the fading mountain
+    over four figures as headlines (+195 countries, <600ms, 99.8% success, 100% ethical, from the brief) and
+    joinmassive.com. Too Big to Rate Limit's front adds MASSIVE REQUESTS ONLY and is 11.8 in wide, as wide as the area
+    takes; its back is a coral pop-up whose title bar has a warning triangle, joinmassive.com as the window's title and a
+    close X, all cut out of it, over "Warning:" / "Use [the logo]" / "for massive requests only". The main text is
+    Outfit Black throughout. The back's mockup shows it beside the front.
   - Tote bags: Printful's All-Over Print Tote (15.75 × 15.35 in) and All-Over Print Large Tote Bag w/ Pocket (tapered,
     19.7 in across the top, 13.8 at the bottom, 17.3 tall), polyester, Black handles. Each is cut and sewn from one
     printed strip, folded at its middle into the bag's bottom: the file is the whole strip (17 × 33 in and 21 × 37 in,
@@ -254,6 +262,24 @@ html .tee-mockup .tee {
 }
 /* On the back, the print area starts 2 in below the neck */
 html .tee-mockup.back .tee { top: calc(50% - 12.5 * var(--s)); }
+
+/* The slogan tees (Massive by Default, Too Big to Rate Limit): their second colour is the merch coral, and each back's
+   mockup is the front and that back side by side, each shirt at --s */
+.tee, .tee-mockup { --accent: #f38165; }
+html:not([data-only]) .tees.slogans .cells { grid-template-columns: repeat(5, 1.8in); }
+.tee-pair {
+  position: relative;
+  display: flex;
+  width: 1200px;
+  height: 800px;
+  overflow: hidden;
+  background-color: #fff7f2;
+  background-image:
+    linear-gradient(to right, rgba(23, 22, 21, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 22, 21, 0.045) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.tee-pair > .tee-mockup { --s: 15.5px; width: 600px; background: none; }
 
 /* Tote bags, mug and bottle: each file is the whole print area, --w × --h inches at --in to the inch (1:9 or 1:2 on the
    proof, actual size printed on its own, the mockup's --s in a mockup), with the white halftone sticker where it goes.
@@ -809,7 +835,7 @@ html[data-only] .proof.pajamas, html[data-only] .proof.brochure, html[data-only]
 
     <!-- From public/image-projects/_brand/logo-massive.svg. The mountain takes --mountain, the wordmark its fill. -->
     <symbol id="icon" viewBox="0 11.12 283.38 112.47" overflow="visible">
-      <path style="fill: var(--mountain, url(#massive-grad))" fill-rule="evenodd" clip-rule="evenodd" d="M3.75979 101.28L81.4085 22.293C95.8979 7.55293 119.577 7.36706 134.3 21.88C134.32 21.9007 134.341 21.9213 134.362 21.942L192.112 79.1367C192.652 79.6685 193.518 79.6633 194.047 79.1264C194.555 78.6101 194.575 77.7892 194.098 77.2471L170.497 50.6529C167.785 47.5965 167.593 43.048 170.036 39.7695L180.755 25.4166C187.434 16.4693 200.088 14.6416 209.023 21.3327C210.149 22.1743 211.181 23.1346 212.109 24.193L280.133 101.838C284.899 107.28 284.359 115.561 278.924 120.337C276.539 122.433 273.469 123.589 270.295 123.589H13.0892C5.86008 123.589 0 117.719 0 110.481C0 107.037 1.35352 103.738 3.75979 101.286V101.28Z" />
+      <path id="icon-mountain" style="fill: var(--mountain, url(#massive-grad))" fill-rule="evenodd" clip-rule="evenodd" d="M3.75979 101.28L81.4085 22.293C95.8979 7.55293 119.577 7.36706 134.3 21.88C134.32 21.9007 134.341 21.9213 134.362 21.942L192.112 79.1367C192.652 79.6685 193.518 79.6633 194.047 79.1264C194.555 78.6101 194.575 77.7892 194.098 77.2471L170.497 50.6529C167.785 47.5965 167.593 43.048 170.036 39.7695L180.755 25.4166C187.434 16.4693 200.088 14.6416 209.023 21.3327C210.149 22.1743 211.181 23.1346 212.109 24.193L280.133 101.838C284.899 107.28 284.359 115.561 278.924 120.337C276.539 122.433 273.469 123.589 270.295 123.589H13.0892C5.86008 123.589 0 117.719 0 110.481C0 107.037 1.35352 103.738 3.75979 101.286V101.28Z" />
     </symbol>
     <symbol id="wordmark" viewBox="352.27 0 737.89 123.62" overflow="visible">
       <path fill-rule="evenodd" clip-rule="evenodd" d="M352.275 120.673L372.106 2.94802H402.163L425.557 65.7136L448.795 2.94802H478.853L498.684 120.668H468.47L458.399 52.9095L430.821 120.668H418.737L392.554 52.9095L382.483 120.668H352.27L352.275 120.673ZM580.668 76.5247L567.49 38.2675L554.313 76.5247H580.662H580.668ZM590.801 100.217H547.104L540.077 120.673H507.458L552.254 2.94802H585.651L630.442 120.668H597.823L590.801 100.212V100.217ZM709.88 33.2388C706.514 30.549 703.149 28.5561 699.788 27.2602C696.422 25.9643 693.166 25.3189 690.013 25.3189C686.014 25.3189 682.758 26.2482 680.232 28.1121C677.706 29.9759 676.446 32.4076 676.446 35.4124C676.446 37.4827 677.074 39.1917 678.339 40.5392C679.599 41.8867 681.259 43.0484 683.307 44.0345C685.356 45.0206 687.674 45.8725 690.246 46.5953C692.823 47.3181 695.37 48.0977 697.895 48.9238C707.987 52.2383 715.372 56.663 720.055 62.2028C724.732 67.7426 727.071 74.9603 727.071 83.8663C727.071 89.8708 726.044 95.3074 723.996 100.171C721.947 105.034 718.95 109.206 715.009 112.67C711.062 116.14 706.229 118.83 700.499 120.745C694.768 122.66 688.275 123.616 681.02 123.616C665.986 123.616 652.057 119.217 639.227 110.414L652.472 85.8799C657.098 89.9173 661.672 92.9221 666.194 94.884C670.716 96.8511 675.181 97.832 679.599 97.832C684.645 97.832 688.405 96.691 690.873 94.4142C693.347 92.1373 694.581 89.5507 694.581 86.6492C694.581 84.8886 694.265 83.3604 693.638 82.0697C693.01 80.7738 691.957 79.5863 690.484 78.4969C689.012 77.4075 687.093 76.4008 684.728 75.4715C682.363 74.5421 679.496 73.5044 676.13 72.3634C672.137 71.1191 668.216 69.7509 664.384 68.2485C660.546 66.7461 657.129 64.7533 654.131 62.2699C651.134 59.7865 648.717 56.6526 646.876 52.8734C645.035 49.0941 644.117 44.3081 644.117 38.5102C644.117 32.7122 645.092 27.4615 647.037 22.7478C648.982 18.0392 651.715 14.0018 655.236 10.6356C658.757 7.26938 663.067 4.65695 668.17 2.79314C673.267 0.929325 678.972 0 685.278 0C691.164 0 697.32 0.800252 703.729 2.40592C710.144 4.01158 716.295 6.36587 722.181 9.47394L709.88 33.2337V33.2388ZM809.439 33.2388C806.073 30.549 802.708 28.5561 799.347 27.2602C795.982 25.9643 792.725 25.3189 789.567 25.3189C785.568 25.3189 782.312 26.2482 779.786 28.1121C777.266 29.9759 776 32.4076 776 35.4124C776 37.4827 776.633 39.1917 777.893 40.5392C779.158 41.8867 780.813 43.0484 782.861 44.0345C784.91 45.0154 787.223 45.8725 789.8 46.5953C792.377 47.3181 794.929 48.0977 797.449 48.9238C807.541 52.2383 814.926 56.663 819.609 62.2028C824.286 67.7426 826.625 74.9603 826.625 83.8663C826.625 89.8708 825.598 95.3074 823.55 100.171C821.501 105.034 818.504 109.206 814.557 112.67C810.616 116.14 805.778 118.83 800.047 120.745C794.317 122.66 787.824 123.616 780.569 123.616C765.535 123.616 751.606 119.217 738.776 110.414L752.021 85.8799C756.646 89.9173 761.22 92.9221 765.742 94.884C770.265 96.8511 774.735 97.832 779.148 97.832C784.194 97.832 787.954 96.691 790.422 94.4142C792.891 92.1373 794.13 89.5507 794.13 86.6492C794.13 84.8886 793.814 83.3604 793.186 82.0697C792.554 80.7738 791.506 79.5863 790.033 78.4969C788.561 77.4075 786.642 76.4008 784.277 75.4715C781.912 74.5421 779.044 73.5044 775.684 72.3634C771.686 71.1191 767.77 69.7509 763.933 68.2485C760.095 66.7461 756.678 64.7533 753.68 62.2699C750.683 59.7865 748.266 56.6526 746.425 52.8734C744.584 49.0941 743.666 44.3081 743.666 38.5102C743.666 32.7122 744.641 27.4615 746.586 22.7478C748.53 18.0392 751.263 14.0018 754.785 10.6356C758.306 7.26938 762.621 4.65695 767.718 2.79314C772.816 0.929325 778.521 0 784.832 0C790.718 0 796.868 0.800252 803.283 2.40592C809.698 4.01158 815.849 6.36587 821.735 9.47394L809.434 33.2337L809.439 33.2388ZM873.485 2.95319V120.673H844.205V2.94802H873.485V2.95319ZM921.237 2.95319L949.531 74.6144L977.986 2.95319H1011.1L961.661 120.673H937.407L888.12 2.94802H921.237V2.95319ZM1090.16 28.871H1053.59V48.5417H1088.12V74.4595H1053.59V94.7549H1090.16V120.673H1022.82V2.94802H1090.16V28.8658V28.871Z" />
@@ -899,6 +925,83 @@ html[data-only] .proof.pajamas, html[data-only] .proof.brochure, html[data-only]
         <text x="1.5" y="596" font-family="Outfit" font-weight="700" font-size="93.67" letter-spacing="1.444" text-anchor="middle"
           style="fill: var(--letters)">www.joinmassive.com</text>
       </g>
+    </g>
+
+    <!-- The slogan tees, Massive by Default and Too Big to Rate Limit: each print drawn on the whole 12 × 16 in area in
+         hundredths of an inch, so it's used at 0 0 in a 1200 × 1600 viewBox. Outfit has no italic: the slogans are
+         slanted with skewX(-12) from each baseline, and x moves left by half the slant and the trailing letter-spacing,
+         so each line sits centred. Headlines are white (--letters) or coral (--accent), with the backs' holes a little
+         finer (0.052 in every 0.09 in, data-dots). The logo's mountain fades out downward: path[data-fade] (pitch, top
+         radius, angle, the box x y width height, the smallest dot that prints, the fade's curve) gets dots from the
+         script at the end, in the icon's own units so it keeps the logo gradient, clipped to the mountain's outline. On
+         a front it stops a gap above the first line's caps, so nothing overlaps. -->
+    <clipPath id="tee-mountain-clip"><use href="#icon-mountain" /></clipPath>
+
+    <!-- Massive by Default, front: both lines 10 in wide (226 and 165, the word space opened by 0.06 em), the mountain
+         7.6 in wide from 1.2 in down, its base meant to sit 30% into MASSIVE's caps -->
+    <clipPath id="tee-default-front-dots" data-dots="9 2.6 -15 60 360 1080 330"><path clip-rule="evenodd" /></clipPath>
+    <g id="tee-default-front">
+      <g transform="translate(260 90.18) scale(2.6819)">
+        <g clip-path="url(#tee-mountain-clip)"><path data-fade="3.729 2.237 -15 0 11.12 283.38 88.74 0.41 1.5" style="fill: var(--mountain, url(#massive-grad))" /></g>
+      </g>
+      <g clip-path="url(#tee-default-front-dots)" font-family="Outfit" font-weight="900" text-anchor="middle">
+        <text transform="translate(581 532) skewX(-12)" font-size="226" letter-spacing="-4.52" style="fill: var(--letters)">MASSIVE</text>
+        <text transform="translate(586 674) skewX(-12)" font-size="165" letter-spacing="-3.3" word-spacing="9.9" style="fill: var(--accent)">BY DEFAULT</text>
+      </g>
+    </g>
+
+    <!-- Too Big to Rate Limit, front: the same layout, both lines at 170, then MASSIVE REQUESTS ONLY, also Outfit Black,
+         tracked out to the headline's width (63, 0.1 em). The whole is scaled up 1.2129 round its top centre, so its
+         ink is 11.8 in wide, 0.1 in in from each side of the area, from 1 in down. Its holes and the mountain's dots are
+         drawn that much finer, so once scaled they're the size they are on the other designs. -->
+    <clipPath id="tee-ratelimit-front-dots" data-dots="7.42 2.144 -15 60 372 1080 296"><path clip-rule="evenodd" /></clipPath>
+    <g id="tee-ratelimit-front">
+      <g transform="translate(600 100) scale(1.2129) translate(-603.5 -120)">
+        <g transform="translate(260 90.18) scale(2.6819)">
+          <g clip-path="url(#tee-mountain-clip)"><path data-fade="3.074 1.845 -15 0 11.12 283.38 93.22 0.338 1.5" style="fill: var(--mountain, url(#massive-grad))" /></g>
+        </g>
+        <g clip-path="url(#tee-ratelimit-front-dots)" font-family="Outfit" font-weight="900" font-size="170" text-anchor="middle">
+          <text transform="translate(585.7 505) skewX(-12)" letter-spacing="-3.4" word-spacing="10.2" style="fill: var(--letters)">TOO BIG TO</text>
+          <text transform="translate(585.7 650) skewX(-12)" letter-spacing="-3.4" word-spacing="10.2" style="fill: var(--accent)">RATE LIMIT</text>
+        </g>
+        <text transform="translate(598.7 744) skewX(-12)" font-family="Outfit" font-weight="900" font-size="63" letter-spacing="6.38" text-anchor="middle" style="fill: var(--letters)">MASSIVE REQUESTS ONLY</text>
+      </g>
+    </g>
+
+    <!-- Massive by Default, back: the fading mountain 9 in wide, 1.2 in down, then four figures as headlines (120,
+         slanted, in halftone), each figure white and its word coral, left-aligned as a block centred on the back, over
+         the address. The figures are from the brief (Dec 2026); the repo's own copy has 195 countries and 100%
+         ethically sourced. -->
+    <clipPath id="tee-default-back-dots" data-dots="9 2.6 -15 150 540 900 500"><path clip-rule="evenodd" /></clipPath>
+    <g id="tee-default-back">
+      <g transform="translate(150 84.68) scale(3.17595)">
+        <g clip-path="url(#tee-mountain-clip)"><path data-fade="3.149 1.889 -15 0 11.12 283.38 112.47 0.346 1.5" style="fill: var(--mountain, url(#massive-grad))" /></g>
+      </g>
+      <g clip-path="url(#tee-default-back-dots)" font-family="Outfit" font-weight="900" font-size="120" letter-spacing="-2.4" word-spacing="7.2" style="fill: var(--letters)">
+        <text transform="translate(198 634) skewX(-12)">+195<tspan style="fill: var(--accent)"> countries</tspan></text>
+        <text transform="translate(198 764) skewX(-12)">&lt;600<tspan style="fill: var(--accent)">ms</tspan></text>
+        <text transform="translate(198 894) skewX(-12)">99.8%<tspan style="fill: var(--accent)"> success</tspan></text>
+        <text transform="translate(198 1024) skewX(-12)">100%<tspan style="fill: var(--accent)"> ethical</tspan></text>
+      </g>
+      <text x="600" y="1132" font-family="Outfit" font-weight="700" font-size="50" text-anchor="middle" style="fill: var(--letters)">joinmassive.com</text>
+    </g>
+
+    <!-- Too Big to Rate Limit, back: a pop-up, 10.1 × 6.46 in from 0.95 in down. The window is one coral path (fill-rule
+         evenodd): its outline 0.1 in thick, its title bar 1.15 in tall, and cut out of the bar, so the shirt shows, a
+         warning triangle (its ! left in coral), the close X (a single 12-sided outline, as its arms' crossing would
+         otherwise fill back in) and, as the window's title, joinmassive.com: Outfit Bold at 60, outlined from a static
+         700 instance with its overlaps merged (fontTools' instancer, --remove-overlaps), since overlapping contours
+         would fill back in. Inside, in Outfit Black, 1 in from the title bar: "Warning:" in coral, centred, then "Use"
+         and the logo, its letters as tall as Use's caps, and "for massive requests only", both lines 8.6 in wide. -->
+    <g id="tee-ratelimit-back">
+      <path fill-rule="evenodd" style="fill: var(--accent)" d="M129 95H1071A34 34 0 0 1 1105 129V707A34 34 0 0 1 1071 741H129A34 34 0 0 1 95 707V129A34 34 0 0 1 129 95ZM105 210H1095V707A24 24 0 0 1 1071 731H129A24 24 0 0 1 105 707ZM160 122L196 182H124ZM156 142H164V165H156ZM164.5 173.5a4.5 4.5 0 1 0 -9 0a4.5 4.5 0 1 0 9 0ZM1029.82 177.25L1047.5 159.57L1065.18 177.25L1072.25 170.18L1054.57 152.5L1072.25 134.82L1065.18 127.75L1047.5 145.43L1029.82 127.75L1022.75 134.82L1040.43 152.5L1022.75 170.18Z
+        M372.96 180.08Q369.78 180.08 367.56 179.03Q365.34 177.98 363.66 176.06L369.36 170.36Q370.02 171.14 370.71 171.47Q371.4 171.8 372.3 171.8Q373.62 171.8 374.49 171.02Q375.36 170.24 375.36 168.62L375.36 137.84L384.54 137.84L384.54 168.5Q384.54 172.04 383.04 174.62Q381.54 177.2 378.93 178.64Q376.32 180.08 372.96 180.08ZM380.04 133.82Q377.88 133.82 376.47 132.35Q375.06 130.88 375.06 128.78Q375.06 126.62 376.47 125.18Q377.88 123.74 380.04 123.74Q382.2 123.74 383.58 125.18Q384.96 126.62 384.96 128.78Q384.96 130.88 383.58 132.35Q382.2 133.82 380.04 133.82ZM405.06 167.66Q400.56 167.66 396.93 165.65Q393.3 163.64 391.2 160.16Q389.1 156.68 389.1 152.36Q389.1 148.04 391.2 144.62Q393.3 141.2 396.9 139.19Q400.5 137.18 405.06 137.18Q409.62 137.18 413.22 139.16Q416.82 141.14 418.92 144.59Q421.02 148.04 421.02 152.36Q421.02 156.68 418.92 160.16Q416.82 163.64 413.22 165.65Q409.62 167.66 405.06 167.66ZM405.06 159.32Q407.04 159.32 408.54 158.45Q410.04 157.58 410.85 155.99Q411.66 154.4 411.66 152.36Q411.66 150.32 410.82 148.79Q409.98 147.26 408.51 146.39Q407.04 145.52 405.06 145.52Q403.14 145.52 401.64 146.39Q400.14 147.26 399.3 148.82Q398.46 150.38 398.46 152.42Q398.46 154.4 399.3 155.99Q400.14 157.58 401.64 158.45Q403.14 159.32 405.06 159.32ZM425.58 167L425.58 137.84L434.76 137.84L434.76 167ZM430.2 133.82Q428.04 133.82 426.63 132.35Q425.22 130.88 425.22 128.78Q425.22 126.62 426.63 125.18Q428.04 123.74 430.2 123.74Q432.36 123.74 433.74 125.18Q435.12 126.62 435.12 128.78Q435.12 130.88 433.74 132.35Q432.36 133.82 430.2 133.82ZM460.5 167L460.5 150.38Q460.5 148.1 459.09 146.69Q457.68 145.28 455.52 145.28Q454.02 145.28 452.88 145.91Q451.74 146.54 451.08 147.71Q450.42 148.88 450.42 150.38L450.42 167L441.24 167L441.24 137.84L450.42 137.84L450.42 140.12Q451.38 139.28 452.52 138.68Q455.22 137.24 458.58 137.24Q461.82 137.24 464.31 138.77Q466.8 140.3 468.24 142.82Q469.68 145.34 469.68 148.34L469.68 167ZM475.56 167L475.56 137.84L484.74 137.84L484.74 140Q485.64 139.22 486.78 138.62Q489.36 137.24 492.6 137.24Q495.66 137.24 498.06 138.62Q499.86 139.64 501.12 141.2Q502.44 139.7 504.24 138.68Q507 137.24 510.42 137.24Q513.78 137.24 516.39 138.65Q519 140.06 520.53 142.67Q522.06 145.28 522.06 148.94L522.06 167L512.88 167L512.88 149.96Q512.88 147.74 511.53 146.51Q510.18 145.28 508.2 145.28Q506.82 145.28 505.74 145.85Q504.66 146.42 504.03 147.44Q503.4 148.46 503.4 149.96L503.4 167L494.22 167L494.22 149.96Q494.22 147.74 492.87 146.51Q491.52 145.28 489.54 145.28Q488.16 145.28 487.08 145.85Q486 146.42 485.37 147.44Q484.74 148.46 484.74 149.96L484.74 167ZM540.12 167.6Q536.1 167.6 532.95 165.62Q529.8 163.64 527.97 160.22Q526.14 156.8 526.14 152.42Q526.14 148.04 527.97 144.62Q529.8 141.2 532.95 139.22Q536.1 137.24 540.12 137.24Q543.06 137.24 545.46 138.38Q546.96 139.1 548.16 140.24L548.16 137.84L557.16 137.84L557.16 167L548.16 167L548.16 164.66Q546.96 165.74 545.46 166.46Q543.06 167.6 540.12 167.6ZM541.98 159.32Q544.92 159.32 546.72 157.37Q548.52 155.42 548.52 152.42Q548.52 150.38 547.71 148.82Q546.9 147.26 545.43 146.39Q543.96 145.52 542.04 145.52Q540.12 145.52 538.65 146.39Q537.18 147.26 536.31 148.82Q535.44 150.38 535.44 152.39Q535.44 154.4 536.28 155.96Q537.12 157.52 538.62 158.42Q540.12 159.32 541.98 159.32ZM574.26 167.72Q571.68 167.72 569.19 167.06Q566.7 166.4 564.57 165.17Q562.44 163.94 560.94 162.32L566.16 157.04Q567.6 158.6 569.58 159.47Q571.56 160.34 573.9 160.34Q575.52 160.34 576.39 159.86Q577.26 159.38 577.26 158.54Q577.26 157.46 576.21 156.89Q575.16 156.32 573.54 155.87Q571.92 155.42 570.12 154.88Q568.32 154.34 566.7 153.38Q565.08 152.42 564.06 150.71Q563.04 149 563.04 146.36Q563.04 143.54 564.48 141.47Q565.92 139.4 568.56 138.2Q571.2 137 574.74 137Q578.46 137 581.61 138.29Q584.76 139.58 586.74 142.1L581.52 147.38Q580.14 145.76 578.43 145.1Q576.72 144.44 575.1 144.44Q573.54 144.44 572.76 144.89Q571.98 145.34 571.98 146.18Q571.98 147.08 573 147.62Q574.02 148.16 575.64 148.58Q577.26 149 579.06 149.6Q580.86 150.2 582.48 151.22Q584.1 152.24 585.12 153.95Q586.14 155.66 586.14 158.42Q586.14 162.68 582.93 165.2Q579.72 167.72 574.26 167.72ZM601.74 167.72Q599.16 167.72 596.67 167.06Q594.18 166.4 592.05 165.17Q589.92 163.94 588.42 162.32L593.64 157.04Q595.08 158.6 597.06 159.47Q599.04 160.34 601.38 160.34Q603 160.34 603.87 159.86Q604.74 159.38 604.74 158.54Q604.74 157.46 603.69 156.89Q602.64 156.32 601.02 155.87Q599.4 155.42 597.6 154.88Q595.8 154.34 594.18 153.38Q592.56 152.42 591.54 150.71Q590.52 149 590.52 146.36Q590.52 143.54 591.96 141.47Q593.4 139.4 596.04 138.2Q598.68 137 602.22 137Q605.94 137 609.09 138.29Q612.24 139.58 614.22 142.1L609 147.38Q607.62 145.76 605.91 145.1Q604.2 144.44 602.58 144.44Q601.02 144.44 600.24 144.89Q599.46 145.34 599.46 146.18Q599.46 147.08 600.48 147.62Q601.5 148.16 603.12 148.58Q604.74 149 606.54 149.6Q608.34 150.2 609.96 151.22Q611.58 152.24 612.6 153.95Q613.62 155.66 613.62 158.42Q613.62 162.68 610.41 165.2Q607.2 167.72 601.74 167.72ZM618.6 167L618.6 137.84L627.78 137.84L627.78 167ZM623.22 133.82Q621.06 133.82 619.65 132.35Q618.24 130.88 618.24 128.78Q618.24 126.62 619.65 125.18Q621.06 123.74 623.22 123.74Q625.38 123.74 626.76 125.18Q628.14 126.62 628.14 128.78Q628.14 130.88 626.76 132.35Q625.38 133.82 623.22 133.82ZM643.44 167L631.08 137.84L640.98 137.84L647.22 155.96L653.46 137.84L663.18 137.84L650.82 167ZM680.1 167.66Q675.36 167.66 671.67 165.71Q667.98 163.76 665.88 160.28Q663.78 156.8 663.78 152.42Q663.78 148.04 665.85 144.59Q667.92 141.14 671.46 139.16Q675 137.18 679.44 137.18Q683.76 137.18 687.06 139.04Q690.36 140.9 692.25 144.2Q694.14 147.5 694.14 151.76Q694.14 152.54 694.05 153.41Q693.96 154.28 693.72 155.42L672.84 155.48Q673.02 156.2 673.32 156.8Q674.28 158.6 675.99 159.59Q677.7 160.58 680.04 160.58Q682.2 160.58 683.94 159.83Q685.68 159.08 687 157.58L692.04 162.62Q689.88 165.14 686.82 166.4Q683.76 167.66 680.1 167.66ZM672.84 149.18L685.56 149.12Q685.38 148.28 685.08 147.62Q684.36 145.94 682.95 145.07Q681.54 144.2 679.5 144.2Q677.34 144.2 675.75 145.19Q674.16 146.18 673.26 147.98Q673.02 148.58 672.84 149.18ZM704.34 167.66Q702 167.66 700.44 166.04Q698.88 164.42 698.88 162.14Q698.88 159.74 700.44 158.15Q702 156.56 704.34 156.56Q706.74 156.56 708.27 158.15Q709.8 159.74 709.8 162.14Q709.8 164.42 708.27 166.04Q706.74 167.66 704.34 167.66ZM729.96 167.66Q725.46 167.66 721.8 165.68Q718.14 163.7 716.04 160.22Q713.94 156.74 713.94 152.42Q713.94 148.04 716.07 144.59Q718.2 141.14 721.86 139.16Q725.52 137.18 730.08 137.18Q733.5 137.18 736.35 138.35Q739.2 139.52 741.42 141.86L735.54 147.74Q734.52 146.6 733.17 146.06Q731.82 145.52 730.08 145.52Q728.1 145.52 726.57 146.39Q725.04 147.26 724.17 148.79Q723.3 150.32 723.3 152.36Q723.3 154.4 724.17 155.96Q725.04 157.52 726.6 158.42Q728.16 159.32 730.08 159.32Q731.88 159.32 733.29 158.69Q734.7 158.06 735.72 156.92L741.54 162.8Q739.26 165.2 736.38 166.43Q733.5 167.66 729.96 167.66ZM758.94 167.66Q754.44 167.66 750.81 165.65Q747.18 163.64 745.08 160.16Q742.98 156.68 742.98 152.36Q742.98 148.04 745.08 144.62Q747.18 141.2 750.78 139.19Q754.38 137.18 758.94 137.18Q763.5 137.18 767.1 139.16Q770.7 141.14 772.8 144.59Q774.9 148.04 774.9 152.36Q774.9 156.68 772.8 160.16Q770.7 163.64 767.1 165.65Q763.5 167.66 758.94 167.66ZM758.94 159.32Q760.92 159.32 762.42 158.45Q763.92 157.58 764.73 155.99Q765.54 154.4 765.54 152.36Q765.54 150.32 764.7 148.79Q763.86 147.26 762.39 146.39Q760.92 145.52 758.94 145.52Q757.02 145.52 755.52 146.39Q754.02 147.26 753.18 148.82Q752.34 150.38 752.34 152.42Q752.34 154.4 753.18 155.99Q754.02 157.58 755.52 158.45Q757.02 159.32 758.94 159.32ZM779.46 167L779.46 137.84L788.64 137.84L788.64 140Q789.54 139.22 790.68 138.62Q793.26 137.24 796.5 137.24Q799.56 137.24 801.96 138.62Q803.76 139.64 805.02 141.2Q806.34 139.7 808.14 138.68Q810.9 137.24 814.32 137.24Q817.68 137.24 820.29 138.65Q822.9 140.06 824.43 142.67Q825.96 145.28 825.96 148.94L825.96 167L816.78 167L816.78 149.96Q816.78 147.74 815.43 146.51Q814.08 145.28 812.1 145.28Q810.72 145.28 809.64 145.85Q808.56 146.42 807.93 147.44Q807.3 148.46 807.3 149.96L807.3 167L798.12 167L798.12 149.96Q798.12 147.74 796.77 146.51Q795.42 145.28 793.44 145.28Q792.06 145.28 790.98 145.85Q789.9 146.42 789.27 147.44Q788.64 148.46 788.64 149.96L788.64 167Z" />
+      <g font-family="Outfit" font-weight="900" style="fill: var(--letters)">
+        <text x="602.2" y="384" font-size="103.85" text-anchor="middle" style="fill: var(--accent)">Warning:</text>
+        <text x="165.2" y="514" font-size="103.85">Use</text>
+        <text x="600" y="623" font-size="71.5" text-anchor="middle">for massive requests only</text>
+      </g>
+      <use href="#lockup" x="378" y="440.06" width="652.1" height="73.94" style="fill: var(--letters)" />
     </g>
 
     <!-- The mockups' shirt: a flat Comfort Colors 1717, size L (22 in across the chest, 29 in long), in inches, centred
@@ -1315,6 +1418,29 @@ html[data-only] .proof.pajamas, html[data-only] .proof.brochure, html[data-only]
   </section>
 </main>
 
+<main class="proof tees slogans">
+  <header class="proof-head">
+    <h1>Massive merch</h1>
+    <p class="legend">1:9<span class="cut">Print area, 12 × 16 in</span></p>
+  </header>
+
+  <section class="row">
+    <p class="row-label"><b>T-shirt · Massive by Default</b> · Printful, Comfort Colors 1717, Black · DTG · front and back</p>
+    <div class="cells">
+      <figure class="cell"><div class="art tee black" data-file="tee-default-front-black" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-default-front" /></svg></div><figcaption>Front</figcaption></figure>
+      <figure class="cell"><div class="art tee black" data-file="tee-default-back-black" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-default-back" /></svg></div><figcaption>Back</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="row">
+    <p class="row-label"><b>T-shirt · Too Big to Rate Limit</b> · Printful, Comfort Colors 1717, Black · DTG · front and back</p>
+    <div class="cells">
+      <figure class="cell"><div class="art tee black" data-file="tee-ratelimit-front-black" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-ratelimit-front" /></svg></div><figcaption>Front</figcaption></figure>
+      <figure class="cell"><div class="art tee black" data-file="tee-ratelimit-back-black" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-ratelimit-back" /></svg></div><figcaption>Back</figcaption></figure>
+    </div>
+  </section>
+</main>
+
 <main class="proof bags">
   <header class="proof-head">
     <h1>Massive merch</h1>
@@ -1423,6 +1549,11 @@ html[data-only] .proof.pajamas, html[data-only] .proof.brochure, html[data-only]
   <div class="tee-mockup white" data-mockup="tee-front-white"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee white"><img class="tee-front" src="tees/halftone-white.svg" alt="" /></div></div>
   <div class="tee-mockup back white" data-mockup="tee-back-mountain-white"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt-back" /></svg><div class="tee white"><svg viewBox="0 0 1200 1600"><use href="#tee-back-mountain" x="600" y="100" /></svg></div></div>
   <div class="tee-mockup back white" data-mockup="tee-back-404-white"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt-back" /></svg><div class="tee white"><svg viewBox="0 0 1200 1600"><use href="#tee-back-404" x="600" y="100" /></svg></div></div>
+  <!-- The slogan tees: the front alone, then each back beside the front -->
+  <div class="tee-mockup black" data-mockup="tee-default-front-black"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee black"><svg viewBox="0 0 1200 1600"><use href="#tee-default-front" /></svg></div></div>
+  <div class="tee-pair" data-mockup="tee-default-back-black"><div class="tee-mockup black"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee black"><svg viewBox="0 0 1200 1600"><use href="#tee-default-front" /></svg></div></div><div class="tee-mockup back black"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt-back" /></svg><div class="tee black"><svg viewBox="0 0 1200 1600"><use href="#tee-default-back" /></svg></div></div></div>
+  <div class="tee-mockup black" data-mockup="tee-ratelimit-front-black"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee black"><svg viewBox="0 0 1200 1600"><use href="#tee-ratelimit-front" /></svg></div></div>
+  <div class="tee-pair" data-mockup="tee-ratelimit-back-black"><div class="tee-mockup black"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee black"><svg viewBox="0 0 1200 1600"><use href="#tee-ratelimit-front" /></svg></div></div><div class="tee-mockup back black"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt-back" /></svg><div class="tee black"><svg viewBox="0 0 1200 1600"><use href="#tee-ratelimit-back" /></svg></div></div></div>
   <!-- Each tote dark and white; the mug from both sides (the handle on the left shows the file's left copy); the
        bottle from the front and turned a little, so the sticker runs round its side -->
   <div class="item-mockup totes" data-mockup="tote">
@@ -2037,6 +2168,34 @@ html[data-only] .proof.pajamas, html[data-only] .proof.brochure, html[data-only]
         }
       }
       clip.querySelector("path").setAttribute("d", d);
+    }
+  })();
+
+  // The slogan tees' fading mountains: each path[data-fade] (pitch, the radius at the top, angle, the box x y width
+  // height, the smallest radius that prints, the fade's curve) gets a dot at every point of the same turned grid in
+  // the box, its radius falling from the top to nothing at the bottom: top · (1 − t^curve), t going 0 to 1 down the
+  // box. The dots at the top overlap, so the ridge reads solid. All drawn the same way round, so they add up.
+  (() => {
+    for (const path of document.querySelectorAll("path[data-fade]")) {
+      const [pitch, top, angle, x, y, w, h, min, curve] = path.dataset.fade.split(" ").map(Number);
+      const [cos, sin] = [Math.cos((angle * Math.PI) / 180), Math.sin((angle * Math.PI) / 180)];
+      const grid = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([px, py]) => [px * cos + py * sin, -px * sin + py * cos]);
+      const span = (k) => [Math.floor(Math.min(...grid.map((c) => c[k])) / pitch) - 1, Math.ceil(Math.max(...grid.map((c) => c[k])) / pitch) + 1];
+      const [[i0, i1], [j0, j1]] = [span(0), span(1)];
+      const f = (n) => Math.round(n * 1000) / 1000;
+      let d = "";
+      for (let i = i0; i <= i1; i++) {
+        for (let j = j0; j <= j1; j++) {
+          const [u, v] = [(i + 0.5) * pitch, (j + 0.5) * pitch];
+          const [cx, cy] = [u * cos - v * sin, u * sin + v * cos];
+          const t = (cy - y) / h;
+          if (cx < x - top || cx > x + w + top || t < 0 || t > 1) continue;
+          const r = f(top * (1 - Math.pow(t, curve)));
+          if (r < min) continue;
+          d += `M${f(cx + r)} ${f(cy)}a${r} ${r} 0 1 0 ${-2 * r} 0a${r} ${r} 0 1 0 ${2 * r} 0Z`;
+        }
+      }
+      path.setAttribute("d", d);
     }
   })();
 </script>

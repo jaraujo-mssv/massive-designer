@@ -92,6 +92,38 @@ const TEE_SIDES = [
   { id: "back-404", name: "Back · 404" },
 ];
 
+/**
+ * A slogan T-shirt (Black only, for now): its front and back, as merch.html names their files: tee-<slogan>-<side>-black.
+ * Its first mockup is the front; the back's shows it beside the front.
+ */
+function sloganTee(slogan: string, name: string, about: string): MerchProduct {
+  const file = (side: string) => `tee-${slogan}-${side}-black`;
+  const ground = "#1b1b1c";
+  return {
+    id: `tee-${slogan}`,
+    name: `T-shirt · ${name}`,
+    vendor: {
+      name: "Printful, Comfort Colors 1717",
+      url: "https://www.printful.com/custom/mens/t-shirts/unisex-garment-dyed-heavyweight-shirt-comfort-colors-1717",
+    },
+    specs: ["Black, S–4XL", "Front and back, 12 × 16 in (30.5 × 40.6 cm)", "PNG at 300 dpi, DTG"],
+    notes: `${about} The front print is included in the price; a back adds $5.95 a shirt.`,
+    steps: [
+      "On Printful, pick Black.",
+      "Upload the Front PNG to Front print, and the Back PNG to Back print.",
+      "Leave each file where it lands: it’s the whole print area, with the design already in place.",
+    ],
+    designs: [
+      { file: file("front"), name: "Front", ground },
+      { file: file("back"), name: "Back", ground },
+    ],
+    mockups: [
+      { id: file("front"), name: "Front", designs: [file("front")] },
+      { id: file("back"), name: "Back", designs: [file("front"), file("back")] },
+    ],
+  };
+}
+
 /** A tote's two files, as merch.html names them: <product>-<ground>. Dark is the ground printed; white, the bare fabric. */
 function totes(product: string, previewWidth: string): MerchDesign[] {
   return [
@@ -207,6 +239,16 @@ export const PRODUCTS: MerchProduct[] = [
       TEE_SIDES.map((side) => ({ id: `tee-${side.id}-${id}`, name: `${side.name} · ${name}`, designs: [`tee-${side.id}-${id}`] })),
     ),
   },
+  sloganTee(
+    "default",
+    "Massive by Default",
+    "The slogan on the front; on the back, the fading mountain over +195 countries, <600ms, 99.8% success and 100% ethical.",
+  ),
+  sloganTee(
+    "ratelimit",
+    "Too Big to Rate Limit",
+    "The slogan on the front, as wide as the print area; on the back, a pop-up titled joinmassive.com: “Warning: Use Massive for massive requests only”.",
+  ),
   {
     id: "tote",
     name: "Tote bag",

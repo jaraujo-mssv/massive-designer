@@ -1,15 +1,13 @@
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type RefObject } from "react";
 import { Check, Copy, PencilSimple } from "@phosphor-icons/react";
 import { Toaster, toast } from "sonner";
 import { SidebarColumn, SidebarLayout, sidebarHeadingClass, sidebarInputClass } from "@/shared/components/SidebarLayout";
 import { SITE_URL } from "@/tools/images/params";
-import { copyRich, copyText } from "./clipboard";
+import { copyPreview, selectPreview } from "./clipboard";
 import {
   EMPTY,
-  GMAIL_LIMIT,
   fieldErrors,
   signatureHtml,
-  signatureText,
   type FieldId,
   type Fields,
 } from "./signature";
@@ -37,12 +35,6 @@ function useFields() {
   }, [fields]);
   return [fields, setFields] as const;
 }
-
-/**
- * What gets copied links the logo from the live site. The dev server's preview links its own copy, so the
- * logo shows before it's deployed.
- */
-const PREVIEW_BASE = import.meta.env.DEV ? window.location.origin : SITE_URL;
 
 function TextField({
   id,
@@ -100,11 +92,14 @@ function CopyButton({
   label,
   onCopy,
   primary = false,
+  wide = primary,
   disabled = false,
 }: {
   label: string;
   onCopy: () => Promise<boolean>;
   primary?: boolean;
+  /** Full width; the default for a primary button. */
+  wide?: boolean;
   disabled?: boolean;
 }) {
   const [copied, setCopied] = useState(false);
@@ -120,8 +115,10 @@ function CopyButton({
       onClick={copy}
       disabled={disabled}
       className={`flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-opacity disabled:opacity-50 ${
+        wide ? "w-full" : ""
+      } ${
         primary
-          ? "w-full bg-brand text-white hover:opacity-90"
+          ? "bg-brand text-white hover:opacity-90"
           : "border border-border-subtle bg-surface-2 text-text-primary hover:border-brand hover:text-brand-light"
       }`}
     >
@@ -131,17 +128,31 @@ function CopyButton({
   );
 }
 
-/** The signature on a white message, in an iframe so the app's CSS can't change how it looks. */
-function Preview({ html }: { html: string }) {
+/**
+ * The signature on a white message, in an iframe so the app's CSS can't change how it looks. It's also what gets
+ * copied: a click selects all of it, ready for ⌘C, and its links don't open.
+ */
+function Preview({ html, frameRef }: { html: string; frameRef: RefObject<HTMLIFrameElement> }) {
   const [height, setHeight] = useState(150);
   const doc = `<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#ffffff}body{padding:28px 24px}</style></head><body>${html}</body></html>`;
   return (
     <iframe
+      ref={frameRef}
       title="Signature preview"
       srcDoc={doc}
       onLoad={(e) => {
-        const body = e.currentTarget.contentDocument?.body;
-        if (body) setHeight(body.scrollHeight);
+        const frame = e.currentTarget;
+        const inner = frame.contentDocument;
+        if (!inner) return;
+        setHeight(inner.body.scrollHeight);
+        inner.addEventListener("click", (event) => {
+          if ((event.target as Element | null)?.closest?.("a")) event.preventDefault();
+          // A plain click selects the whole signature; a dragged selection is left as it is. Checked once the
+          // click is over: a click on a selection clears it only after this event.
+          setTimeout(() => {
+            if (inner.getSelection()?.isCollapsed) selectPreview(frame);
+          });
+        });
       }}
       style={{ height }}
       className="block w-full rounded-xl border border-border-subtle bg-white"
@@ -150,8 +161,6 @@ function Preview({ html }: { html: string }) {
 }
 
 const sectionClass = "border-t border-border-subtle px-4 py-6 first:border-t-0 md:px-6 md:py-7";
-const preClass =
-  "max-h-80 overflow-auto rounded-lg border border-border-subtle bg-surface p-3 text-[13px] leading-relaxed text-text-primary";
 
 export default function App() {
   const [fields, setFields] = useFields();
@@ -159,10 +168,10 @@ export default function App() {
   const onChange = (id: FieldId, value: string) => setFields((f) => ({ ...f, [id]: value }));
 
   const errors = useMemo(() => fieldErrors(fields), [fields]);
+  // The logo is linked from the live site, in the preview too, since the preview is what gets copied.
   const html = useMemo(() => signatureHtml(fields, SITE_URL), [fields]);
-  const previewHtml = useMemo(() => signatureHtml(fields, PREVIEW_BASE), [fields]);
-  const text = useMemo(() => signatureText(fields), [fields]);
   const ready = fields.name.trim() !== "";
+  const frameRef = useRef<HTMLIFrameElement>(null);
 
   const copied = (ok: boolean, what: string, then: string) => {
     if (ok) toast.success(`${what} copied`, { description: then });
@@ -170,9 +179,11 @@ export default function App() {
     return ok;
   };
   const copySignature = async () =>
-    copied(await copyRich(html, text), "Signature", "Paste it into Gmail: Settings → General → Signature.");
-  const copyHtml = async () => copied(await copyText(html), "HTML", "Paste it where a mail app asks for code.");
-  const copyPlain = async () => copied(await copyText(text), "Text", "Paste it into the Gmail app's signature setting.");
+    copied(
+      frameRef.current ? copyPreview(frameRef.current) : false,
+      "Signature",
+      "Paste it into Gmail: Settings → General → Signature.",
+    );
 
   const field = { fields, onChange, errors };
   const sections = (
@@ -230,12 +241,11 @@ export default function App() {
         <div className="mx-auto w-full max-w-3xl">
           <section className={sectionClass}>
             <h2 className="text-lg md:text-xl">Preview</h2>
-            <p className="mt-1 text-sm text-text-dim">
-              As it shows under an email. Mail apps can't load web fonts, so it's in Outfit only where Outfit is
-              installed, and in Helvetica or Arial everywhere else.
-            </p>
             <div className="mt-4">
-              <Preview html={previewHtml} />
+              <Preview html={html} frameRef={frameRef} />
+            </div>
+            <div className="mt-3 flex justify-end">
+              <CopyButton label="Copy signature" onCopy={copySignature} primary wide={false} disabled={!ready} />
             </div>
           </section>
 
@@ -244,7 +254,7 @@ export default function App() {
             <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-text-mid marker:text-text-dim">
               <li>
                 <div className="flex flex-wrap items-center gap-3">
-                  <span>Copy the signature.</span>
+                  <span>Copy the signature: click the preview to select it and press ⌘C (Ctrl+C on Windows), or</span>
                   <CopyButton label="Copy signature" onCopy={copySignature} disabled={!ready} />
                 </div>
               </li>
@@ -272,44 +282,8 @@ export default function App() {
             </ol>
             <p className="mt-4 text-sm leading-relaxed text-text-dim">
               <strong className="font-semibold text-text-mid">Apple Mail, Outlook and others:</strong> paste the copied
-              signature into their signature setting the same way. For a tool that asks for code, use the HTML below.
+              signature into their signature setting the same way.
             </p>
-          </section>
-
-          <section className={sectionClass}>
-            <h2 className="text-lg md:text-xl">On your phone</h2>
-            <p className="mt-1 text-sm leading-relaxed text-text-dim">
-              The Gmail app has its own signature, in plain text only: Settings, your account, then{" "}
-              <strong className="font-semibold text-text-mid">Signature settings</strong> on iPhone or{" "}
-              <strong className="font-semibold text-text-mid">Mobile signature</strong> on Android. Paste this there.
-            </p>
-            {/* Text, not code: Outfit, not mono. */}
-            <div className={`${preClass} mt-4 whitespace-pre-wrap break-words`}>{text}</div>
-            <div className="mt-3 flex justify-end">
-              <CopyButton label="Copy text" onCopy={copyPlain} disabled={!ready} />
-            </div>
-          </section>
-
-          <section className={sectionClass}>
-            <h2 className="text-lg md:text-xl">HTML</h2>
-            <p className="mt-1 text-sm leading-relaxed text-text-dim">
-              The same signature as code, for tools that take HTML. Gmail doesn't: paste the copied signature there
-              instead. The logo is linked from{" "}
-              <a href={SITE_URL} className="text-brand-light hover:underline" target="_blank" rel="noreferrer">
-                {SITE_URL.replace(/^https:\/\//, "")}
-              </a>
-              .
-            </p>
-            <pre className={`${preClass} mt-4`}>
-              <code className="font-mono">{html}</code>
-            </pre>
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-              <span className={`text-xs ${html.length > GMAIL_LIMIT ? "text-brand-light" : "text-text-dim"}`}>
-                {html.length.toLocaleString("en-US")} of the {GMAIL_LIMIT.toLocaleString("en-US")} characters Gmail
-                allows
-              </span>
-              <CopyButton label="Copy HTML" onCopy={copyHtml} disabled={!ready} />
-            </div>
           </section>
         </div>
       </div>

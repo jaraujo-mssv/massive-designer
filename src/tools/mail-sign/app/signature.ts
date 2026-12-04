@@ -1,4 +1,4 @@
-// The email signature: the form's fields, the checks on them, and the HTML and plain text built from them.
+// The email signature: the form's fields, the checks on them, and the HTML built from them.
 // The HTML is for mail apps, not browsers: tables and inline styles only, no <style>, classes, SVG or web
 // fonts, and the one image (the logo PNG) linked by an absolute URL.
 
@@ -38,9 +38,6 @@ export const WEBSITE = { href: "https://joinmassive.com", label: "joinmassive.co
 
 /** Made by scripts/mail-sign/logo.mjs at 3× this size; keep the two in step. */
 export const LOGO = { path: "/email-signature/massive-logo.png", width: 132, height: 45 };
-
-/** Gmail refuses a signature longer than this many characters. */
-export const GMAIL_LIMIT = 10_000;
 
 // The light register (brand/BRAND.md), as solid colours: mail apps handle alpha badly.
 const INK = "#171615";
@@ -231,18 +228,3 @@ export function signatureHtml(fields: Fields, assetBase: string): string {
   ].join("\n");
 }
 
-/** The signature as plain text, for the Gmail phone apps (their signature setting takes text only). */
-export function signatureText(fields: Fields): string {
-  const name = fields.name.trim() || "Your name";
-  const pronouns = fields.pronouns.trim();
-  const title = fields.title.trim();
-  const lines = [
-    pronouns ? `${name} (${pronouns})` : name,
-    title ? `${title}, Massive` : "Massive",
-    fields.phone.trim(),
-    fields.email.trim(),
-    WEBSITE.label,
-    ...signatureLinks(fields).map((l) => `${l.label}: ${l.href}`),
-  ];
-  return lines.filter(Boolean).join("\n");
-}

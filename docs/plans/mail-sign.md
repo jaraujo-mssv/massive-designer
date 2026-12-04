@@ -4,7 +4,7 @@
 
 ## What it's for
 
-It makes a Massive email signature for Gmail, in the light register: the ink wordmark on the left, a thin rule, then name, pronouns, title, phone, email, `joinmassive.com` and the person's links. You fill in a form, check the preview, copy, and paste into Gmail. The steps are on the page.
+It makes a Massive email signature for Gmail, in the light register: the ink wordmark on the left, a thin rule, then name, pronouns, title, phone, email, `joinmassive.com` and the person's links. You fill in a form, copy the preview, and paste it into Gmail. The steps are on the page.
 
 ## Using it
 
@@ -15,12 +15,14 @@ It makes a Massive email signature for Gmail, in the light register: the ink wor
      - LinkedIn and X take a handle (`@jose`, `in/jose`) or a link. **Left empty, they link Massive's pages**, from the joinmassive.com footer (`COMPANY_LINKS` in `signature.ts`).
      - GitHub and the booking link ("Book a meeting") are left out when empty.
    - A field that doesn't parse gets a hint under it and is left out of the signature.
-2. **Preview:** the exact HTML in an iframe on white, so the app's CSS doesn't touch it.
-3. **Copy signature** is the main action, in the sidebar footer and the phone's bottom bar.
-   - It copies **rich text** (`text/html` and `text/plain` through `ClipboardItem`, falling back to a copy event).
-   - Gmail's signature box takes pasted rich text, not code.
-4. **On your phone:** the Gmail apps have their own plain-text signature. The page shows that text, with Copy text.
-5. **HTML:** the same signature as code, for tools that take HTML, with its length against Gmail's 10,000-character limit.
+2. **Preview:** the exact HTML in an iframe on white, so the app's CSS doesn't touch it. It's also what gets copied.
+   - Gmail's signature box takes pasted rich text, not code, and what pastes best is the browser's own copy of a
+     selection (an earlier `ClipboardItem` copy of the HTML pasted worse).
+   - A click in the preview selects the whole signature, ready for ⌘C; a dragged selection is left alone. Its links
+     don't open.
+3. **Copy signature** is the main action, in the sidebar footer, under the preview and in the phone's bottom bar. It does what a person
+   would: selects the preview and runs the browser's copy on it. The selection stays, so ⌘C still works if that
+   copy is blocked.
 
 ## The HTML
 
@@ -32,9 +34,9 @@ It makes a Massive email signature for Gmail, in the light register: the ink wor
   - Made by `node scripts/mail-sign/logo.mjs` from `public/logo-positive.svg` with sharp, at 3× its 132 × 45 display size.
   - It sits on a white tile with rounded corners. On a white message the tile doesn't show; in a dark-mode mail app it keeps the ink wordmark readable.
   - Keep `LOGO` in `signature.ts` and `DISPLAY` in the script in step.
-- **Where the logo is linked from:**
-  - Copied HTML always links it from `SITE_URL` (`src/tools/images/params.ts`), the live Railway site.
-  - The dev server's preview links the local copy, so a new logo shows before it's deployed.
+- **Where the logo is linked from:** always `SITE_URL` (`src/tools/images/params.ts`), the live Railway site,
+  in the preview too, since the preview is what gets copied. A new logo shows in the preview only once it's
+  deployed.
 - **Everything typed is HTML-escaped.** Links must be `http(s)`; LinkedIn, X and GitHub links must be on those sites.
 
 ## Risk
@@ -45,9 +47,9 @@ Every pasted signature loads its logo from the Railway domain. If the site moves
 
 ```
 src/tools/mail-sign/app/
-  App.tsx        form, preview, copy buttons, Gmail steps, phone text, HTML
-  signature.ts   Fields, COMPANY_LINKS, checks, signatureHtml, signatureText
-  clipboard.ts   copyRich (HTML + text), copyText
+  App.tsx        form, preview, copy buttons, Gmail steps
+  signature.ts   Fields, COMPANY_LINKS, checks, signatureHtml
+  clipboard.ts   selectPreview, copyPreview (the browser's copy of the preview)
 scripts/mail-sign/logo.mjs           makes the logo PNG
 public/email-signature/massive-logo.png
 ```

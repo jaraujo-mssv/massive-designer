@@ -85,6 +85,13 @@ const SHIRTS = {
     flats: ["tank-gains-back"],
     person: "The model is a muscular man in his thirties with short dark hair and toned arms, standing relaxed with his arms by his sides, in black athletic shorts.",
   },
+  "tank-itsmassive": {
+    garment: "tank top",
+    front: "tee-itsmassive-front",
+    back: "tee-itsmassive-back",
+    flats: ["tank-itsmassive-back"],
+    person: "The model is a woman in her late twenties with a short dark bob and athletic shoulders, standing relaxed with her arms by her sides, in grey athletic shorts.",
+  },
 };
 
 const die = (msg) => {

@@ -139,6 +139,31 @@ function sloganTee(slogan: string, name: string, about: string): MerchProduct {
   };
 }
 
+/** A slogan T-shirt's files on the tank top, in the same three colours, front and back */
+function sloganTank(slogan: string, name: string): MerchProduct {
+  return {
+    id: `tank-${slogan}`,
+    name: `Tank top · ${name}`,
+    vendor: {
+      name: "Printful, Comfort Colors 9360",
+      url: "https://www.printful.com/custom/mens/tank-tops/unisex-garment-dyed-tank-top-comfort-colors-9360",
+    },
+    specs: [
+      "Black, Terracotta or White, XS–3XL",
+      "Front and back, 14 × 16 in (35.6 × 40.6 cm) from L to 3XL",
+      "The T-shirt’s PNGs at 300 dpi, DTG",
+    ],
+    notes: `The ${name} T-shirt’s files, on the same brand’s garment-dyed tank top. Its print area is smaller below L (10.70 × 12.23 in at XS), so there the print comes out smaller. $18.43 a tank on Printful, one print included.`,
+    steps: [
+      "On Printful, pick the colour: Black, Terracotta or White.",
+      "Upload that colour’s Front PNG to Front print, and its Back PNG to Back print.",
+      "Centre each file across the print area, its top at the area’s top: it’s the T-shirt’s 12 × 16 in, narrower than the tank’s 14 × 16.",
+    ],
+    designs: sloganDesigns(slogan),
+    mockups: sloganMockups("tank", slogan),
+  };
+}
+
 /** A tote's two files, as merch.html names them: <product>-<ground>. Dark is the ground printed; white, the bare fabric. */
 function totes(product: string, previewWidth: string): MerchDesign[] {
   return [
@@ -180,7 +205,7 @@ export const PRODUCTS: MerchProduct[] = [
     ],
     table: {
       title: "Sizes",
-      caption: "The canvas is the file: the whole print area, at 300 dpi. The design is the artwork on it, centred across it, the backs over www.joinmassive.com.",
+      caption: "The canvas is the file: the whole print area, at 300 dpi. The design is the artwork on it, centred across it.",
       head: ["Print", "Canvas", "Design", "From top"],
       rows: [
         [
@@ -190,15 +215,15 @@ export const PRODUCTS: MerchProduct[] = [
           "1.2 in\n3.1 cm",
         ],
         [
-          "Back · Mountain\nThe mountain in the same halftone, over the address",
+          "Back · Mountain\nThe mountain in the same halftone",
           "12 × 16 in\n30.5 × 40.6 cm\n3600 × 4800 px",
-          "4.7 × 2.7 in\n12 × 6.8 cm",
+          "4.7 × 1.9 in\n12 × 4.8 cm",
           "1 in\n2.5 cm",
         ],
         [
-          "Back · 404\nExcuse not found over the mountain, then the address",
+          "Back · 404\n404 and Excuse not found over the mountain",
           "12 × 16 in\n30.5 × 40.6 cm\n3600 × 4800 px",
-          "4.7 × 3 in\n12 × 7.6 cm",
+          "4.7 × 2.2 in\n12 × 5.5 cm",
           "1 in\n2.5 cm",
         ],
       ],
@@ -224,7 +249,7 @@ export const PRODUCTS: MerchProduct[] = [
   sloganTee(
     "itsmassive",
     "It’s Massive",
-    "It’s Massive on the front, at the foot of the logo’s mountain, all in halftone; on the back, “Ask me what’s Massive” over joinmassive.com.",
+    "It’s Massive on the front, at the foot of the logo’s mountain, all in halftone; on the back, “Ask me what’s Massive”.",
   ),
   sloganTee(
     "default",
@@ -234,35 +259,15 @@ export const PRODUCTS: MerchProduct[] = [
   sloganTee(
     "ratelimit",
     "Too Big to Rate Limit",
-    "The slogan on the front, as wide as the print area; on the back, a pop-up titled joinmassive.com: “Warning: Use Massive for massive requests only”.",
+    "The slogan on the front, as wide as the print area; on the back, a pop-up: “Warning: Use Massive for massive requests only”.",
   ),
   sloganTee(
     "gains",
     "Massive Gains",
     "Massive Gains on a barbell over Heavy bandwidth only, on the front; on the back, the mountain over a training split: Scrape, Scale, Ship, Repeat, all ticked.",
   ),
-  {
-    id: "tank-gains",
-    name: "Tank top · Massive Gains",
-    vendor: {
-      name: "Printful, Comfort Colors 9360",
-      url: "https://www.printful.com/custom/mens/tank-tops/unisex-garment-dyed-tank-top-comfort-colors-9360",
-    },
-    specs: [
-      "Black, Terracotta or White, XS–3XL",
-      "Front and back, 14 × 16 in (35.6 × 40.6 cm) from L to 3XL",
-      "The T-shirt’s PNGs at 300 dpi, DTG",
-    ],
-    notes:
-      "The Massive Gains T-shirt’s files, on the same brand’s garment-dyed tank top. Its print area is smaller below L (10.70 × 12.23 in at XS), so there the print comes out smaller. $18.43 a tank on Printful, one print included.",
-    steps: [
-      "On Printful, pick the colour: Black, Terracotta or White.",
-      "Upload that colour’s Front PNG to Front print, and its Back PNG to Back print.",
-      "Centre each file across the print area, its top at the area’s top: it’s the T-shirt’s 12 × 16 in, narrower than the tank’s 14 × 16.",
-    ],
-    designs: sloganDesigns("gains"),
-    mockups: sloganMockups("tank", "gains"),
-  },
+  sloganTank("gains", "Massive Gains"),
+  sloganTank("itsmassive", "It’s Massive"),
   {
     id: "button",
     name: '1" button',

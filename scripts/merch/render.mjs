@@ -12,7 +12,7 @@ const repoRoot = resolve(__dirname, "..", "..");
 const outDir = resolve(repoRoot, "public", "merch-files");
 
 //   node scripts/merch/render.mjs [<name>]     (npm run merch -- card)
-// merch.html is the proof sheet. Each [data-file] in it is one design, also printed on its own at its own size.
+// Each [data-file] in merch.html is one design, printed on its own at its own size.
 // With a name, only the designs whose file starts with it are rendered, so the others' files stay as they are.
 const only = process.argv[2];
 await mkdir(resolve(outDir, "pdf"), { recursive: true });
@@ -42,9 +42,6 @@ async function pageAt(dpi) {
 const page = await pageAt(600);
 
 const noMargin = { top: 0, right: 0, bottom: 0, left: 0 };
-const proofPath = resolve(outDir, "massive-merch-proof.pdf");
-await page.pdf({ path: proofPath, format: "Letter", landscape: true, printBackground: true, margin: noMargin });
-console.log(`  ✓ proof → ${proofPath}`);
 
 const files = (await page.$$eval(".art[data-file]", (els) => els.map((el) => [el.dataset.file, Number(el.dataset.dpi ?? 600)]))).filter(
   ([file]) => !only || file.startsWith(only),
@@ -157,4 +154,4 @@ for (const name of new Set(printFiles.map((p) => p.name))) {
 await browser.close();
 // The sidebar's previews (thumbs.mjs), for whatever PNG just changed
 console.log(`  ✓ ${await writeThumbs()} thumbnail(s)`);
-console.log(`\nDone. The proof and ${files.length} designs in ${outDir}`);
+console.log(`\nDone. ${files.length} designs in ${outDir}`);

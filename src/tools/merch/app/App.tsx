@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router";
 import { ArrowSquareOut, DownloadSimple, ListBullets } from "@phosphor-icons/react";
 import { SidebarLayout } from "@/shared/components/SidebarLayout";
 import { ImageButton } from "@/tools/content/app/components/Lightbox";
-import { PRODUCTS, PROOF_PDF, mockupThumbUrl, mockupUrl, pdfUrl, pngUrl, svgUrl, thumbUrl, type MerchDesign, type MerchProduct } from "./products";
+import { PRODUCTS, mockupThumbUrl, mockupUrl, pdfUrl, pngUrl, svgUrl, thumbUrl, type MerchDesign, type MerchProduct } from "./products";
 
 /** A round design's guides over its print file: the bleed dimmed, the face dashed, the safe line dotted. */
 function Guides({ guides }: { guides: NonNullable<MerchProduct["guides"]> }) {
@@ -500,14 +500,6 @@ export default function App() {
             promo cards, brochures and pajamas: the logo, the mountain,
             It’s Massive and the sleepy mountains. Each one is sized to its vendor’s template, ready to upload.
           </p>
-          <a
-            href={PROOF_PDF}
-            download="massive-merch-proof.pdf"
-            className="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
-          >
-            <DownloadSimple size={16} weight="bold" />
-            Proof sheet (PDF)
-          </a>
         </header>
         {PRODUCTS.map((product) => (
           <ProductSection key={product.id} product={product} />

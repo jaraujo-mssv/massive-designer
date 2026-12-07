@@ -68,7 +68,7 @@ bleed). A new composition goes in `compositions.mjs`; `scripts/banners/_assets/`
 
 ## Merch
 
-`scripts/merch/merch.html` is the artwork and the print proof (Letter landscape, actual size, with guides). Its header
+`scripts/merch/merch.html` is the artwork, laid out on Letter landscape pages at actual size, with guides. Its header
 comment has each vendor's spec: the 1" button, the 1" printed pin, the 1.25" soft-enamel pin and the 10 × 5 cm
 stickers (`stickers/*.svg`). The T-shirt is Printful's Comfort Colors 1717 in Black, Terracotta or White: a 12 × 16 in
 file for the front (the halftone sticker without its backing, `tees/*.svg`) and the back, each the whole print area
@@ -80,9 +80,7 @@ down below the front; the mug and bottle files wrap round, and their mockups ben
 `.cyl` script at the end of the page). The bucket hat (embroidered or printed) and the hip pack come from Rush Order Tees,
 who place the art themselves: each file is the logo or It's Massive (`#flat-tagline`) alone, 3.5 in wide, on a transparent
 ground, the mountain one orange (#F38165) and the letters white, as thread and screen ink can't do the gradient; It's
-Massive's gap round its letters is the fabric's own black. The Prague Crawl wooden glass (Etsy) is laser engraved in one colour:
-its files are black art on a transparent ground, from the event's wordmark flattened to one colour and NodeMaven's
-logo, both in `scripts/merch/glass/`, and its mockups wrap the engraving round the glass. The pajamas are made on Printful too: two 1 × 1 m seamless prints (the logo's mountain, and
+Massive's gap round its letters is the fabric's own black. The pajamas are made on Printful too: two 1 × 1 m seamless prints (the logo's mountain, and
 the sleepy mountains in `pajamas/sleepy/`), each on the dark ground (White trim) and on white (Black trim), laid out
 on a lattice by the script at the end of the page, with front flats of Printful's seven garments. That script also
 makes their proof pages. A design's `data-dpi` sets its PNG's resolution (the prints are 150 dpi). Read the page

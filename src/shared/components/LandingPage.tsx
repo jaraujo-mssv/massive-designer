@@ -20,8 +20,8 @@ import { copyPng, svgToPng } from './home/png'
 import { ToolGrid } from './home/ToolGrid'
 
 /**
- * The home page: Massive's brand kit, for anything made outside this site (Canva, Slides, Figma,
- * Docs), and the tools underneath. The values come from home/kit.ts, which follows brand/BRAND.md.
+ * The home page: the tools first, then Massive's brand kit, for anything made outside this site
+ * (Canva, Slides, Figma, Docs). The values come from home/kit.ts, which follows brand/BRAND.md.
  */
 
 const button =
@@ -34,7 +34,6 @@ const SECTIONS = [
   { id: 'type', label: 'Type' },
   { id: 'background', label: 'Background' },
   { id: 'sizes', label: 'Sizes' },
-  { id: 'tools', label: 'Tools' },
 ]
 
 async function copyText(text: string, what = text) {
@@ -245,6 +244,10 @@ export function LandingPage() {
   return (
     <main className="mx-auto max-w-6xl space-y-12 px-4 py-8 md:px-6 md:py-12">
       <Toaster position="top-center" richColors />
+      <Section id="tools" title="Tools" intro="Make it here: each tool keeps to the brand for you.">
+        <ToolGrid />
+      </Section>
+
       <header className="max-w-3xl">
         <h1 className="text-3xl font-black tracking-[-0.03em] text-text-primary md:text-4xl">Massive brand kit</h1>
         <p className="mt-2 text-text-mid">
@@ -304,10 +307,6 @@ export function LandingPage() {
           <Sizes />
         </Section>
       </div>
-
-      <Section id="tools" title="Make it here" intro="The tools on this site, which keep all of this for you.">
-        <ToolGrid />
-      </Section>
     </main>
   )
 }

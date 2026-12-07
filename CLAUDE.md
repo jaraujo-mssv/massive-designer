@@ -125,7 +125,7 @@ npm start            # the whole site with every API, as Railway runs it (PORT, 
 
 | Tool | Route | Code | Status |
 |---|---|---|---|
-| Home: the brand kit | `/` | `src/shared/components/LandingPage.tsx`, its data in `home/kit.ts` (logos, colours, type, sizes by channel), then the tools. Any unknown path gets `NotFound.tsx`, with a "Did you mean" for a mistyped tool | Live |
+| Home: the tools and the brand kit | `/` | `src/shared/components/LandingPage.tsx`: the tools first (`home/ToolGrid.tsx`), then the brand kit, its data in `home/kit.ts` (logos, colours, type, sizes by channel). Any unknown path gets `NotFound.tsx`, with a "Did you mean" for a mistyped tool | Live |
 | Market Map | `/market-map` | `src/tools/market-map/` (+ `market-map-legacy/`) | Live |
 | Top List | `/top-list` (`/bento-map` redirects here) | `src/tools/top-list/` (+ `top-list-legacy/`) | Live |
 | Images | `/images` | `src/tools/images/`, `public/image-projects/` | Live |

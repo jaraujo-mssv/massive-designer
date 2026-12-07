@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import { visibleTools } from '@/shared/components/Header'
 
-/** The tools as cards, from the nav's own list: the home page's last section, and the 404's way on. */
+/** The tools as cards, from the nav's own list: the home page's first section, and the 404's way on. */
 export function ToolGrid() {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">

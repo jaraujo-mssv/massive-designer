@@ -496,6 +496,7 @@ Finished designs, which can also be re-rendered with changes. Each link lists th
 - Long key, tiny key (`content-long-key`, 1080×1440): https://massive-designer.up.railway.app/api/images?id=content-long-key
 - Love Letter, May 2000 (`content-love-letter-2000`, 1080×1350): https://massive-designer.up.railway.app/api/images?id=content-love-letter-2000
 - Massive avatar (`avatar-massive`, 400×400): https://massive-designer.up.railway.app/api/images?id=avatar-massive
+- Merch: the T-shirts, worn (`merch-tees-worn`, 1200×630): https://massive-designer.up.railway.app/api/images?id=merch-tees-worn
 - Most alerts didn’t need a closer look (`content-soc-alerts`, 1080×1350): https://massive-designer.up.railway.app/api/images?id=content-soc-alerts
 - No brand loyalty: AI coding tools (`content-coding-tools-switch`, 1080×1350): https://massive-designer.up.railway.app/api/images?id=content-coding-tools-switch
 - One repo that connects to all my other repos (`content-hub-repo`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-hub-repo

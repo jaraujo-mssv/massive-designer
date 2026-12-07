@@ -8752,6 +8752,73 @@
       "thumb": "/image-projects/jason-15k-very-nice/thumb.jpg"
     },
     {
+      "id": "merch-tees-worn",
+      "title": "Merch: the T-shirts, worn",
+      "description": "Every T-shirt and the tank top, worn, in Black, Terracotta and White: the 21 photos from the Merch tab as a tilted wall, for a link preview or a thumbnail.",
+      "group": "massive",
+      "category": "team",
+      "template": null,
+      "series": "Merch",
+      "status": "draft",
+      "tags": [
+        "merch",
+        "t-shirt",
+        "collage",
+        "link-preview"
+      ],
+      "source": "merch-files/mockups",
+      "width": 1200,
+      "height": 630,
+      "scale": 1,
+      "format": "other",
+      "formats": null,
+      "updated": "2026-12-07T17:01:24.066Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "tilt",
+          "label": "Tilt",
+          "type": "range",
+          "min": -15,
+          "max": 15,
+          "step": 1,
+          "unit": "°",
+          "default": -6,
+          "hint": "How far the wall turns. A few degrees reads as a slight tilt."
+        },
+        {
+          "id": "size",
+          "label": "Photo size",
+          "type": "range",
+          "min": 140,
+          "max": 260,
+          "step": 10,
+          "unit": "px",
+          "default": 200,
+          "hint": "Each photo's width. Up to 200, all 21 show nearly whole; bigger pushes some off the edges."
+        },
+        {
+          "id": "gap",
+          "label": "Gap",
+          "type": "range",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "unit": "px",
+          "default": 10
+        },
+        {
+          "id": "logo",
+          "label": "Massive logo",
+          "type": "toggle",
+          "default": false,
+          "hint": "The wordmark in a dark pill, bottom left."
+        }
+      ],
+      "path": "/image-projects/merch-tees-worn/index.html",
+      "thumb": "/image-projects/merch-tees-worn/thumb.jpg"
+    },
+    {
       "id": "milestone-195-countries",
       "title": "195+ countries",
       "description": "The 195+ countries GIF as a still: one API reaching countries across a dotted world map, every arc drawn. Source: video-projects/gif-195-countries; https://www.joinmassive.com/ (\"Real-time web access via residential IPs in 195+ countries.\")",

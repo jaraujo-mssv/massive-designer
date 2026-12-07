@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1200, height=630" />
+    <title>Merch: the T-shirts, worn</title>
+    <link rel="stylesheet" href="../_brand/massive.css" />
+    <style>
+      #canvas {
+        width: 1200px;
+        height: 630px;
+        background: var(--m-bg, #0a0a0f);
+      }
+      /* The wall turns round the canvas's centre; each tile is placed from it (onFields) */
+      .wall {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 0;
+        height: 0;
+      }
+      .tile {
+        position: absolute;
+        display: block;
+        object-fit: cover;
+        border-radius: 6px;
+        background: #1a1920;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      }
+      .logo-pill {
+        position: absolute;
+        left: 32px;
+        bottom: 32px;
+        padding: 14px 20px;
+        border-radius: 999px;
+        background: rgba(10, 10, 15, 0.88);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      }
+      .logo-pill img {
+        display: block;
+        height: 26px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas">
+      <div class="wall" id="wall"></div>
+      <div class="logo-pill" data-field-show="logo"><img src="../_brand/logo-massive.svg" alt="Massive" /></div>
+    </div>
+    <script>
+      // The 21 photos of the shirts worn (npm run merch:mockups -- --only=worn), as assets/<shirt>-<colour>.webp
+      const SHIRTS = ["tee-mountain", "tee-404", "tee-default", "tee-ratelimit", "tee-gains", "tee-itsmassive", "tank-gains"];
+      const COLOURS = ["black", "orange", "white"];
+      // k is shirt k mod 7 in colour k mod 3: every pair once, as 7 and 3 share no factor
+      const PHOTOS = Array.from({ length: 21 }, (_, k) => ({ shirt: k % 7, colour: k % 3, src: `assets/${SHIRTS[k % 7]}-${COLOURS[k % 3]}.webp` }));
+      const W = 1200;
+      const H = 630;
+      const wall = document.getElementById("wall");
+      const tiles = [];
+
+      /** The first photo, from `order`, that differs in shirt and colour from the cells already filled round it */
+      function pick(order, near) {
+        const clash = (k) => near.some((n) => n.shirt === PHOTOS[k].shirt || n.colour === PHOTOS[k].colour);
+        return order.find((k) => !clash(k)) ?? order.find((k) => !near.some((n) => n === PHOTOS[k])) ?? order[0];
+      }
+
+      window.onFields = async ({ tilt = -6, size = 200, gap = 10 }) => {
+        const t = (tilt * Math.PI) / 180;
+        const cos = Math.cos(t);
+        const sin = Math.sin(t);
+        const w = size;
+        const h = Math.round((size * 2) / 3);
+        // Enough cells to cover the canvas once it's turned, and one more all round
+        const cols = Math.ceil((W * Math.abs(cos) + H * Math.abs(sin)) / (w + gap)) + 2;
+        const rows = Math.ceil((W * Math.abs(sin) + H * Math.abs(cos)) / (h + gap)) + 2;
+        const cells = [];
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const x = (c - (cols - 1) / 2) * (w + gap);
+            const y = (r - (rows - 1) / 2) * (h + gap);
+            // How much of it is on the canvas, out of 36 points
+            let seen = 0;
+            for (let i = 0; i < 6; i++) {
+              for (let j = 0; j < 6; j++) {
+                const sx = x + ((i + 0.5) / 6 - 0.5) * w;
+                const sy = y + ((j + 0.5) / 6 - 0.5) * h;
+                const X = W / 2 + sx * cos - sy * sin;
+                const Y = H / 2 + sx * sin + sy * cos;
+                if (X >= 0 && X <= W && Y >= 0 && Y <= H) seen++;
+              }
+            }
+            cells.push({ r, c, x, y, seen, dist: Math.hypot(x, y) });
+          }
+        }
+        // The 21 best-seen cells get one photo each; the cells round them, mostly off the canvas, repeat them
+        const best = new Set([...cells].sort((a, b) => b.seen - a.seen || a.dist - b.dist).slice(0, PHOTOS.length));
+        // The photos already in the eight cells round a cell
+        const near = (cell) =>
+          [-1, 0, 1]
+            .flatMap((dr) => [-1, 0, 1].map((dc) => [cell.r + dr, cell.c + dc]))
+            .filter(([r, c]) => r >= 0 && r < rows && c >= 0 && c < cols && (r !== cell.r || c !== cell.c))
+            .map(([r, c]) => cells[r * cols + c].photo)
+            .filter((k) => k !== undefined)
+            .map((k) => PHOTOS[k]);
+        let unused = PHOTOS.map((_, k) => k);
+        for (const cell of cells.filter((cell) => best.has(cell))) {
+          cell.photo = pick(unused, near(cell));
+          unused = unused.filter((k) => k !== cell.photo);
+        }
+        let turn = 0;
+        for (const cell of cells.filter((cell) => !best.has(cell))) {
+          cell.photo = pick(PHOTOS.map((_, k) => (k + turn) % PHOTOS.length), near(cell));
+          turn = cell.photo + 1;
+        }
+
+        wall.style.transform = `rotate(${tilt}deg)`;
+        cells.forEach((cell, n) => {
+          const tile = (tiles[n] ??= wall.appendChild(Object.assign(document.createElement("img"), { className: "tile", alt: "" })));
+          tile.style.cssText = `left:${cell.x - w / 2}px;top:${cell.y - h / 2}px;width:${w}px;height:${h}px`;
+          if (tile.getAttribute("src") !== PHOTOS[cell.photo].src) tile.src = PHOTOS[cell.photo].src;
+        });
+        for (const tile of tiles.splice(cells.length)) tile.remove();
+        await Promise.all(tiles.map((tile) => tile.decode().catch(() => {})));
+      };
+    </script>
+    <script src="../_lib/image-kit.js"></script>
+  </body>
+</html>

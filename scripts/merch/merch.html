@@ -30,14 +30,26 @@
     letters are ink. Two backs, each 12 cm wide, 1 in below the top of its area, over www.joinmassive.com: Mountain
     (the logo's mountain, level, in halftone) and 404 / EXCUSE NOT FOUND, set as the It's Massive design over the
     mountain in halftone, the gap round the letters cut out of it.
-  - Slogan T-shirts, Massive by Default and Too Big to Rate Limit: the same shirt, print areas and files, in Black
-    only for now. The front is the slogan in slanted Outfit Black, its first line white and its second coral (#f38165),
-    both in halftone, under the logo's mountain fading out downward. Massive by Default's back is the fading mountain
-    over four figures as headlines (+195 countries, <600ms, 99.8% success, 100% ethical, from the brief) and
-    joinmassive.com. Too Big to Rate Limit's front adds MASSIVE REQUESTS ONLY and is 11.8 in wide, as wide as the area
-    takes; its back is a coral pop-up whose title bar has a warning triangle, joinmassive.com as the window's title and a
-    close X, all cut out of it, over "Warning:" / "Use [the logo]" / "for massive requests only". The main text is
-    Outfit Black throughout. The back's mockup shows it beside the front.
+  - Slogan T-shirts, Massive by Default, Too Big to Rate Limit and Massive Gains: the same shirt, print areas and files,
+    in the same three colours. The front is the slogan in slanted Outfit Black, its first line white and its second
+    coral (#f38165), both in halftone, under the logo's mountain fading out downward. On Terracotta the white goes ink
+    and the coral and the mountain white, as coral wouldn't show on it; on White the white goes ink. Massive by
+    Default's back is the fading mountain over four figures as headlines (+195 countries, <600ms, 99.8% success, 100%
+    ethical, from the brief) and joinmassive.com. Too Big to Rate Limit's front adds MASSIVE REQUESTS ONLY and is
+    11.8 in wide, as wide as the area takes; its back is a coral pop-up whose title bar has a warning triangle,
+    joinmassive.com as the window's title and a close X, all cut out of it, over "Warning:" / "Use [the logo]" / "for
+    massive requests only". Massive Gains' front is MASSIVE, as wide as the barbell under it, over GAINS, GAINS the
+    grip of a barbell whose plates, as tall as its caps, lean with the letters and are lit from above in a dot fade
+    (lightest at the top, darkest at the bottom), over HEAVY BANDWIDTH ONLY; its back is the logo's mountain over TRAINING SPLIT and a checklist, Scrape,
+    Scale, Ship, Repeat, each ticked in a coral box. The main text is Outfit Black throughout. The back's
+    mockup shows it beside the front. Massive Gains also goes on a tank top, Printful's Comfort Colors 9360 in the same
+    three colours (Black #1b1b1c, Terracotta #ff9364, White), with the same files: its front and back areas are 14 × 16
+    in from L to 3XL (10.70 × 12.23 in at XS), so the 12 × 16 in files fit them. Its mockups (#tank-shirt) place the area
+    an inch lower than the tee's, as its neck is deeper.
+  - It's Massive T-shirt: the same shirt, print areas, files and colours. The front is the It's Massive design (IT'S,
+    smaller, over MASSIVE, slanted, 8.4 in wide, at the foot of the logo's mountain, 11 in wide), all in halftone as on
+    the slogan tees, the letters with holes and the mountain fading out downward, the gap round the letters cut out of
+    it; the back is ASK ME WHAT'S over MASSIVE, in coral, both 8.4 in wide, then joinmassive.com.
   - Tote bags: Printful's All-Over Print Tote (15.75 × 15.35 in) and All-Over Print Large Tote Bag w/ Pocket (tapered,
     19.7 in across the top, 13.8 at the bottom, 17.3 tall), polyester, Black handles. Each is cut and sewn from one
     printed strip, folded at its middle into the bag's bottom: the file is the whole strip (17 × 33 in and 21 × 37 in,
@@ -248,10 +260,15 @@ html .tee-mockup .tee {
 /* On the back, the print area starts 2 in below the neck */
 html .tee-mockup.back .tee { top: calc(50% - 12.5 * var(--s)); }
 
-/* The slogan tees (Massive by Default, Too Big to Rate Limit): their second colour is the merch coral, and each back's
-   mockup is the front and that back side by side, each shirt at --s */
+/* The slogan tees (Massive by Default, Too Big to Rate Limit, Massive Gains): their second colour is the merch coral,
+   white on Terracotta, where coral wouldn't show; each back's mockup is the front and that back side by side, each
+   shirt at --s */
 .tee, .tee-mockup { --accent: #f38165; }
-html:not([data-only]) .tees.slogans .cells { grid-template-columns: repeat(5, 1.8in); }
+.tee.orange, .tee-mockup.orange { --accent: #ffffff; }
+/* Massive Gains' plates are lit from above: the dots fade out downward in white ink, upward in ink */
+.tee, .tee-mockup { --lit-top: none; --lit-bottom: var(--letters); }
+.tee.black, .tee-mockup.black { --lit-top: var(--letters); --lit-bottom: none; }
+html:not([data-only]) .tees.slogans .cells { grid-template-columns: repeat(6, 1.45in); }
 .tee-pair {
   position: relative;
   display: flex;
@@ -265,6 +282,9 @@ html:not([data-only]) .tees.slogans .cells { grid-template-columns: repeat(5, 1.
   background-size: 60px 60px;
 }
 .tee-pair > .tee-mockup { --s: 15.5px; width: 600px; background: none; }
+/* Massive Gains on the tank top (#tank-shirt): the same print area an inch lower than on the tee, as its neck is deeper */
+html .tee-mockup.tank .tee { top: calc(50% - 8.5 * var(--s)); }
+html .tee-mockup.tank.back .tee { top: calc(50% - 11.5 * var(--s)); }
 
 /* Tote bags, mug and bottle: each file is the whole print area, --w × --h inches at --in to the inch (1:9 or 1:2 on the
    proof, actual size printed on its own, the mockup's --s in a mockup), with the white halftone sticker where it goes.
@@ -824,7 +844,7 @@ html[data-only] .proof.pajamas, html[data-only] .proof.brochure, html[data-only]
          dots once scaled (0.08 in holes every 0.12 in, so the shirt shows through), on a 15° screen: the rows rise to
          the right. No masks: Chromium writes a mask into the PDF as a raster that viewers misplace or drop, so the
          holes are a clip (data-dots: pitch, radius, angle and the box to fill, drawn as circles by the script at the
-         end) and the 404's gap round its letters is cut by tees/outline-404.mjs. The mountains take --mountain, the
+         end) and the 404's gap round its letters is cut by tees/outline-letters.mjs. The mountains take --mountain, the
          letters and the address --letters. -->
     <!-- Mountain: the logo's mountain, level, drawn 360 wide (× 1.31233), over the address. -->
     <clipPath id="tee-back-dots" data-dots="9.144 3.048 -15 -200 -10 400 170"><path clip-rule="evenodd" /></clipPath>
@@ -839,7 +859,7 @@ html[data-only] .proof.pajamas, html[data-only] .proof.brochure, html[data-only]
     </g>
     <!-- 404: 404 / EXCUSE NOT FOUND, set as the It's Massive design (Outfit Black, slanted with a skew from each
          line's baseline, over the mountain), drawn 980 wide (× 0.48193), the top at the mountain's peak, over the
-         address. The letters and the mountain are paths from tees/outline-404.mjs: the letters outlined, and the
+         address. The letters and the mountain are paths from tees/outline-letters.mjs: the letters outlined, and the
          mountain (in the icon's units, for the logo gradient) less a 0.12 in gap round them, so the shirt shows. -->
     <clipPath id="tee-back-404-dots" data-dots="24.9 8.3 -15 -470 -20 940 400"><path clip-rule="evenodd" /></clipPath>
     <g id="tee-back-404">
@@ -933,6 +953,95 @@ html[data-only] .proof.pajamas, html[data-only] .proof.brochure, html[data-only]
       <use href="#lockup" x="378" y="440.06" width="652.1" height="73.94" style="fill: var(--letters)" />
     </g>
 
+    <!-- Massive Gains, front: MASSIVE (234, white), as wide as the barbell under it (10.4 in, end to end), over GAINS
+         (205, coral), both in halftone. GAINS is the grip of a barbell drawn from its baseline, so it leans with the
+         letters: each side a bar 0.15 in thick and a collar, in white and in halftone, then two plates as tall as GAINS'
+         caps (1.44 in), a smaller one and the bar's end. The plates are lit from above: a dot fade (path[data-fade],
+         0.09 in apart) clipped to their outline, drawn upright so the dots stay round. In white ink (Black) the dots
+         fade out downward, so the top is lightest; in ink (Terracotta, White) they fade out upward, so the bottom is
+         darkest. The logo's mountain, 6.4 in wide from 1 in down, fades out a gap above MASSIVE's caps (its base sits a
+         quarter into them). Then HEAVY BANDWIDTH ONLY, Outfit Bold tracked 0.2 em and upright. The ink is about
+         10.4 × 6.4 in. -->
+    <clipPath id="tee-gains-front-dots" data-dots="9 2.6 -15 30 300 1140 380"><path clip-rule="evenodd" /></clipPath>
+    <!-- One side of the bar, from GAINS' centre, its baseline at 0: the bar, the collar, the bar's end -->
+    <g id="tee-gains-bar">
+      <rect x="326" y="-79.25" width="36" height="15" />
+      <rect x="360" y="-95.25" width="16" height="47" rx="4" />
+      <rect x="495" y="-81.25" width="22" height="19" rx="4" />
+    </g>
+    <!-- The plates, both sides, leaning with GAINS -->
+    <clipPath id="tee-gains-plates"><path transform="translate(585 656.5) skewX(-12)" d="M391 -143.5H409A10 10 0 0 1 419 -133.5V-10A10 10 0 0 1 409 0H391A10 10 0 0 1 381 -10V-133.5A10 10 0 0 1 391 -143.5ZM434 -143.5H452A10 10 0 0 1 462 -133.5V-10A10 10 0 0 1 452 0H434A10 10 0 0 1 424 -10V-133.5A10 10 0 0 1 434 -143.5ZM476 -121.75H488A9 9 0 0 1 497 -112.75V-30.75A9 9 0 0 1 488 -21.75H476A9 9 0 0 1 467 -30.75V-112.75A9 9 0 0 1 476 -121.75ZM-409 -143.5H-391A10 10 0 0 1 -381 -133.5V-10A10 10 0 0 1 -391 0H-409A10 10 0 0 1 -419 -10V-133.5A10 10 0 0 1 -409 -143.5ZM-452 -143.5H-434A10 10 0 0 1 -424 -133.5V-10A10 10 0 0 1 -434 0H-452A10 10 0 0 1 -462 -10V-133.5A10 10 0 0 1 -452 -143.5ZM-488 -121.75H-476A9 9 0 0 1 -467 -112.75V-30.75A9 9 0 0 1 -476 -21.75H-488A9 9 0 0 1 -497 -30.75V-112.75A9 9 0 0 1 -488 -121.75Z" /></clipPath>
+    <g id="tee-gains-front">
+      <g transform="translate(315 74.89) scale(2.2585)">
+        <g clip-path="url(#tee-mountain-clip)"><path data-fade="4.428 2.657 -15 0 11.12 283.38 89.2 0.487 1.5" style="fill: var(--mountain, url(#massive-grad))" /></g>
+      </g>
+      <g clip-path="url(#tee-gains-front-dots)" font-family="Outfit" font-weight="900" text-anchor="middle">
+        <text transform="translate(578.2 483) skewX(-12)" font-size="234" letter-spacing="-4.68" style="fill: var(--letters)">MASSIVE</text>
+        <g transform="translate(585 656.5) skewX(-12)">
+          <text font-size="205" letter-spacing="-4.1" style="fill: var(--accent)">GAINS</text>
+          <use href="#tee-gains-bar" style="fill: var(--letters)" />
+          <use href="#tee-gains-bar" transform="scale(-1 1)" style="fill: var(--letters)" />
+        </g>
+      </g>
+      <!-- Each fade's box runs a row past the plates at its solid end, so that edge is solid, and 0.41 in past them at
+           its light end, so the dots there are still a third as wide and the plates keep their shape -->
+      <g clip-path="url(#tee-gains-plates)">
+        <path data-fade="9 6.4 -15 40 504 1120 194 1.1 1.5" style="fill: var(--lit-top)" />
+        <path data-fade="9 6.4 -15 40 471.5 1120 194 1.1 1.5 -1" style="fill: var(--lit-bottom)" />
+      </g>
+      <text x="604.4" y="737" font-family="Outfit" font-weight="700" font-size="44" letter-spacing="8.8" text-anchor="middle" style="fill: var(--letters)">HEAVY BANDWIDTH ONLY</text>
+    </g>
+
+    <!-- Massive Gains, back: the logo's mountain, 2 in wide, 1 in down; TRAINING SPLIT (Outfit Bold, tracked 0.2 em);
+         then the checklist, each word slanted at 150 in halftone, after a coral box 0.92 in square,
+         open at its top right, ticked in white, the tick running out of it. The block is 7.3 in wide. -->
+    <clipPath id="tee-gains-back-dots" data-dots="9 2.6 -15 370 320 800 640"><path clip-rule="evenodd" /></clipPath>
+    <!-- A box from 0 0, then its tick -->
+    <g id="tee-gains-check" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path style="stroke: var(--accent)" stroke-width="11" d="M66 0H12A12 12 0 0 0 0 12V80A12 12 0 0 0 12 92H80A12 12 0 0 0 92 80V34" />
+      <path style="stroke: var(--letters)" stroke-width="18" d="M20 48L42 72L104 -14" />
+    </g>
+    <g id="tee-gains-back">
+      <use href="#icon" x="500" y="100" width="200" height="79.38" />
+      <text x="604.6" y="268" font-family="Outfit" font-weight="700" font-size="46" letter-spacing="9.2" text-anchor="middle" style="fill: var(--letters)">TRAINING SPLIT</text>
+      <use href="#tee-gains-check" x="240" y="344.5" />
+      <use href="#tee-gains-check" x="240" y="504.5" />
+      <use href="#tee-gains-check" x="240" y="664.5" />
+      <use href="#tee-gains-check" x="240" y="824.5" />
+      <g clip-path="url(#tee-gains-back-dots)" font-family="Outfit" font-weight="900" font-size="150" letter-spacing="-3" style="fill: var(--letters)">
+        <text transform="translate(380 443) skewX(-12)">SCRAPE</text>
+        <text transform="translate(380 603) skewX(-12)">SCALE</text>
+        <text transform="translate(380 763) skewX(-12)">SHIP</text>
+        <text transform="translate(380 923) skewX(-12)">REPEAT</text>
+      </g>
+    </g>
+
+    <!-- It's Massive, front: IT'S over MASSIVE (Outfit Black slanted from each baseline), MASSIVE the enamel tagline's
+         × 7.2, 8.4 in wide, and IT'S two thirds of its size, at the foot of the logo's mountain, 11 in wide, its base at
+         the middle of MASSIVE's caps: 11 × 5 in from 1 in down. In halftone, as on the slogan tees: the letters with the
+         headlines' holes (data-dots), and the mountain fading out downward (path[data-fade], the same 0.1 in pitch and
+         0.06 in top radius), a gap above MASSIVE's caps. The letters and the mountain's outline
+         are paths from tees/outline-letters.mjs: the letters outlined, and the mountain (in the icon's units, for the
+         logo gradient) less a 0.08 in gap round them, which clips the dots, so the shirt shows. -->
+    <clipPath id="tee-itsmassive-front-dots" data-dots="9 2.6 -15 150 300 900 330"><path clip-rule="evenodd" /></clipPath>
+    <clipPath id="tee-itsmassive-front-mountain-clip"><path id="tee-itsmassive-front-mountain-shape" d="M109.56 11.15L111.35 11.26L113.14 11.46L114.92 11.75L116.68 12.12L118.43 12.58L120.16 13.12L121.86 13.75L123.54 14.46L125.19 15.27L126.81 16.15L128.39 17.13L129.94 18.19L131.44 19.33L132.89 20.56L134.3 21.88L134.36 21.94L192.11 79.14L192.57 79.44L193.08 79.53L193.6 79.43L194.05 79.13L194.34 78.69L194.44 78.2L194.36 77.7L194.1 77.25L170.5 50.65L169.6 49.44L168.94 48.12L168.52 46.73L168.33 45.29L168.39 43.85L168.7 42.42L169.24 41.05L170.04 39.77L180.76 25.42L182.08 23.82L183.52 22.4L185.08 21.14L186.73 20.06L188.47 19.16L190.28 18.43L192.14 17.88L194.04 17.51L195.97 17.33L197.91 17.33L199.85 17.51L201.78 17.89L203.67 18.46L205.52 19.22L207.31 20.18L209.02 21.33L210.64 22.68L212.11 24.19L280.13 101.84L280.96 102.89L281.67 104L282.26 105.16L282.72 106.35L283.06 107.58L283.28 108.82L283.38 110.08L283.35 111.34L283.21 112.59L282.95 113.82L282.57 115.03L282.08 116.2L281.46 117.32L280.73 118.39L279.89 119.4L278.92 120.34L278 121.08L277.02 121.73L275.98 122.29L274.9 122.75L273.79 123.11L272.65 123.38L271.48 123.54L270.3 123.59L246.45 123.59L247.23 119.94L247.27 119.51L247.22 119.05L247.06 118.62L246.82 118.23L246.49 117.9L246.1 117.66L245.67 117.51L245.21 117.45L233.27 117.45L233.41 116.76L247.7 116.76L248.19 116.7L248.62 116.54L249.01 116.29L249.33 115.96L249.57 115.57L249.71 115.13L251.38 107.3L251.42 106.86L251.37 106.4L251.22 105.97L250.97 105.58L250.64 105.25L250.25 105.01L249.82 104.86L249.36 104.81L223.97 104.81L223.48 104.87L223.04 105.03L222.66 105.28L222.41 105.53L222.14 105.25L221.75 105.01L221.31 104.86L220.86 104.81L210.99 104.81L210.64 104.84L210.2 104.96L209.8 105.19L209.45 105.49L209.19 105.87L200.87 120.9L199.11 106.62L198.92 105.97L198.68 105.58L198.35 105.25L197.96 105.01L197.53 104.86L197.07 104.81L187.06 104.81L186.74 104.83L186.3 104.95L185.89 105.17L185.54 105.47L185.51 105.53L185.23 105.25L184.84 105.01L184.41 104.86L183.95 104.81L174.51 104.81L174.01 104.87L173.58 105.03L173.2 105.28L172.88 105.61L172.64 106L172.49 106.44L171.69 110.2L171.63 110.02L171.38 109.63L170.95 109.09L170.85 108.98L170.37 108.47L170.26 108.36L169.74 107.89L169.63 107.79L169.08 107.35L168.96 107.26L168.36 106.85L168.24 106.78L167.6 106.4L167.49 106.33L166.81 105.99L166.7 105.93L165.97 105.62L165.87 105.57L165.11 105.29L165.01 105.26L164.22 105.01L164.12 104.98L163.31 104.77L163.21 104.75L162.38 104.58L162.28 104.56L161.42 104.43L161.33 104.42L160.45 104.33L160.36 104.32L159.45 104.26L159.37 104.26L158.44 104.24L158.35 104.24L157.41 104.26L157.32 104.26L156.4 104.32L156.31 104.33L155.41 104.43L155.31 104.44L154.43 104.58L154.34 104.6L153.48 104.77L153.38 104.79L152.55 105.01L152.45 105.04L151.64 105.29L151.54 105.33L150.75 105.62L150.65 105.66L149.89 105.99L149.79 106.04L149.06 106.41L148.96 106.46L148.27 106.86L148.17 106.92L147.5 107.36L147.4 107.43L146.77 107.9L146.68 107.97L146.08 108.48L145.99 108.56L145.42 109.1L145.34 109.19L144.81 109.76L144.72 109.86L144.23 110.46L144.14 110.57L143.94 110.86L143.89 110.46L143.74 110.02L143.49 109.63L143.05 109.09L142.95 108.98L142.48 108.47L142.37 108.36L141.85 107.89L141.74 107.79L141.18 107.35L141.07 107.26L140.47 106.85L140.35 106.78L139.71 106.4L139.6 106.33L138.91 105.99L138.81 105.93L138.08 105.62L137.97 105.57L137.22 105.29L137.11 105.26L136.33 105.01L136.23 104.98L135.42 104.77L135.32 104.75L134.49 104.58L134.39 104.56L133.53 104.43L133.44 104.42L132.56 104.33L132.47 104.32L131.56 104.26L131.48 104.26L130.54 104.24L130.46 104.24L129.51 104.26L129.43 104.26L128.5 104.32L128.41 104.33L127.52 104.43L127.42 104.44L126.54 104.58L126.44 104.59L125.59 104.77L125.49 104.79L124.66 105.01L124.56 105.04L123.75 105.29L123.65 105.33L122.86 105.62L122.76 105.66L122 105.99L121.9 106.04L121.17 106.41L121.07 106.46L120.38 106.86L120.27 106.92L119.61 107.36L119.51 107.43L118.88 107.9L118.78 107.97L118.19 108.48L118.1 108.56L117.53 109.1L117.44 109.19L116.91 109.76L116.83 109.86L116.34 110.46L116.25 110.57L115.8 111.2L115.73 111.31L115.32 111.97L115.25 112.09L114.89 112.78L114.83 112.9L114.51 113.61L114.46 113.74L114.18 114.48L114.13 114.6L113.9 115.37L113.86 115.49L113.67 116.29L113.65 116.39L113.53 117.01L113.52 117.09L113.43 117.68L113.42 117.79L113.37 118.35L113.36 118.46L113.34 119L113.33 119.13L113.34 119.64L113.35 119.77L113.39 120.26L113.41 120.42L113.48 120.88L113.51 121.03L113.62 121.47L113.66 121.62L113.79 122.04L113.83 122.15L113.98 122.55L114.03 122.67L114.2 123.05L114.26 123.17L114.45 123.54L114.48 123.59L107.84 123.59L105.04 106.53L104.86 105.97L104.62 105.58L104.29 105.25L103.9 105.01L103.46 104.86L103.01 104.81L93.38 104.81L93.09 104.83L92.65 104.94L92.24 105.15L91.88 105.45L91.61 105.82L81.06 123.59L76.08 123.59L79.54 107.3L79.58 106.86L79.53 106.4L79.38 105.97L79.13 105.58L78.8 105.25L78.41 105.01L77.98 104.86L77.52 104.81L70.68 104.81L70.33 104.84L69.89 104.96L69.48 105.19L69.14 105.49L56.81 119.3L50.55 105.99L50.29 105.58L49.97 105.25L49.58 105.01L49.14 104.86L48.69 104.81L41.84 104.81L41.35 104.87L40.92 105.03L40.53 105.28L40.21 105.61L39.97 106L39.83 106.44L36.18 123.59L13.09 123.59L11.75 123.52L10.45 123.32L9.2 123L7.99 122.56L6.85 122.01L5.77 121.35L4.76 120.6L3.83 119.75L2.99 118.82L2.24 117.81L1.58 116.73L1.03 115.58L0.59 114.38L0.27 113.12L0.07 111.82L0 110.48L0.06 109.2L0.25 107.94L0.56 106.71L0.98 105.51L1.51 104.37L2.16 103.27L2.91 102.24L3.76 101.29L3.76 101.28L81.41 22.29L82.79 20.95L84.23 19.7L85.71 18.53L87.24 17.45L88.8 16.45L90.41 15.54L92.05 14.71L93.72 13.97L95.41 13.31L97.13 12.74L98.87 12.26L100.63 11.86L102.4 11.54L104.18 11.32L105.97 11.17L107.77 11.12ZM142.4 113.62L142.35 113.74L142.07 114.48L142.03 114.6L141.79 115.37L141.76 115.49L141.56 116.29L141.54 116.4L141.42 117.01L141.41 117.09L141.32 117.68L141.31 117.78L141.26 118.35L141.25 118.46L141.23 119L141.23 119.13L141.24 119.64L141.24 119.78L141.29 120.27L141.3 120.41L141.38 120.88L141.41 121.03L141.51 121.48L141.55 121.61L141.68 122.04L141.72 122.15L141.87 122.55L141.92 122.67L142.09 123.06L142.15 123.17L142.34 123.54L142.37 123.59L139.11 123.59L139.01 123.37L138.95 123.26L138.73 122.89L138.67 122.78L138.43 122.43L138.35 122.32L138.1 121.99L138.01 121.89L137.74 121.58L137.63 121.46L137.04 120.89L136.91 120.77L136.28 120.25L136.14 120.15L135.46 119.68L135.32 119.59L134.6 119.17L134.5 119.11L133.75 118.74L133.69 118.71L132.93 118.36L132.87 118.33L132.1 118.01L132.04 117.98L131.26 117.69L131.25 117.68L129.76 117.12L128.49 116.62L127.98 116.4L127.6 116.2L127.45 116.1L127.49 116.09L127.86 116L128.29 115.94L128.82 115.91L129.15 115.92L129.46 115.95L129.8 115.99L130.08 116.05L130.35 116.11L130.62 116.2L130.85 116.3L131.1 116.42L131.32 116.54L131.57 116.7L131.82 116.88L132.07 117.08L132.31 117.3L132.59 117.57L132.82 117.82L133.12 118.16L133.43 118.46L133.82 118.7L134.26 118.84L134.71 118.89L135.17 118.83L135.6 118.67L135.99 118.42L142.72 112.91ZM168.85 123.59L167.01 123.59L166.9 123.37L166.84 123.26L166.63 122.89L166.56 122.78L166.33 122.43L166.24 122.32L165.99 121.99L165.9 121.88L165.63 121.57L165.52 121.46L164.93 120.89L164.8 120.77L164.17 120.25L164.03 120.15L163.36 119.68L163.21 119.59L162.49 119.17L162.39 119.11L161.64 118.74L161.58 118.71L160.82 118.36L160.76 118.33L160 118.01L159.93 117.98L159.16 117.69L159.14 117.68L157.65 117.12L156.37 116.62L155.88 116.4L155.48 116.19L155.34 116.1L155.38 116.09L155.76 115.99L156.18 115.94L156.71 115.91L157.04 115.92L157.36 115.95L157.69 115.99L157.97 116.05L158.25 116.12L158.51 116.2L158.74 116.3L158.99 116.42L159.22 116.54L159.47 116.7L159.72 116.88L159.97 117.08L160.21 117.3L160.48 117.57L160.71 117.81L161.01 118.16L161.32 118.46L161.71 118.7L162.15 118.84L162.61 118.89L163.06 118.83L163.5 118.67L163.88 118.42L171.08 112.52L171.23 112.37ZM187.55 123.59L182.5 123.59L185.43 109.81ZM218.31 123.59L213.46 123.59L221.08 110.57ZM163.99 71.77L163.9 71.77L163.28 71.81L163.19 71.82L162.59 71.89L162.5 71.9L161.92 71.99L161.82 72.01L161.25 72.12L161.15 72.15L160.59 72.29L160.49 72.32L159.95 72.49L159.85 72.52L159.33 72.72L159.23 72.76L158.72 72.98L158.62 73.03L158.14 73.27L158.04 73.33L157.57 73.59L157.47 73.66L157.03 73.95L156.93 74.01L156.51 74.32L156.41 74.41L156.01 74.74L155.92 74.82L155.84 74.9L155.76 74.69L155.66 74.47L155.51 74.19L155.38 73.98L155.19 73.72L155.05 73.54L154.84 73.3L154.68 73.14L154.46 72.93L154.26 72.78L154.02 72.6L153.81 72.47L153.54 72.32L153.31 72.22L153.03 72.11L152.8 72.03L152.5 71.95L152.28 71.91L151.96 71.86L151.75 71.84L151.42 71.82L151.23 71.82L150.86 71.84L150.67 71.85L150.32 71.9L150.13 71.94L149.78 72.02L149.6 72.07L149.26 72.18L149.07 72.26L148.75 72.4L148.58 72.48L148.26 72.66L148.11 72.76L147.79 72.97L147.66 73.07L147.36 73.31L147.24 73.41L147 73.63L146.88 73.29L146.64 72.91L146.31 72.58L145.92 72.34L145.49 72.18L145.03 72.13L125.32 72.13L124.83 72.19L124.4 72.35L124.15 72.52L123.86 72.34L123.42 72.18L122.97 72.13L116.68 72.13L116.18 72.19L115.75 72.35L115.37 72.61L115.05 72.94L114.81 73.33L114.66 73.77L109.91 96.14L109.86 96.58L109.92 97.04L110.07 97.47L110.31 97.86L110.64 98.19L111.03 98.43L111.47 98.58L111.92 98.63L118.21 98.63L118.7 98.57L119.14 98.41L119.52 98.16L119.84 97.83L120.08 97.44L120.22 97L123.52 81.47L123.73 81.55L124.19 81.6L128.34 81.6L125.24 96.14L125.2 96.58L125.25 97.04L125.41 97.47L125.65 97.86L125.98 98.19L126.37 98.43L126.8 98.58L127.26 98.63L133.55 98.63L134.04 98.57L134.47 98.41L134.86 98.16L135.18 97.83L135.42 97.44L135.56 97L138.84 81.6L143.89 81.6L144.39 81.54L144.82 81.38L145.2 81.13L145.52 80.8L145.68 80.54L145.71 80.59L145.87 80.83L145.91 80.87L144.24 83.11L143.94 83.69L143.84 84.14L143.84 84.6L143.95 85.05L144.15 85.46L144.44 85.82L144.81 86.1L147.25 87.61L147.49 87.74L147.93 87.88L148.39 87.92L148.85 87.85L149.28 87.69L149.66 87.43L149.98 87.1L152.64 83.58L152.65 83.63L152.67 83.78L152.74 84.08L152.8 84.28L152.99 84.83L153.09 85.06L153.33 85.56L153.46 85.79L153.76 86.25L153.92 86.47L154.28 86.87L154.43 87.03L154.82 87.4L154.94 87.5L154.95 87.51L154.76 87.53L154.32 87.69L153.94 87.94L149.18 91.87L148.86 92.2L148.62 92.59L148.47 93.03L148.43 93.49L148.48 93.94L148.64 94.38L148.89 94.76L149.25 95.2L149.33 95.3L149.71 95.71L149.79 95.8L150.19 96.17L150.29 96.26L150.7 96.61L150.8 96.69L151.23 97.01L151.34 97.08L151.78 97.37L151.9 97.44L152.36 97.7L152.49 97.76L152.97 97.98L153.09 98.04L153.59 98.23L153.71 98.27L154.24 98.44L154.35 98.48L154.91 98.62L155.02 98.65L155.6 98.76L155.71 98.78L156.32 98.87L156.42 98.88L157.06 98.95L157.15 98.95L157.82 98.99L157.9 99L158.6 99.01L158.7 99.01L159.78 98.98L159.9 98.97L160.93 98.89L161.06 98.87L162.04 98.73L162.18 98.7L163.11 98.5L163.26 98.46L164.15 98.19L164.3 98.14L165.13 97.82L165.29 97.75L166.07 97.37L166.23 97.29L166.96 96.85L167.08 96.77L167.43 96.53L167.5 96.48L167.83 96.23L167.91 96.16L168.22 95.9L168.3 95.83L168.6 95.55L168.67 95.48L168.95 95.19L169.02 95.12L169.28 94.82L169.35 94.74L169.6 94.42L169.66 94.34L169.89 94.01L169.95 93.93L170.16 93.59L170.22 93.5L170.42 93.15L170.46 93.06L170.65 92.7L170.69 92.61L170.86 92.23L170.89 92.14L171.04 91.76L171.08 91.66L171.21 91.26L171.25 91.13L171.46 90.3L171.5 90.13L171.64 89.31L171.66 89.17L171.69 88.78L171.7 88.67L171.72 88.3L171.72 88.19L171.72 87.84L171.71 87.7L171.68 87.36L171.67 87.23L171.62 86.91L171.6 86.76L171.53 86.45L171.48 86.26L171.29 85.69L171.21 85.46L170.97 84.94L170.84 84.71L170.55 84.23L170.39 84.01L170.04 83.58L169.89 83.42L169.49 83.04L169.37 82.92L168.94 82.58L168.81 82.47L168.74 82.43L168.75 82.42L173.54 78.49L173.86 78.17L174.1 77.78L174.25 77.34L174.3 76.88L174.24 76.43L174.09 75.99L173.84 75.61L173.55 75.25L173.45 75.13L173.14 74.79L173.03 74.69L172.69 74.37L172.57 74.27L172.2 73.97L172.08 73.89L171.68 73.62L171.57 73.54L171.14 73.29L171.03 73.23L170.57 72.99L170.46 72.94L169.98 72.73L169.87 72.69L169.37 72.5L169.27 72.46L168.75 72.3L168.64 72.27L168.1 72.13L168.01 72.11L167.45 72L167.35 71.98L166.78 71.89L166.69 71.88L166.1 71.82L166.01 71.81L165.4 71.77L165.32 71.77L164.7 71.76L164.61 71.76Z" /></clipPath>
+    <g id="tee-itsmassive-front">
+      <g transform="translate(50 56.835) scale(3.881713)">
+        <g clip-path="url(#tee-itsmassive-front-mountain-clip)"><path data-fade="2.576 1.546 -15 0 11.12 283.38 92.14 0.283 1.5" style="fill: var(--mountain, url(#massive-grad))" /></g>
+      </g>
+      <g clip-path="url(#tee-itsmassive-front-dots)"><path id="tee-itsmassive-front-letters" style="fill: var(--letters)" d="M484.45 431.7L502.91 344.84L527.31 344.84L508.85 431.7ZM543.99 431.7L562.45 344.84L586.85 344.84L568.39 431.7ZM532.06 365.58L536.46 344.84L612.96 344.84L608.55 365.58ZM616.29 384.24L629.6 366.43L636.57 364.6Q635.03 366.67 633.27 368.08Q631.51 369.48 629.68 369.48Q625.53 369.48 622.79 366Q620.06 362.53 621.17 357.28Q622.36 351.67 627 347.64Q631.64 343.62 637.37 343.62Q642.74 343.62 645.86 347.58Q648.99 351.55 647.77 357.28Q647.27 359.6 645.77 362.65Q644.27 365.7 640.55 370.58L625.78 390.1ZM665.8 433.16Q654.69 433.16 647.15 429.93Q639.6 426.7 634.15 419.62L652.64 404.37Q656.44 408.89 661.18 411.27Q665.92 413.64 671.9 413.64Q676.9 413.64 679.79 412.12Q682.67 410.59 683.24 407.91Q683.81 405.23 681.99 403.46Q680.17 401.69 676.87 400.29Q673.57 398.88 669.55 397.42Q665.53 395.95 661.7 393.88Q657.87 391.81 654.91 388.82Q651.95 385.83 650.7 381.38Q649.45 376.92 650.82 370.46Q652.61 362.04 657.93 355.94Q663.26 349.84 671.26 346.61Q679.27 343.37 689.15 343.37Q698.91 343.37 706.61 346.48Q714.3 349.59 718.58 355.33L699.96 370.58Q696.77 366.67 693.14 364.78Q689.52 362.89 684.76 362.89Q680.98 362.89 678.46 364.11Q675.94 365.33 675.43 367.77Q674.88 370.33 676.73 371.98Q678.57 373.63 681.89 374.97Q685.2 376.31 689.22 377.78Q693.24 379.24 697.08 381.25Q700.92 383.27 703.86 386.38Q706.8 389.49 708.01 394.12Q709.22 398.76 707.82 405.35Q704.99 418.65 694 425.91Q683 433.16 665.8 433.16ZM184.69 602.1L212.42 471.66L238.98 471.66L272.42 542.74L260.88 542.74L324.35 471.66L350.92 471.66L323.19 602.1L286.92 602.1L301.87 531.75L306.87 533.22L272.21 571.32L248.76 571.32L230.48 533.22L235.92 531.75L220.97 602.1ZM335.1 602.1L412.47 471.66L449.84 471.66L471.22 602.1L433.11 602.1L420.21 491.26L433.4 491.26L372.47 602.1ZM372.02 580.12L378.09 551.54L451 551.54L444.93 580.12ZM521.5 604.3Q504.82 604.3 493.49 599.44Q482.16 594.59 473.97 583.96L501.74 561.06Q507.44 567.84 514.56 571.41Q521.68 574.99 530.66 574.99Q538.17 574.99 542.5 572.7Q546.84 570.41 547.69 566.38Q548.55 562.35 545.82 559.69Q543.08 557.03 538.13 554.93Q533.17 552.82 527.13 550.62Q521.1 548.42 515.35 545.31Q509.6 542.19 505.15 537.71Q500.7 533.22 498.82 526.53Q496.95 519.84 499.01 510.13Q501.7 497.49 509.69 488.33Q517.68 479.17 529.7 474.32Q541.73 469.46 556.57 469.46Q571.22 469.46 582.78 474.13Q594.34 478.81 600.75 487.42L572.8 510.32Q568 504.45 562.56 501.61Q557.12 498.78 549.97 498.78Q544.29 498.78 540.51 500.61Q536.73 502.44 535.96 506.1Q535.14 509.95 537.91 512.42Q540.68 514.9 545.66 516.91Q550.63 518.93 556.67 521.13Q562.71 523.32 568.48 526.35Q574.25 529.37 578.66 534.04Q583.07 538.71 584.89 545.67Q586.7 552.64 584.6 562.53Q580.36 582.5 563.84 593.4Q547.33 604.3 521.5 604.3ZM629.77 604.3Q613.1 604.3 601.76 599.44Q590.43 594.59 582.24 583.96L610.01 561.06Q615.72 567.84 622.83 571.41Q629.95 574.99 638.93 574.99Q646.44 574.99 650.77 572.7Q655.11 570.41 655.96 566.38Q656.82 562.35 654.09 559.69Q651.36 557.03 646.4 554.93Q641.44 552.82 635.41 550.62Q629.37 548.42 623.62 545.31Q617.87 542.19 613.42 537.71Q608.97 533.22 607.09 526.53Q605.22 519.84 607.28 510.13Q609.97 497.49 617.96 488.33Q625.95 479.17 637.98 474.32Q650 469.46 664.84 469.46Q679.5 469.46 691.05 474.13Q702.61 478.81 709.02 487.42L681.07 510.32Q676.27 504.45 670.83 501.61Q665.39 498.78 658.24 498.78Q652.56 498.78 648.78 500.61Q645.01 502.44 644.23 506.1Q643.41 509.95 646.18 512.42Q648.95 514.9 653.93 516.91Q658.91 518.93 664.94 521.13Q670.98 523.32 676.75 526.35Q682.52 529.37 686.93 534.04Q691.34 538.71 693.16 545.67Q694.98 552.64 692.87 562.53Q688.63 582.5 672.11 593.4Q655.6 604.3 629.77 604.3ZM699.67 602.1L727.39 471.66L764.03 471.66L736.31 602.1ZM796.21 602.1L776.12 471.66L814.96 471.66L827.93 577L810.71 577L869.01 471.66L907.3 471.66L831.02 602.1ZM891.66 602.1L919.39 471.66L956.03 471.66L928.3 602.1ZM921.34 602.1L927.8 571.69L997.79 571.69L991.32 602.1ZM932.32 550.44L938.63 520.76L1001.83 520.76L995.52 550.44ZM942.6 502.07L949.06 471.66L1017.95 471.66L1011.48 502.07Z" /></g>
+    </g>
+
+    <!-- It's Massive, back: ASK ME WHAT'S over MASSIVE (108 and 193, slanted, both 8.4 in wide), the second in coral,
+         from 1 in down, then joinmassive.com in Outfit Bold. Solid, as the front. -->
+    <g id="tee-itsmassive-back">
+      <g font-family="Outfit" font-weight="900" text-anchor="middle">
+        <text transform="translate(593 176) skewX(-12)" font-size="108" letter-spacing="-2.16" word-spacing="6.48" style="fill: var(--letters)">ASK ME WHAT’S</text>
+        <text transform="translate(587.5 341) skewX(-12)" font-size="193" letter-spacing="-3.86" style="fill: var(--accent)">MASSIVE</text>
+      </g>
+      <text x="600" y="436" font-family="Outfit" font-weight="700" font-size="50" text-anchor="middle" style="fill: var(--letters)">joinmassive.com</text>
+    </g>
+
     <!-- The mockups' shirt: a flat Comfort Colors 1717, size L (22 in across the chest, 29 in long), in inches, centred
          on 0 at the neck. The shirt takes --shirt, its outline --edge, the seams --seam, the inside of the neck --inside.
          The body is common to both sides; the front adds the collar dipping to the chest, the back its shallow one. -->
@@ -953,6 +1062,26 @@ html[data-only] .proof.pajamas, html[data-only] .proof.brochure, html[data-only]
     <g id="tee-shirt-back" stroke-linejoin="round" stroke-linecap="round">
       <use href="#tee-shirt-body" />
       <path style="fill: none; stroke: var(--seam)" stroke-width="0.05" d="M -3.3 0.55 C -2.2 -0.1 2.2 -0.1 3.3 0.55" />
+    </g>
+
+    <!-- The tank top's flat, for Massive Gains: a Comfort Colors 9360, size L, drawn as the tee is (in inches, centred on
+         0 at the shoulders, the same variables): straps 2.7 in wide, the armholes 9.9 in deep, the front's neck 4.8 in
+         deep (the back's inside shows through it) and the back's 1.7 -->
+    <g id="tank-shirt-body" stroke-linejoin="round" stroke-linecap="round">
+      <path style="fill: var(--shirt); stroke: var(--edge)" stroke-width="0.05"
+        d="M -4.4 0 L -7.1 0.35 C -7.3 5.4 -8.7 9.3 -10.7 9.9 L -10.9 29 Q 0 29.5 10.9 29 L 10.7 9.9 C 8.7 9.3 7.3 5.4 7.1 0.35 L 4.4 0 C 3.9 1.3 2 1.7 0 1.7 C -2 1.7 -3.9 1.3 -4.4 0 Z" />
+      <path style="fill: none; stroke: var(--seam)" stroke-width="0.05"
+        d="M 6.62 0.3 C 6.82 5.8 8.35 9.85 10.72 10.42 M -6.62 0.3 C -6.82 5.8 -8.35 9.85 -10.72 10.42 M -10.88 28 Q 0 28.5 10.88 28" />
+    </g>
+    <g id="tank-shirt" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#tank-shirt-body" />
+      <path style="fill: var(--inside); stroke: var(--seam)" stroke-width="0.05"
+        d="M -4.4 0 C -3.9 1.3 -2 1.7 0 1.7 C 2 1.7 3.9 1.3 4.4 0 C 4.2 3.6 2.3 4.8 0 4.8 C -2.3 4.8 -4.2 3.6 -4.4 0 Z" />
+      <path style="fill: none; stroke: var(--seam)" stroke-width="0.05" d="M -4.88 0.07 C -4.66 4.1 -2.5 5.3 0 5.3 C 2.5 5.3 4.66 4.1 4.88 0.07" />
+    </g>
+    <g id="tank-shirt-back" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#tank-shirt-body" />
+      <path style="fill: none; stroke: var(--seam)" stroke-width="0.05" d="M -4.88 0.07 C -4.3 1.75 -2.2 2.2 0 2.2 C 2.2 2.2 4.3 1.75 4.88 0.07" />
     </g>
 
     <!-- The mug and bottle mockups, front views in inches, after Printful's product photos. The mug (3.25 across,
@@ -1313,18 +1442,57 @@ html[data-only] .proof.pajamas, html[data-only] .proof.brochure, html[data-only]
   </header>
 
   <section class="row">
-    <p class="row-label"><b>T-shirt · Massive by Default</b> · Printful, Comfort Colors 1717, Black · DTG · front and back</p>
+    <p class="row-label"><b>T-shirt · Massive by Default</b> · Printful, Comfort Colors 1717, Black, Terracotta or White · DTG · front and back</p>
     <div class="cells">
-      <figure class="cell"><div class="art tee black" data-file="tee-default-front-black" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-default-front" /></svg></div><figcaption>Front</figcaption></figure>
-      <figure class="cell"><div class="art tee black" data-file="tee-default-back-black" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-default-back" /></svg></div><figcaption>Back</figcaption></figure>
+      <figure class="cell"><div class="art tee black" data-file="tee-default-front-black" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-default-front" /></svg></div><figcaption>Front · Black</figcaption></figure>
+      <figure class="cell"><div class="art tee black" data-file="tee-default-back-black" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-default-back" /></svg></div><figcaption>Back · Black</figcaption></figure>
+      <figure class="cell"><div class="art tee orange" data-file="tee-default-front-orange" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-default-front" /></svg></div><figcaption>Front · Terracotta</figcaption></figure>
+      <figure class="cell"><div class="art tee orange" data-file="tee-default-back-orange" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-default-back" /></svg></div><figcaption>Back · Terracotta</figcaption></figure>
+      <figure class="cell"><div class="art tee white" data-file="tee-default-front-white" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-default-front" /></svg></div><figcaption>Front · White</figcaption></figure>
+      <figure class="cell"><div class="art tee white" data-file="tee-default-back-white" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-default-back" /></svg></div><figcaption>Back · White</figcaption></figure>
     </div>
   </section>
 
   <section class="row">
-    <p class="row-label"><b>T-shirt · Too Big to Rate Limit</b> · Printful, Comfort Colors 1717, Black · DTG · front and back</p>
+    <p class="row-label"><b>T-shirt · Too Big to Rate Limit</b> · Printful, Comfort Colors 1717, Black, Terracotta or White · DTG · front and back</p>
     <div class="cells">
-      <figure class="cell"><div class="art tee black" data-file="tee-ratelimit-front-black" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-ratelimit-front" /></svg></div><figcaption>Front</figcaption></figure>
-      <figure class="cell"><div class="art tee black" data-file="tee-ratelimit-back-black" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-ratelimit-back" /></svg></div><figcaption>Back</figcaption></figure>
+      <figure class="cell"><div class="art tee black" data-file="tee-ratelimit-front-black" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-ratelimit-front" /></svg></div><figcaption>Front · Black</figcaption></figure>
+      <figure class="cell"><div class="art tee black" data-file="tee-ratelimit-back-black" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-ratelimit-back" /></svg></div><figcaption>Back · Black</figcaption></figure>
+      <figure class="cell"><div class="art tee orange" data-file="tee-ratelimit-front-orange" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-ratelimit-front" /></svg></div><figcaption>Front · Terracotta</figcaption></figure>
+      <figure class="cell"><div class="art tee orange" data-file="tee-ratelimit-back-orange" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-ratelimit-back" /></svg></div><figcaption>Back · Terracotta</figcaption></figure>
+      <figure class="cell"><div class="art tee white" data-file="tee-ratelimit-front-white" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-ratelimit-front" /></svg></div><figcaption>Front · White</figcaption></figure>
+      <figure class="cell"><div class="art tee white" data-file="tee-ratelimit-back-white" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-ratelimit-back" /></svg></div><figcaption>Back · White</figcaption></figure>
+    </div>
+  </section>
+</main>
+
+<main class="proof tees slogans">
+  <header class="proof-head">
+    <h1>Massive merch</h1>
+    <p class="legend">1:9<span class="cut">Print area, 12 × 16 in</span></p>
+  </header>
+
+  <section class="row">
+    <p class="row-label"><b>T-shirt · Massive Gains</b> · Printful, Comfort Colors 1717, Black, Terracotta or White · DTG · front and back</p>
+    <div class="cells">
+      <figure class="cell"><div class="art tee black" data-file="tee-gains-front-black" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-gains-front" /></svg></div><figcaption>Front · Black</figcaption></figure>
+      <figure class="cell"><div class="art tee black" data-file="tee-gains-back-black" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-gains-back" /></svg></div><figcaption>Back · Black</figcaption></figure>
+      <figure class="cell"><div class="art tee orange" data-file="tee-gains-front-orange" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-gains-front" /></svg></div><figcaption>Front · Terracotta</figcaption></figure>
+      <figure class="cell"><div class="art tee orange" data-file="tee-gains-back-orange" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-gains-back" /></svg></div><figcaption>Back · Terracotta</figcaption></figure>
+      <figure class="cell"><div class="art tee white" data-file="tee-gains-front-white" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-gains-front" /></svg></div><figcaption>Front · White</figcaption></figure>
+      <figure class="cell"><div class="art tee white" data-file="tee-gains-back-white" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-gains-back" /></svg></div><figcaption>Back · White</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="row">
+    <p class="row-label"><b>T-shirt · It’s Massive</b> · Printful, Comfort Colors 1717, Black, Terracotta or White · DTG · front and back</p>
+    <div class="cells">
+      <figure class="cell"><div class="art tee black" data-file="tee-itsmassive-front-black" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-itsmassive-front" /></svg></div><figcaption>Front · Black</figcaption></figure>
+      <figure class="cell"><div class="art tee black" data-file="tee-itsmassive-back-black" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-itsmassive-back" /></svg></div><figcaption>Back · Black</figcaption></figure>
+      <figure class="cell"><div class="art tee orange" data-file="tee-itsmassive-front-orange" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-itsmassive-front" /></svg></div><figcaption>Front · Terracotta</figcaption></figure>
+      <figure class="cell"><div class="art tee orange" data-file="tee-itsmassive-back-orange" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-itsmassive-back" /></svg></div><figcaption>Back · Terracotta</figcaption></figure>
+      <figure class="cell"><div class="art tee white" data-file="tee-itsmassive-front-white" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-itsmassive-front" /></svg></div><figcaption>Front · White</figcaption></figure>
+      <figure class="cell"><div class="art tee white" data-file="tee-itsmassive-back-white" data-dpi="300"><svg viewBox="0 0 1200 1600"><use href="#tee-itsmassive-back" /></svg></div><figcaption>Back · White</figcaption></figure>
     </div>
   </section>
 </main>
@@ -1402,11 +1570,38 @@ html[data-only] .proof.pajamas, html[data-only] .proof.brochure, html[data-only]
   <div class="tee-mockup white" data-mockup="tee-front-white"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee white"><img class="tee-front" src="tees/halftone-white.svg" alt="" /></div></div>
   <div class="tee-mockup back white" data-mockup="tee-back-mountain-white"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt-back" /></svg><div class="tee white"><svg viewBox="0 0 1200 1600"><use href="#tee-back-mountain" x="600" y="100" /></svg></div></div>
   <div class="tee-mockup back white" data-mockup="tee-back-404-white"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt-back" /></svg><div class="tee white"><svg viewBox="0 0 1200 1600"><use href="#tee-back-404" x="600" y="100" /></svg></div></div>
-  <!-- The slogan tees: the front alone, then each back beside the front -->
+  <!-- The slogan tees, in each colour: the front alone, then each back beside the front; then Massive Gains on the tank
+       top, the same way, and It's Massive -->
   <div class="tee-mockup black" data-mockup="tee-default-front-black"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee black"><svg viewBox="0 0 1200 1600"><use href="#tee-default-front" /></svg></div></div>
   <div class="tee-pair" data-mockup="tee-default-back-black"><div class="tee-mockup black"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee black"><svg viewBox="0 0 1200 1600"><use href="#tee-default-front" /></svg></div></div><div class="tee-mockup back black"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt-back" /></svg><div class="tee black"><svg viewBox="0 0 1200 1600"><use href="#tee-default-back" /></svg></div></div></div>
+  <div class="tee-mockup orange" data-mockup="tee-default-front-orange"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee orange"><svg viewBox="0 0 1200 1600"><use href="#tee-default-front" /></svg></div></div>
+  <div class="tee-pair" data-mockup="tee-default-back-orange"><div class="tee-mockup orange"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee orange"><svg viewBox="0 0 1200 1600"><use href="#tee-default-front" /></svg></div></div><div class="tee-mockup back orange"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt-back" /></svg><div class="tee orange"><svg viewBox="0 0 1200 1600"><use href="#tee-default-back" /></svg></div></div></div>
+  <div class="tee-mockup white" data-mockup="tee-default-front-white"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee white"><svg viewBox="0 0 1200 1600"><use href="#tee-default-front" /></svg></div></div>
+  <div class="tee-pair" data-mockup="tee-default-back-white"><div class="tee-mockup white"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee white"><svg viewBox="0 0 1200 1600"><use href="#tee-default-front" /></svg></div></div><div class="tee-mockup back white"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt-back" /></svg><div class="tee white"><svg viewBox="0 0 1200 1600"><use href="#tee-default-back" /></svg></div></div></div>
   <div class="tee-mockup black" data-mockup="tee-ratelimit-front-black"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee black"><svg viewBox="0 0 1200 1600"><use href="#tee-ratelimit-front" /></svg></div></div>
   <div class="tee-pair" data-mockup="tee-ratelimit-back-black"><div class="tee-mockup black"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee black"><svg viewBox="0 0 1200 1600"><use href="#tee-ratelimit-front" /></svg></div></div><div class="tee-mockup back black"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt-back" /></svg><div class="tee black"><svg viewBox="0 0 1200 1600"><use href="#tee-ratelimit-back" /></svg></div></div></div>
+  <div class="tee-mockup orange" data-mockup="tee-ratelimit-front-orange"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee orange"><svg viewBox="0 0 1200 1600"><use href="#tee-ratelimit-front" /></svg></div></div>
+  <div class="tee-pair" data-mockup="tee-ratelimit-back-orange"><div class="tee-mockup orange"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee orange"><svg viewBox="0 0 1200 1600"><use href="#tee-ratelimit-front" /></svg></div></div><div class="tee-mockup back orange"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt-back" /></svg><div class="tee orange"><svg viewBox="0 0 1200 1600"><use href="#tee-ratelimit-back" /></svg></div></div></div>
+  <div class="tee-mockup white" data-mockup="tee-ratelimit-front-white"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee white"><svg viewBox="0 0 1200 1600"><use href="#tee-ratelimit-front" /></svg></div></div>
+  <div class="tee-pair" data-mockup="tee-ratelimit-back-white"><div class="tee-mockup white"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee white"><svg viewBox="0 0 1200 1600"><use href="#tee-ratelimit-front" /></svg></div></div><div class="tee-mockup back white"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt-back" /></svg><div class="tee white"><svg viewBox="0 0 1200 1600"><use href="#tee-ratelimit-back" /></svg></div></div></div>
+  <div class="tee-mockup black" data-mockup="tee-gains-front-black"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee black"><svg viewBox="0 0 1200 1600"><use href="#tee-gains-front" /></svg></div></div>
+  <div class="tee-pair" data-mockup="tee-gains-back-black"><div class="tee-mockup black"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee black"><svg viewBox="0 0 1200 1600"><use href="#tee-gains-front" /></svg></div></div><div class="tee-mockup back black"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt-back" /></svg><div class="tee black"><svg viewBox="0 0 1200 1600"><use href="#tee-gains-back" /></svg></div></div></div>
+  <div class="tee-mockup orange" data-mockup="tee-gains-front-orange"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee orange"><svg viewBox="0 0 1200 1600"><use href="#tee-gains-front" /></svg></div></div>
+  <div class="tee-pair" data-mockup="tee-gains-back-orange"><div class="tee-mockup orange"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee orange"><svg viewBox="0 0 1200 1600"><use href="#tee-gains-front" /></svg></div></div><div class="tee-mockup back orange"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt-back" /></svg><div class="tee orange"><svg viewBox="0 0 1200 1600"><use href="#tee-gains-back" /></svg></div></div></div>
+  <div class="tee-mockup white" data-mockup="tee-gains-front-white"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee white"><svg viewBox="0 0 1200 1600"><use href="#tee-gains-front" /></svg></div></div>
+  <div class="tee-pair" data-mockup="tee-gains-back-white"><div class="tee-mockup white"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee white"><svg viewBox="0 0 1200 1600"><use href="#tee-gains-front" /></svg></div></div><div class="tee-mockup back white"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt-back" /></svg><div class="tee white"><svg viewBox="0 0 1200 1600"><use href="#tee-gains-back" /></svg></div></div></div>
+  <div class="tee-mockup tank black" data-mockup="tank-gains-front-black"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tank-shirt" /></svg><div class="tee black"><svg viewBox="0 0 1200 1600"><use href="#tee-gains-front" /></svg></div></div>
+  <div class="tee-pair" data-mockup="tank-gains-back-black"><div class="tee-mockup tank black"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tank-shirt" /></svg><div class="tee black"><svg viewBox="0 0 1200 1600"><use href="#tee-gains-front" /></svg></div></div><div class="tee-mockup tank back black"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tank-shirt-back" /></svg><div class="tee black"><svg viewBox="0 0 1200 1600"><use href="#tee-gains-back" /></svg></div></div></div>
+  <div class="tee-mockup tank orange" data-mockup="tank-gains-front-orange"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tank-shirt" /></svg><div class="tee orange"><svg viewBox="0 0 1200 1600"><use href="#tee-gains-front" /></svg></div></div>
+  <div class="tee-pair" data-mockup="tank-gains-back-orange"><div class="tee-mockup tank orange"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tank-shirt" /></svg><div class="tee orange"><svg viewBox="0 0 1200 1600"><use href="#tee-gains-front" /></svg></div></div><div class="tee-mockup tank back orange"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tank-shirt-back" /></svg><div class="tee orange"><svg viewBox="0 0 1200 1600"><use href="#tee-gains-back" /></svg></div></div></div>
+  <div class="tee-mockup tank white" data-mockup="tank-gains-front-white"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tank-shirt" /></svg><div class="tee white"><svg viewBox="0 0 1200 1600"><use href="#tee-gains-front" /></svg></div></div>
+  <div class="tee-pair" data-mockup="tank-gains-back-white"><div class="tee-mockup tank white"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tank-shirt" /></svg><div class="tee white"><svg viewBox="0 0 1200 1600"><use href="#tee-gains-front" /></svg></div></div><div class="tee-mockup tank back white"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tank-shirt-back" /></svg><div class="tee white"><svg viewBox="0 0 1200 1600"><use href="#tee-gains-back" /></svg></div></div></div>
+  <div class="tee-mockup black" data-mockup="tee-itsmassive-front-black"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee black"><svg viewBox="0 0 1200 1600"><use href="#tee-itsmassive-front" /></svg></div></div>
+  <div class="tee-pair" data-mockup="tee-itsmassive-back-black"><div class="tee-mockup black"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee black"><svg viewBox="0 0 1200 1600"><use href="#tee-itsmassive-front" /></svg></div></div><div class="tee-mockup back black"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt-back" /></svg><div class="tee black"><svg viewBox="0 0 1200 1600"><use href="#tee-itsmassive-back" /></svg></div></div></div>
+  <div class="tee-mockup orange" data-mockup="tee-itsmassive-front-orange"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee orange"><svg viewBox="0 0 1200 1600"><use href="#tee-itsmassive-front" /></svg></div></div>
+  <div class="tee-pair" data-mockup="tee-itsmassive-back-orange"><div class="tee-mockup orange"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee orange"><svg viewBox="0 0 1200 1600"><use href="#tee-itsmassive-front" /></svg></div></div><div class="tee-mockup back orange"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt-back" /></svg><div class="tee orange"><svg viewBox="0 0 1200 1600"><use href="#tee-itsmassive-back" /></svg></div></div></div>
+  <div class="tee-mockup white" data-mockup="tee-itsmassive-front-white"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee white"><svg viewBox="0 0 1200 1600"><use href="#tee-itsmassive-front" /></svg></div></div>
+  <div class="tee-pair" data-mockup="tee-itsmassive-back-white"><div class="tee-mockup white"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt" /></svg><div class="tee white"><svg viewBox="0 0 1200 1600"><use href="#tee-itsmassive-front" /></svg></div></div><div class="tee-mockup back white"><svg class="shirt" viewBox="-18 -1.5 36 32"><use href="#tee-shirt-back" /></svg><div class="tee white"><svg viewBox="0 0 1200 1600"><use href="#tee-itsmassive-back" /></svg></div></div></div>
   <!-- Each tote dark and white; the mug from both sides (the handle on the left shows the file's left copy); the
        bottle from the front and turned a little, so the sticker runs round its side -->
   <div class="item-mockup totes" data-mockup="tote">
@@ -1995,10 +2190,11 @@ html[data-only] .proof.pajamas, html[data-only] .proof.brochure, html[data-only]
   // The slogan tees' fading mountains: each path[data-fade] (pitch, the radius at the top, angle, the box x y width
   // height, the smallest radius that prints, the fade's curve) gets a dot at every point of the same turned grid in
   // the box, its radius falling from the top to nothing at the bottom: top · (1 − t^curve), t going 0 to 1 down the
-  // box. The dots at the top overlap, so the ridge reads solid. All drawn the same way round, so they add up.
+  // box. The dots at the top overlap, so the ridge reads solid. All drawn the same way round, so they add up. An 11th
+  // value of -1 turns the fade over: solid at the bottom, fading out upward (Massive Gains' plates).
   (() => {
     for (const path of document.querySelectorAll("path[data-fade]")) {
-      const [pitch, top, angle, x, y, w, h, min, curve] = path.dataset.fade.split(" ").map(Number);
+      const [pitch, top, angle, x, y, w, h, min, curve, dir = 1] = path.dataset.fade.split(" ").map(Number);
       const [cos, sin] = [Math.cos((angle * Math.PI) / 180), Math.sin((angle * Math.PI) / 180)];
       const grid = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([px, py]) => [px * cos + py * sin, -px * sin + py * cos]);
       const span = (k) => [Math.floor(Math.min(...grid.map((c) => c[k])) / pitch) - 1, Math.ceil(Math.max(...grid.map((c) => c[k])) / pitch) + 1];
@@ -2009,7 +2205,7 @@ html[data-only] .proof.pajamas, html[data-only] .proof.brochure, html[data-only]
         for (let j = j0; j <= j1; j++) {
           const [u, v] = [(i + 0.5) * pitch, (j + 0.5) * pitch];
           const [cx, cy] = [u * cos - v * sin, u * sin + v * cos];
-          const t = (cy - y) / h;
+          const t = dir < 0 ? 1 - (cy - y) / h : (cy - y) / h;
           if (cx < x - top || cx > x + w + top || t < 0 || t > 1) continue;
           const r = f(top * (1 - Math.pow(t, curve)));
           if (r < min) continue;

@@ -90,13 +90,33 @@ const TEE_SIDES = [
   { id: "back-404", name: "Back · 404" },
 ];
 
+/** A slogan T-shirt's files, front and back in each colour, as merch.html names them: tee-<slogan>-<side>-<colour> */
+function sloganDesigns(slogan: string): MerchDesign[] {
+  return TEE_COLOURS.flatMap(({ id, name, ground }) => [
+    { file: `tee-${slogan}-front-${id}`, name: `Front · ${name}`, ground },
+    { file: `tee-${slogan}-back-${id}`, name: `Back · ${name}`, ground },
+  ]);
+}
+
 /**
- * A slogan T-shirt (Black only, for now): its front and back, as merch.html names their files: tee-<slogan>-<side>-black.
- * Its first mockup is the front; the back's shows it beside the front.
+ * Its mockups on the T-shirt or the tank top, each in every colour: merch.html's back beside the front
+ * (<garment>-<slogan>-back-<colour>), so the product opens on both sides; then its front alone
+ * (<garment>-<slogan>-front-<colour>).
  */
+function sloganMockups(garment: "tee" | "tank", slogan: string) {
+  const both = (id: string) => [`tee-${slogan}-front-${id}`, `tee-${slogan}-back-${id}`];
+  return [
+    ...TEE_COLOURS.map(({ id, name }) => ({ id: `${garment}-${slogan}-back-${id}`, name: `Back · ${name}`, designs: both(id) })),
+    ...TEE_COLOURS.map(({ id, name }) => ({
+      id: `${garment}-${slogan}-front-${id}`,
+      name: `Front · ${name}`,
+      designs: [`tee-${slogan}-front-${id}`],
+    })),
+  ];
+}
+
+/** A slogan T-shirt, in the T-shirt's three colours, front and back */
 function sloganTee(slogan: string, name: string, about: string): MerchProduct {
-  const file = (side: string) => `tee-${slogan}-${side}-black`;
-  const ground = "#1b1b1c";
   return {
     id: `tee-${slogan}`,
     name: `T-shirt · ${name}`,
@@ -104,21 +124,15 @@ function sloganTee(slogan: string, name: string, about: string): MerchProduct {
       name: "Printful, Comfort Colors 1717",
       url: "https://www.printful.com/custom/mens/t-shirts/unisex-garment-dyed-heavyweight-shirt-comfort-colors-1717",
     },
-    specs: ["Black, S–4XL", "Front and back, 12 × 16 in (30.5 × 40.6 cm)", "PNG at 300 dpi, DTG"],
+    specs: ["Black, Terracotta or White, S–4XL", "Front and back, 12 × 16 in (30.5 × 40.6 cm)", "PNG at 300 dpi, DTG"],
     notes: `${about} The front print is included in the price; a back adds $5.95 a shirt.`,
     steps: [
-      "On Printful, pick Black.",
-      "Upload the Front PNG to Front print, and the Back PNG to Back print.",
+      "On Printful, pick the colour: Black, Terracotta (the logo’s coral) or White.",
+      "Upload that colour’s Front PNG to Front print, and its Back PNG to Back print.",
       "Leave each file where it lands: it’s the whole print area, with the design already in place.",
     ],
-    designs: [
-      { file: file("front"), name: "Front", ground },
-      { file: file("back"), name: "Back", ground },
-    ],
-    mockups: [
-      { id: file("front"), name: "Front", designs: [file("front")] },
-      { id: file("back"), name: "Back", designs: [file("front"), file("back")] },
-    ],
+    designs: sloganDesigns(slogan),
+    mockups: sloganMockups("tee", slogan),
   };
 }
 
@@ -147,50 +161,6 @@ const PAJAMA_NOTES =
   "Printful prints the fabric for each order, then cuts and sews it. npm run merch:printful writes every garment’s print files to output/printful/<print>-<ground>/<garment>/, one per placement: open the garment on Printful, upload each file into the placement of the same name, and pick the trim (White on dark, Black on white; the shirt’s and joggers’ thread matches the ground). The Design Maker then makes the mockups. The dark ground is printed onto white fabric, so a stretched seam can show a little white.";
 
 export const PRODUCTS: MerchProduct[] = [
-  {
-    id: "button",
-    name: '1" button',
-    vendor: { name: "Affordable Buttons", url: "https://affordablebuttons.com/product/custom-round-button-438" },
-    specs: ["1.31 in square, full bleed", "1 in face, the rest wraps round the edge", "Their r100 template"],
-    notes:
-      "Upload the PDF. They ask for CMYK and these files are RGB, so check the colours on their proof (or pay the $10 proof check).",
-    guides: { art: 1.31, face: 1, safe: 0.94 },
-    designs: round("button"),
-  },
-  {
-    id: "pin",
-    name: '1" round pin',
-    vendor: { name: "Wizard Pins, USA Rush Printed", url: "https://wizardpins.com/products/usa-rush-pins" },
-    specs: ["1.125 in square", "1 in circle, 1/16 in bleed", "Digital print"],
-    notes:
-      "Pick the 1 in circle, silver or gold tone. Their template is on request: ask for it and check the bleed before ordering.",
-    guides: { art: 1.125, face: 1, safe: 0.875 },
-    designs: round("pin"),
-  },
-  {
-    id: "enamel",
-    name: "Soft enamel pin",
-    vendor: { name: "PinsFast", url: "https://pinsfast.com/soft-enamel-pins/" },
-    specs: ["1.25 in wide", "Die-cut to the outline", "Colour mockup, vector"],
-    notes:
-      "Black nickel plating, cut to the outer outline. Enamel: orange #F38165 (the logo gradient’s midpoint, nearest Pantone) and white #FFFFFF. Their artist redraws the file and sends a proof.",
-    designs: DESIGNS.map((design) => ({ file: `enamel-${design.id}`, name: design.name })),
-  },
-  {
-    id: "sticker",
-    name: "Sticker",
-    specs: ["10 × 5 cm artboard", "Die-cut to the outline", "Vector PDF or SVG"],
-    notes:
-      "No vendor picked yet. Order a die-cut sticker at 10 × 5 cm and upload the PDF or SVG: everything outside the outline is transparent and gets cut away.",
-    wide: true,
-    svg: true,
-    designs: [
-      { file: "sticker-logo-black", name: "Logo · Black" },
-      { file: "sticker-logo-white", name: "Logo · White" },
-      { file: "sticker-halftone-black", name: "Halftone · Black" },
-      { file: "sticker-halftone-white", name: "Halftone · White" },
-    ],
-  },
   {
     id: "tee",
     name: "T-shirt",
@@ -238,6 +208,11 @@ export const PRODUCTS: MerchProduct[] = [
     ),
   },
   sloganTee(
+    "itsmassive",
+    "It’s Massive",
+    "It’s Massive on the front, at the foot of the logo’s mountain, all in halftone; on the back, “Ask me what’s Massive” over joinmassive.com.",
+  ),
+  sloganTee(
     "default",
     "Massive by Default",
     "The slogan on the front; on the back, the fading mountain over +195 countries, <600ms, 99.8% success and 100% ethical.",
@@ -247,6 +222,77 @@ export const PRODUCTS: MerchProduct[] = [
     "Too Big to Rate Limit",
     "The slogan on the front, as wide as the print area; on the back, a pop-up titled joinmassive.com: “Warning: Use Massive for massive requests only”.",
   ),
+  sloganTee(
+    "gains",
+    "Massive Gains",
+    "Massive Gains on a barbell over Heavy bandwidth only, on the front; on the back, the mountain over a training split: Scrape, Scale, Ship, Repeat, all ticked.",
+  ),
+  {
+    id: "tank-gains",
+    name: "Tank top · Massive Gains",
+    vendor: {
+      name: "Printful, Comfort Colors 9360",
+      url: "https://www.printful.com/custom/mens/tank-tops/unisex-garment-dyed-tank-top-comfort-colors-9360",
+    },
+    specs: [
+      "Black, Terracotta or White, XS–3XL",
+      "Front and back, 14 × 16 in (35.6 × 40.6 cm) from L to 3XL",
+      "The T-shirt’s PNGs at 300 dpi, DTG",
+    ],
+    notes:
+      "The Massive Gains T-shirt’s files, on the same brand’s garment-dyed tank top. Its print area is smaller below L (10.70 × 12.23 in at XS), so there the print comes out smaller. $18.43 a tank on Printful, one print included.",
+    steps: [
+      "On Printful, pick the colour: Black, Terracotta or White.",
+      "Upload that colour’s Front PNG to Front print, and its Back PNG to Back print.",
+      "Centre each file across the print area, its top at the area’s top: it’s the T-shirt’s 12 × 16 in, narrower than the tank’s 14 × 16.",
+    ],
+    designs: sloganDesigns("gains"),
+    mockups: sloganMockups("tank", "gains"),
+  },
+  {
+    id: "button",
+    name: '1" button',
+    vendor: { name: "Affordable Buttons", url: "https://affordablebuttons.com/product/custom-round-button-438" },
+    specs: ["1.31 in square, full bleed", "1 in face, the rest wraps round the edge", "Their r100 template"],
+    notes:
+      "Upload the PDF. They ask for CMYK and these files are RGB, so check the colours on their proof (or pay the $10 proof check).",
+    guides: { art: 1.31, face: 1, safe: 0.94 },
+    designs: round("button"),
+  },
+  {
+    id: "pin",
+    name: '1" round pin',
+    vendor: { name: "Wizard Pins, USA Rush Printed", url: "https://wizardpins.com/products/usa-rush-pins" },
+    specs: ["1.125 in square", "1 in circle, 1/16 in bleed", "Digital print"],
+    notes:
+      "Pick the 1 in circle, silver or gold tone. Their template is on request: ask for it and check the bleed before ordering.",
+    guides: { art: 1.125, face: 1, safe: 0.875 },
+    designs: round("pin"),
+  },
+  {
+    id: "enamel",
+    name: "Soft enamel pin",
+    vendor: { name: "PinsFast", url: "https://pinsfast.com/soft-enamel-pins/" },
+    specs: ["1.25 in wide", "Die-cut to the outline", "Colour mockup, vector"],
+    notes:
+      "Black nickel plating, cut to the outer outline. Enamel: orange #F38165 (the logo gradient’s midpoint, nearest Pantone) and white #FFFFFF. Their artist redraws the file and sends a proof.",
+    designs: DESIGNS.map((design) => ({ file: `enamel-${design.id}`, name: design.name })),
+  },
+  {
+    id: "sticker",
+    name: "Sticker",
+    specs: ["10 × 5 cm artboard", "Die-cut to the outline", "Vector PDF or SVG"],
+    notes:
+      "No vendor picked yet. Order a die-cut sticker at 10 × 5 cm and upload the PDF or SVG: everything outside the outline is transparent and gets cut away.",
+    wide: true,
+    svg: true,
+    designs: [
+      { file: "sticker-logo-black", name: "Logo · Black" },
+      { file: "sticker-logo-white", name: "Logo · White" },
+      { file: "sticker-halftone-black", name: "Halftone · Black" },
+      { file: "sticker-halftone-white", name: "Halftone · White" },
+    ],
+  },
   {
     id: "tote",
     name: "Tote bag",

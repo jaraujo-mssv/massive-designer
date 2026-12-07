@@ -191,7 +191,7 @@ const PAJAMA_NOTES =
 export const PRODUCTS: MerchProduct[] = [
   {
     id: "tee",
-    name: "T-shirt",
+    name: "T-shirt · Original",
     vendor: {
       name: "Printful, Comfort Colors 1717",
       url: "https://www.printful.com/custom/mens/t-shirts/unisex-garment-dyed-heavyweight-shirt-comfort-colors-1717",

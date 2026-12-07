@@ -244,9 +244,9 @@ export function LandingPage() {
   return (
     <main className="mx-auto max-w-6xl space-y-12 px-4 py-8 md:px-6 md:py-12">
       <Toaster position="top-center" richColors />
-      <Section id="tools" title="Tools" intro="Make it here: each tool keeps to the brand for you.">
+      <section id="tools" aria-label="Tools">
         <ToolGrid />
-      </Section>
+      </section>
 
       <header className="max-w-3xl">
         <h1 className="text-3xl font-black tracking-[-0.03em] text-text-primary md:text-4xl">Massive brand kit</h1>

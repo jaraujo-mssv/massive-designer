@@ -37,7 +37,9 @@ export interface MerchProduct {
   printFile?: string;
   designs: MerchDesign[];
   /**
-   * Its mockups, when there's more than the one named after the product: each a [data-mockup] in merch.html.
+   * Its mockups, when there's more than the one named after the product: each a [data-mockup] in merch.html or a
+   * photo from `npm run merch:mockups`. In the order the tab shows them (the first is also the sidebar's): the
+   * generated photos, then the drawn mockups of every view, then the drawn mockups of one view each.
    * `designs`: the files it shows (their `file`), the ones listed under it; without it, all of them.
    */
   mockups?: { id: string; name: string; designs?: string[] }[];
@@ -99,13 +101,14 @@ function sloganDesigns(slogan: string): MerchDesign[] {
 }
 
 /**
- * Its mockups on the T-shirt or the tank top, each in every colour: merch.html's back beside the front
- * (<garment>-<slogan>-back-<colour>), so the product opens on both sides; then its front alone
- * (<garment>-<slogan>-front-<colour>).
+ * Its mockups on the T-shirt or the tank top, each in every colour: the photos of it worn, front and back
+ * (`npm run merch:mockups -- --only=worn`, <garment>-<slogan>-worn-<colour>); then merch.html's back beside the
+ * front (<garment>-<slogan>-back-<colour>); then its front alone (<garment>-<slogan>-front-<colour>).
  */
 function sloganMockups(garment: "tee" | "tank", slogan: string) {
   const both = (id: string) => [`tee-${slogan}-front-${id}`, `tee-${slogan}-back-${id}`];
   return [
+    ...TEE_COLOURS.map(({ id, name }) => ({ id: `${garment}-${slogan}-worn-${id}`, name: `Worn · ${name}`, designs: both(id) })),
     ...TEE_COLOURS.map(({ id, name }) => ({ id: `${garment}-${slogan}-back-${id}`, name: `Back · ${name}`, designs: both(id) })),
     ...TEE_COLOURS.map(({ id, name }) => ({
       id: `${garment}-${slogan}-front-${id}`,
@@ -203,9 +206,20 @@ export const PRODUCTS: MerchProduct[] = [
     designs: TEE_COLOURS.flatMap(({ id, name, ground }) =>
       TEE_SIDES.map((side) => ({ file: `tee-${side.id}-${id}`, name: `${side.name} · ${name}`, ground })),
     ),
-    mockups: TEE_COLOURS.flatMap(({ id, name }) =>
-      TEE_SIDES.map((side) => ({ id: `tee-${side.id}-${id}`, name: `${side.name} · ${name}`, designs: [`tee-${side.id}-${id}`] })),
-    ),
+    // Each colour's photos worn, the front and each back (tee-<back>-worn-<colour>); then each side alone. No drawn
+    // mockup shows both sides.
+    mockups: [
+      ...TEE_COLOURS.flatMap(({ id, name }) =>
+        TEE_SIDES.filter((side) => side.id !== "front").map((side) => ({
+          id: `tee-${side.id.replace("back-", "")}-worn-${id}`,
+          name: `Worn · ${side.name.replace("Back · ", "")} · ${name}`,
+          designs: [`tee-front-${id}`, `tee-${side.id}-${id}`],
+        })),
+      ),
+      ...TEE_COLOURS.flatMap(({ id, name }) =>
+        TEE_SIDES.map((side) => ({ id: `tee-${side.id}-${id}`, name: `${side.name} · ${name}`, designs: [`tee-${side.id}-${id}`] })),
+      ),
+    ],
   },
   sloganTee(
     "itsmassive",

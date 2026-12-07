@@ -88,7 +88,8 @@ before changing a design. `npm run merch` writes the PDFs, PNGs and SVGs to `pub
 `thumbs/`, `scripts/merch/thumbs.mjs`), which the live
 Merch tab serves, so commit them. `npm run merch:printful` then cuts the prints into Printful's print files, one per
 placement of each garment (listed in `src/tools/merch/app/printful.ts`), in `output/printful/`, not committed.
-`npm run merch:mockups` makes desk photos through ElevenLabs and costs credits: run it only when asked.
+`npm run merch:mockups` makes desk photos through ElevenLabs, and with `-- --only=worn` each shirt worn, front and back
+in one photo per colour (`mockups/worn.txt`); it costs credits: run it only when asked.
 The promo card (A6, for Reads) is two designs that share a `data-print`: `npm run merch -- card` renders just those and
 writes the file to upload, a two-page CMYK PDF with trim and bleed boxes (`scripts/merch/cmyk-pdf.mjs`, on a Mac, for its
 CMYK profile). After any change to the back, test the QR on that PDF. The cabinet card (A6 flat, A7 folded) works the same way:

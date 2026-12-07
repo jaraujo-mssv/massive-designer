@@ -57,8 +57,8 @@ npm start            # the whole site with every API, as Railway runs it (PORT, 
 - No env vars are needed for the app. `.env` (see `.env.example`) only holds `ELEVENLABS_API_KEY`,
   `ELEVENLABS_IMAGE_API_KEY` and `GOOGLE_AI_API_KEY`, for `npm run content:photos`, `npm run video:voice` and
   `npm run merch:mockups`.
-- `npm run merch:mockups` makes the Merch tab's desk photos (`public/merch-files/mockups/`) through ElevenLabs (GPT Image 2)
-  from the rendered designs, with `ELEVENLABS_IMAGE_API_KEY` (the general key lacks the `image_video_generation`
+- `npm run merch:mockups` makes the Merch tab's desk photos (`public/merch-files/mockups/`), and with `-- --only=worn` each
+  shirt worn, front and back, through ElevenLabs (GPT Image 2) from the rendered designs, with `ELEVENLABS_IMAGE_API_KEY` (the general key lacks the `image_video_generation`
   permission). It costs plan credits, so `merch` doesn't run it.
 - `npm run merch:printful` cuts the pajama prints that `merch` renders into Printful's print files, one per placement of
   each garment (`src/tools/merch/app/printful.ts`), in `output/printful/` (about 160 MB, not committed).

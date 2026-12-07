@@ -1,5 +1,6 @@
 // Small previews for the Merch tab's sidebar, which shows a product's mockup, or its first design when it has none:
-// - public/merch-files/thumbs/mockup-<id>.webp: each mockup (mockups/<id>.jpg), a 160 px square from its middle;
+// - public/merch-files/thumbs/mockup-<id>.webp: each mockup (mockups/<id>.jpg), a 160 px square from its middle, or
+//   for a shirt worn (<shirt>-worn-<colour>, the front and the back side by side) from the top of its front;
 // - public/merch-files/thumbs/<file>.webp: each design's PNG fitted inside 160 × 160 on its transparent ground (the tab
 //   draws the design's ground behind it, as its cards do).
 // The PNGs are 300–600 dpi, megabytes each, and the mockups up to a megabyte: too heavy for a list that loads them all.
@@ -38,7 +39,13 @@ export async function writeThumbs() {
     const jpg = resolve(mockupDir, name);
     const thumb = resolve(thumbDir, `mockup-${name.replace(/\.jpg$/, ".webp")}`);
     if ((await mtime(thumb)) >= (await mtime(jpg))) continue;
-    await sharp(jpg).resize(SIZE, SIZE, { fit: "cover", position: "centre" }).webp({ quality: 82 }).toFile(thumb);
+    // A worn shirt's middle is the seam between its two shots: its left half, the front, from the shoulders down.
+    const worn = name.includes("-worn-");
+    const { width, height } = worn ? await sharp(jpg).metadata() : {};
+    await (worn ? sharp(jpg).extract({ left: 0, top: 0, width: Math.floor(width / 2), height }) : sharp(jpg))
+      .resize(SIZE, SIZE, { fit: "cover", position: worn ? "top" : "centre" })
+      .webp({ quality: 82 })
+      .toFile(thumb);
     made++;
   }
   return made;

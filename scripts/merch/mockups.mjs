@@ -1,7 +1,8 @@
-// AI mockups of the merch: one top-down desk photo per product group, made through ElevenLabs (GPT Image 2) from the
-// design PNGs that `npm run merch` renders. It costs plan credits, so it isn't part of `npm run merch`.
+// AI mockups of the merch: one top-down desk photo per product group, and each shirt on a body, made through
+// ElevenLabs (GPT Image 2) from the design PNGs that `npm run merch` renders. It costs plan credits, so it isn't part
+// of `npm run merch`.
 //
-//   npm run merch:mockups [-- --only=button,pin] [--print] [--yes]
+//   npm run merch:mockups [-- --only=button,pin|worn|tee-default] [--colour=black,white] [--print] [--yes]
 //
 // A group's prompt is scripts/merch/mockups/<id>.txt. The script adds the list of its reference images, in the order
 // they're attached (the API takes no text between images). Button and pin faces are sent cropped to the circle that
@@ -15,6 +16,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import * as elevenlabs from "../content/lib/elevenlabs-image.mjs";
+import { cropFaces } from "./crop-faces.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(__dirname, "..", "..");
@@ -30,6 +32,61 @@ const GROUPS = {
   sticker: { what: "the design of a die-cut sticker, cut to its outline" },
 };
 
+// The shirts on a body (--only=worn for all of them): one photo per shirt and colour, <shirt>-worn-<colour>.jpg, the
+// front and the back side by side, from mockups/worn.txt, then cropped below the chin (crop-faces.mjs). Each sends that colour's vector mockups (`flats`, where the
+// prints sit) and its two prints (`front`, `back`), cut to the artwork and laid on the fabric's colour.
+const COLOURS = {
+  black: { name: "black", ground: "#1b1b1c" },
+  orange: { name: "terracotta, a warm soft coral orange", ground: "#ff9364" },
+  white: { name: "white", ground: "#ffffff" },
+};
+const PLACEMENT = "the front centred on the chest, the back centred on the upper back, below the collar.";
+const SHIRTS = {
+  "tee-mountain": {
+    front: "tee-front",
+    back: "tee-back-mountain",
+    flats: ["tee-front", "tee-back-mountain"],
+    person: "The model is a woman in her late twenties with shoulder-length dark curly hair and a calm, natural smile, standing relaxed with her arms by her sides, in plain dark blue jeans.",
+  },
+  "tee-404": {
+    front: "tee-front",
+    back: "tee-back-404",
+    flats: ["tee-front", "tee-back-404"],
+    person: "The model is a man in his early thirties with short brown hair and a short beard, standing relaxed with his arms by his sides, in plain black jeans.",
+  },
+  "tee-default": {
+    front: "tee-default-front",
+    back: "tee-default-back",
+    flats: ["tee-default-back"],
+    person: "The model is a man in his mid-twenties with short black hair, standing relaxed with his arms by his sides, in plain light grey chinos.",
+  },
+  "tee-ratelimit": {
+    front: "tee-ratelimit-front",
+    back: "tee-ratelimit-back",
+    flats: ["tee-ratelimit-back"],
+    person: "The model is a woman in her thirties with straight black hair tied back, standing relaxed with her arms by her sides, in plain dark blue jeans.",
+  },
+  "tee-gains": {
+    front: "tee-gains-front",
+    back: "tee-gains-back",
+    flats: ["tee-gains-back"],
+    person: "The model is an athletic man in his late twenties with a shaved head, standing relaxed with his arms by his sides, in grey sweat shorts.",
+  },
+  "tee-itsmassive": {
+    front: "tee-itsmassive-front",
+    back: "tee-itsmassive-back",
+    flats: ["tee-itsmassive-back"],
+    person: "The model is a woman in her mid-twenties with long wavy auburn hair, standing relaxed with her arms by her sides, in plain black trousers.",
+  },
+  "tank-gains": {
+    garment: "tank top",
+    front: "tee-gains-front",
+    back: "tee-gains-back",
+    flats: ["tank-gains-back"],
+    person: "The model is a muscular man in his thirties with short dark hair and toned arms, standing relaxed with his arms by his sides, in black athletic shorts.",
+  },
+};
+
 const die = (msg) => {
   console.error(`[mockups] ${msg}`);
   process.exit(1);
@@ -41,9 +98,13 @@ for (const arg of process.argv.slice(2)) {
   if (!m) die(`unexpected argument: ${arg}`);
   flags[m[1]] = m[2] ?? true;
 }
-const only = typeof flags.only === "string" ? flags.only.split(",").map((s) => s.trim()) : Object.keys(GROUPS);
-const unknown = only.filter((id) => !GROUPS[id]);
-if (unknown.length) die(`no group named ${unknown.join(", ")}. Groups: ${Object.keys(GROUPS).join(", ")}`);
+const NAMES = [...Object.keys(GROUPS), "worn", ...Object.keys(SHIRTS)];
+const only = typeof flags.only === "string" ? flags.only.split(",").map((s) => s.trim()) : [...Object.keys(GROUPS), "worn"];
+const unknown = only.filter((id) => !NAMES.includes(id));
+if (unknown.length) die(`no group named ${unknown.join(", ")}. Groups: ${NAMES.join(", ")}`);
+const colours = typeof flags.colour === "string" ? flags.colour.split(",").map((s) => s.trim()) : Object.keys(COLOURS);
+const badColour = colours.filter((c) => !COLOURS[c]);
+if (badColour.length) die(`no colour named ${badColour.join(", ")}. Colours: ${Object.keys(COLOURS).join(", ")}`);
 
 /** "button-logo-dark" → "Logo · Dark" */
 const designName = (file, id) =>
@@ -67,8 +128,51 @@ async function faceOf(src, out, art) {
   return out;
 }
 
+/** A shirt print, cut to its artwork with a margin and laid on the fabric's colour, at most 1600 px. */
+async function printOn(file, ground, out) {
+  const { data, info } = await sharp(resolve(pngDir, `${file}.png`)).trim({ threshold: 1 }).png().toBuffer({ resolveWithObject: true });
+  // sharp resizes before it extends, and flattens before it extends: the margin is the ground's colour, 8% of the side.
+  const pad = Math.round((Math.min(1600, Math.max(info.width, info.height)) * 0.08));
+  await sharp(data)
+    .flatten({ background: ground })
+    .resize(1600, 1600, { fit: "inside", withoutEnlargement: true })
+    .extend({ top: pad, bottom: pad, left: pad, right: pad, background: ground })
+    .png()
+    .toFile(out);
+  return out;
+}
+
 const jobs = [];
-for (const id of only) {
+const shirts = Object.keys(SHIRTS).filter((id) => only.includes(id) || only.includes("worn"));
+if (shirts.length) await mkdir(resolve(refsDir, "worn"), { recursive: true });
+for (const id of shirts) {
+  const shirt = SHIRTS[id];
+  const garment = shirt.garment ?? "T-shirt";
+  for (const colour of colours) {
+    const { name, ground } = COLOURS[colour];
+    const refs = shirt.flats.map((flat) => resolve(outDir, `${flat}-${colour}.jpg`));
+    refs.push(await printOn(`${shirt.front}-${colour}`, ground, resolve(refsDir, "worn", `${shirt.front}-${colour}.png`)));
+    refs.push(await printOn(`${shirt.back}-${colour}`, ground, resolve(refsDir, "worn", `${shirt.back}-${colour}.png`)));
+    const list = [
+      ...shirt.flats.map((flat, i) =>
+        shirt.flats.length > 1
+          ? `Image ${i + 1}: the flat mockup of the ${garment}'s ${i ? "back" : "front"}, where its print sits.`
+          : `Image ${i + 1}: the flat mockup of the ${garment}, front and back, where the prints sit.`,
+      ),
+      `Image ${shirt.flats.length + 1}: the front print, on the fabric's colour.`,
+      `Image ${shirt.flats.length + 2}: the back print, on the fabric's colour.`,
+    ].join("\n");
+    const prompt = readFileSync(resolve(__dirname, "mockups", "worn.txt"), "utf8")
+      .trim()
+      .replaceAll("{garment}", garment)
+      .replaceAll("{colour}", name)
+      .replaceAll("{person}", shirt.person)
+      .replaceAll("{placement}", PLACEMENT);
+    const jobId = `${id}-worn-${colour}`;
+    jobs.push({ id: jobId, refs, prompt: `${prompt}\n\nThe reference images, in the order attached:\n${list}`, out: resolve(outDir, `${jobId}.jpg`), worn: true });
+  }
+}
+for (const id of only.filter((id) => GROUPS[id])) {
   const group = GROUPS[id];
   const files = readdirSync(pngDir)
     .filter((f) => f.startsWith(`${id}-`) && f.endsWith(".png"))
@@ -117,6 +221,8 @@ for (const j of jobs) {
       unlinkSync(file);
     }
     console.log(`  ✓ ${j.id} → ${j.out}`);
+    // The faces are cropped off (crop-faces.mjs), the photo as generated kept in output/merch/worn-originals/
+    if (j.worn) console.log((await cropFaces([j.id], { fresh: true })).join("\n"));
   } catch (e) {
     failed++;
     console.log(`  ✗ ${j.id}: ${elevenlabs.redact(e.message)}`);

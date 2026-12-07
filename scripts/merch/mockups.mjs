@@ -70,7 +70,7 @@ const SHIRTS = {
     front: "tee-gains-front",
     back: "tee-gains-back",
     flats: ["tee-gains-back"],
-    person: "The model is an athletic man in his late twenties with a shaved head, standing relaxed with his arms by his sides, in grey sweat shorts.",
+    person: "The model is a muscular man in his late twenties with a shaved head, a broad chest and shoulders and big, toned arms filling the sleeves, standing relaxed with his arms by his sides, in grey sweat shorts.",
   },
   "tee-itsmassive": {
     front: "tee-itsmassive-front",

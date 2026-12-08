@@ -296,6 +296,14 @@ function NotesTable({ table }: { table: NonNullable<MerchProduct["table"]> }) {
 
 const sectionId = (id: string) => `merch-${id}`;
 
+/** The products in the order the tab shows them: the live ones, then the archived ones, under their own heading */
+const LIVE = PRODUCTS.filter((product) => !product.archived);
+const ARCHIVED = PRODUCTS.filter((product) => product.archived);
+const ORDERED = [...LIVE, ...ARCHIVED];
+
+/** Archived products stay usable, just quieter: dimmed until pointed at or focused */
+const DIMMED = "opacity-50 transition-opacity hover:opacity-100 focus-within:opacity-100";
+
 /**
  * The product, small and square (thumbs.mjs makes the images): its first mockup, the one its section shows first, or
  * with none, its first design on its ground as its card has it. A tall design (a tote's strip, its front over its
@@ -333,28 +341,37 @@ function SectionThumb({ product }: { product: MerchProduct }) {
   );
 }
 
-/** One entry per product, each a jump to its section. `active` is the section in view. */
+/** One entry per product, each a jump to its section, the archived ones last and dimmed. `active` is the section in view. */
 function SectionList({ active, onJump }: { active: string; onJump: (id: string) => void }) {
+  const entry = (product: MerchProduct) => (
+    <button
+      key={product.id}
+      onClick={() => onJump(product.id)}
+      aria-current={product.id === active ? "location" : undefined}
+      className={`flex w-full items-center gap-2.5 rounded-lg border px-2 py-1.5 text-left transition-colors ${
+        product.id === active ? "border-brand/30 bg-surface-2" : "border-transparent hover:bg-surface-2"
+      } ${product.archived && product.id !== active ? DIMMED : ""}`}
+    >
+      <SectionThumb product={product} />
+      <span className="flex min-w-0 flex-col">
+        <span className="truncate text-sm text-text-primary">{product.name}</span>
+        <span className="truncate font-mono text-[10px] text-text-dim">
+          {[`${product.designs.length} design${product.designs.length === 1 ? "" : "s"}`, product.vendor?.name].filter(Boolean).join(" · ")}
+        </span>
+      </span>
+    </button>
+  );
   return (
     <nav aria-label="Merch sections" className="p-2">
-      {PRODUCTS.map((product) => (
-        <button
-          key={product.id}
-          onClick={() => onJump(product.id)}
-          aria-current={product.id === active ? "location" : undefined}
-          className={`flex w-full items-center gap-2.5 rounded-lg border px-2 py-1.5 text-left transition-colors ${
-            product.id === active ? "border-brand/30 bg-surface-2" : "border-transparent hover:bg-surface-2"
-          }`}
-        >
-          <SectionThumb product={product} />
-          <span className="flex min-w-0 flex-col">
-            <span className="truncate text-sm text-text-primary">{product.name}</span>
-            <span className="truncate font-mono text-[10px] text-text-dim">
-              {[`${product.designs.length} design${product.designs.length === 1 ? "" : "s"}`, product.vendor?.name].filter(Boolean).join(" · ")}
-            </span>
-          </span>
-        </button>
-      ))}
+      {LIVE.map(entry)}
+      {ARCHIVED.length > 0 && (
+        <>
+          <div className="mx-2 mt-3 mb-1 border-t border-border-subtle pt-3 text-xs font-semibold uppercase tracking-widest text-text-dim">
+            Archived
+          </div>
+          {ARCHIVED.map(entry)}
+        </>
+      )}
     </nav>
   );
 }
@@ -410,7 +427,10 @@ function ProductDetails({ product }: { product: MerchProduct }) {
  */
 function ProductSection({ product }: { product: MerchProduct }) {
   return (
-    <section id={sectionId(product.id)} className="@container border-t border-border-subtle px-3 py-5 md:px-6 md:py-7">
+    <section
+      id={sectionId(product.id)}
+      className={`@container border-t border-border-subtle px-3 py-5 md:px-6 md:py-7 ${product.archived ? DIMMED : ""}`}
+    >
       <h2 className="text-lg md:text-xl">{product.name}</h2>
       <div className="mt-4 grid max-w-7xl items-start gap-6 @4xl:grid-cols-2 @4xl:gap-8">
         <ProductMedia product={product} />
@@ -426,7 +446,7 @@ function ProductSection({ product }: { product: MerchProduct }) {
  */
 export default function App() {
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [active, setActive] = useState(PRODUCTS[0].id);
+  const [active, setActive] = useState(ORDERED[0].id);
   // State, not a ref: phones and desktop draw the main area in different trees, so it remounts.
   const [main, setMain] = useState<HTMLDivElement | null>(null);
   const [params, setParams] = useSearchParams();
@@ -447,12 +467,12 @@ export default function App() {
     const onScroll = () => {
       const line = main.getBoundingClientRect().top + main.clientHeight / 3;
       const atBottom = main.scrollTop > 0 && main.scrollTop + main.clientHeight >= main.scrollHeight - 2;
-      let current = PRODUCTS[0].id;
-      for (const product of PRODUCTS) {
+      let current = ORDERED[0].id;
+      for (const product of ORDERED) {
         const top = document.getElementById(sectionId(product.id))?.getBoundingClientRect().top;
         if (top !== undefined && top <= line) current = product.id;
       }
-      setActive(atBottom ? PRODUCTS[PRODUCTS.length - 1].id : current);
+      setActive(atBottom ? ORDERED[ORDERED.length - 1].id : current);
     };
     onScroll();
     main.addEventListener("scroll", onScroll, { passive: true });
@@ -501,9 +521,20 @@ export default function App() {
             It’s Massive and the sleepy mountains. Each one is sized to its vendor’s template, ready to upload.
           </p>
         </header>
-        {PRODUCTS.map((product) => (
+        {LIVE.map((product) => (
           <ProductSection key={product.id} product={product} />
         ))}
+        {ARCHIVED.length > 0 && (
+          <>
+            <div className="space-y-1 border-t-4 border-border-subtle px-3 pt-8 pb-3 md:px-6 md:pt-12">
+              <h2 className="text-xs font-semibold uppercase tracking-widest text-text-dim">Archived</h2>
+              <p className="max-w-3xl text-sm text-text-dim">Done with, as their event has passed or the design was set aside: kept here for reference and reprints.</p>
+            </div>
+            {ARCHIVED.map((product) => (
+              <ProductSection key={product.id} product={product} />
+            ))}
+          </>
+        )}
       </div>
     </SidebarLayout>
   );

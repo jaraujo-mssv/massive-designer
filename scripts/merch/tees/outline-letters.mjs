@@ -2,13 +2,14 @@
 // the mountain, as plain paths, so the PDF that Chromium writes is vector and every viewer draws it the same (an SVG mask
 // comes out as a raster soft mask that some viewers misplace or drop). For each design below, writes two paths into
 // merch.html: #<id>-letters, the letters, and #<id>-mountain-shape, the logo's mountain less the letters grown by its
-// gap, in the icon's own units so it keeps the logo gradient. A halftone isn't cut here: merch.html clips it with real
-// circles.
+// gap, in the icon's own units so it keeps the logo gradient. A design with a ring and no icon (a jersey's number) gets
+// #<id>-ring instead: its outline, the letters grown by the ring less the letters, so a halftone inside them shows the
+// shirt between its dots. A halftone isn't cut here: merch.html clips it with real circles.
 //
 //   npm i --no-save clipper-lib && node scripts/merch/tees/outline-letters.mjs
 //
 // Run it after changing a design's lines, gap or placement below, which must match its group in merch.html. fontkit
-// comes with hyperframes; the font is Outfit Black, the static file Google Fonts serves.
+// comes with hyperframes; the font is Outfit Black, or a design's own, the static file Google Fonts serves.
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
@@ -22,8 +23,10 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const html = resolve(__dirname, "..", "merch.html");
 
 // Each design in its own units, as its old <text> set the lines: centred on x, the baseline at y, slanted with
-// skewX(SKEW) from the baseline. icon: where #icon (viewBox 0 11.12 283.38 112.47) is drawn, its top-left and width.
-// minPiece: the smallest piece of mountain kept, as a square's side (the solid designs; a halftone hides specks).
+// skewX(SKEW) from the baseline (or the design's skew), a line's tracking added between its letters. font: its Google
+// Fonts family, if not Outfit Black. icon: where #icon (viewBox 0 11.12 283.38 112.47) is drawn, its top-left and
+// width. minPiece: the smallest piece of mountain kept, as a square's side (the solid designs; a halftone hides specks).
+// ring: the outline's width, mitred as an SVG stroke is.
 const DESIGNS = [
   {
     // #tee-back-404, in hundredths of an inch before its scale
@@ -47,6 +50,29 @@ const DESIGNS = [
     minPiece: 16,
     icon: { x: 50, y: 100, width: 1100 },
   },
+  {
+    // #tee-askme-front: It's Massive's front without IT'S
+    id: "tee-askme-front",
+    lines: [{ text: "MASSIVE", size: 183.2, x: 585.9, y: 602.1 }],
+    gap: 8,
+    minPiece: 16,
+    icon: { x: 50, y: 100, width: 1100 },
+  },
+  {
+    // #tee-gains99-back, in the print area's hundredths of an inch: MASSIVE (Arvo Bold, tracked 0.06 em) and the 99
+    // (Graduate, the digits drawn closer) each 11.9 in wide, the 99's ring included, from 0.05 in down
+    id: "tee-gains99-back-name",
+    font: "Arvo:wght@700",
+    skew: 0,
+    lines: [{ text: "MASSIVE", size: 229.7, x: 597.08, y: 180.1, tracking: 13.78 }],
+  },
+  {
+    id: "tee-gains99-back-number",
+    font: "Graduate",
+    skew: 0,
+    lines: [{ text: "99", size: 1096.5, x: 600, y: 1149, tracking: -88.2 }],
+    ring: 36,
+  },
 ];
 const SKEW = -12;
 const VIEWBOX = [0, 11.12, 283.38, 112.47];
@@ -54,10 +80,17 @@ const VIEWBOX = [0, 11.12, 283.38, 112.47];
 const SCALE = 1000; // Clipper works in integers
 const FLATNESS = 0.05; // the most a flattened curve strays, in a design's units
 
-const css = await (await fetch("https://fonts.googleapis.com/css2?family=Outfit:wght@900")).text();
-const fontUrl = /url\((https:[^)]+\.ttf)\)/.exec(css)?.[1];
-if (!fontUrl) throw new Error("no TTF in Google Fonts' CSS for Outfit 900");
-const font = fontkit.create(Buffer.from(await (await fetch(fontUrl)).arrayBuffer()));
+/** A Google Fonts family (as css2 names it: "Outfit:wght@900"), as fontkit reads its static TTF */
+const fonts = new Map();
+async function loadFont(family) {
+  if (!fonts.has(family)) {
+    const css = await (await fetch(`https://fonts.googleapis.com/css2?family=${family}`)).text();
+    const url = /url\((https:[^)]+\.ttf)\)/.exec(css)?.[1];
+    if (!url) throw new Error(`no TTF in Google Fonts' CSS for ${family}`);
+    fonts.set(family, fontkit.create(Buffer.from(await (await fetch(url)).arrayBuffer())));
+  }
+  return fonts.get(family);
+}
 
 const fmt = (n) => (Math.round(n * 100) / 100).toString();
 
@@ -138,7 +171,6 @@ const mountain = [];
   }
 }
 
-const skew = Math.tan((SKEW * Math.PI) / 180);
 const write = (id, d) => {
   const re = new RegExp(`(<path id="${id}"[^>]*\\sd=")[^"]*(")`);
   if (!re.test(updated)) throw new Error(`no <path id="${id}" d="…"> in merch.html`);
@@ -146,15 +178,17 @@ const write = (id, d) => {
 };
 let updated = source;
 
-for (const { id, lines, gap, minPiece, icon } of DESIGNS) {
-  const iconScale = icon.width / VIEWBOX[2];
+for (const { id, lines, gap, minPiece, icon, ring, font: family = "Outfit:wght@900", skew: slant = SKEW } of DESIGNS) {
+  const font = await loadFont(family);
+  const skew = Math.tan((slant * Math.PI) / 180);
 
   // The letters, laid out as Chromium sets a centred SVG <text> (kerned, the anchor half the advance)
   const letters = [];
   for (const line of lines) {
     const run = font.layout(line.text);
     const k = line.size / font.unitsPerEm;
-    const advance = run.positions.reduce((sum, p) => sum + p.xAdvance, 0);
+    const tracking = (line.tracking ?? 0) / k;
+    const advance = run.positions.reduce((sum, p) => sum + p.xAdvance, 0) + tracking * (run.glyphs.length - 1);
     let pen = -advance / 2;
     run.glyphs.forEach((glyph, i) => {
       const pos = run.positions[i];
@@ -170,9 +204,31 @@ for (const { id, lines, gap, minPiece, icon } of DESIGNS) {
         for (let j = 0; j < c.args.length; j += 2) pts.push(place([c.args[j], c.args[j + 1]]));
         letters.push({ op: map[c.command], pts });
       }
-      pen += pos.xAdvance;
+      pen += pos.xAdvance + tracking;
     });
   }
+  write(`${id}-letters`, toD(letters));
+
+  // A ring round the letters (mitred, as an SVG stroke), in the design's own units
+  if (ring) {
+    const union = new ClipperLib.Paths();
+    const c = new ClipperLib.Clipper();
+    c.AddPaths(toPolygons(letters), ClipperLib.PolyType.ptSubject, true);
+    c.Execute(ClipperLib.ClipType.ctUnion, union, ClipperLib.PolyFillType.pftNonZero, ClipperLib.PolyFillType.pftNonZero);
+    const grown = new ClipperLib.Paths();
+    const o = new ClipperLib.ClipperOffset(4, FLATNESS * SCALE);
+    o.AddPaths(union, ClipperLib.JoinType.jtMiter, ClipperLib.EndType.etClosedPolygon);
+    o.Execute(grown, ring * SCALE);
+    const band = new ClipperLib.Paths();
+    const d = new ClipperLib.Clipper();
+    d.AddPaths(grown, ClipperLib.PolyType.ptSubject, true);
+    d.AddPaths(union, ClipperLib.PolyType.ptClip, true);
+    d.Execute(ClipperLib.ClipType.ctDifference, band, ClipperLib.PolyFillType.pftNonZero, ClipperLib.PolyFillType.pftNonZero);
+    write(`${id}-ring`, polygonsToD(band));
+    console.log(`✓ merch.html: #${id}'s letters (${letters.length} commands) and ring (${band.length} outlines)`);
+  }
+  if (!icon) continue;
+  const iconScale = icon.width / VIEWBOX[2];
 
   // The letters into the icon's units, grown by the gap (round), and cut out of the mountain
   const toIcon = ({ X, Y }) => ({
@@ -204,7 +260,6 @@ for (const { id, lines, gap, minPiece, icon } of DESIGNS) {
   const speck = ((minPiece ?? 0) / iconScale) ** 2 * SCALE * SCALE;
   const pieces = cut.filter((p) => Math.abs(ClipperLib.Clipper.Area(p)) >= speck);
 
-  write(`${id}-letters`, toD(letters));
   write(`${id}-mountain-shape`, polygonsToD(pieces));
   console.log(`✓ merch.html: #${id}'s letters (${letters.length} commands) and mountain (${pieces.length} outlines)`);
 }

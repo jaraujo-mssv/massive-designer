@@ -43,6 +43,8 @@ export interface MerchProduct {
    * `designs`: the files it shows (their `file`), the ones listed under it; without it, all of them.
    */
   mockups?: { id: string; name: string; designs?: string[] }[];
+  /** Done with (a past event's, or a design set aside): listed after the rest, under Archived, dimmed */
+  archived?: boolean;
 }
 
 export const pdfUrl = (file: string) => `/merch-files/pdf/${file}.pdf`;
@@ -92,34 +94,44 @@ const TEE_SIDES = [
   { id: "back-404", name: "Back · 404" },
 ];
 
-/** A slogan T-shirt's files, front and back in each colour, as merch.html names them: tee-<slogan>-<side>-<colour> */
-function sloganDesigns(slogan: string): MerchDesign[] {
+/**
+ * A slogan T-shirt's files, front and back in each colour, as merch.html names them: tee-<slogan>-<side>-<colour>.
+ * `front` and `back`: the slogans whose sides it has; `back` null for a shirt with no back.
+ */
+function sloganDesigns(front: string, back: string | null = front): MerchDesign[] {
   return TEE_COLOURS.flatMap(({ id, name, ground }) => [
-    { file: `tee-${slogan}-front-${id}`, name: `Front · ${name}`, ground },
-    { file: `tee-${slogan}-back-${id}`, name: `Back · ${name}`, ground },
+    { file: `tee-${front}-front-${id}`, name: `Front · ${name}`, ground },
+    ...(back ? [{ file: `tee-${back}-back-${id}`, name: `Back · ${name}`, ground }] : []),
   ]);
+}
+
+/** The slogans whose front and back files a shirt uses, when it shares another's: by default its own */
+interface Sides {
+  front?: string;
+  back?: string;
 }
 
 /**
  * Its mockups on the T-shirt or the tank top, each in every colour: the photos of it worn, front and back
  * (`npm run merch:mockups -- --only=worn`, <garment>-<slogan>-worn-<colour>); then merch.html's back beside the
- * front (<garment>-<slogan>-back-<colour>); then its front alone (<garment>-<slogan>-front-<colour>).
+ * front (<garment>-<slogan>-back-<colour>); then its front alone (<garment>-<front>-front-<colour>).
  */
-function sloganMockups(garment: "tee" | "tank", slogan: string) {
-  const both = (id: string) => [`tee-${slogan}-front-${id}`, `tee-${slogan}-back-${id}`];
+function sloganMockups(garment: "tee" | "tank", slogan: string, { front = slogan, back = slogan }: Sides = {}) {
+  const both = (id: string) => [`tee-${front}-front-${id}`, `tee-${back}-back-${id}`];
   return [
     ...TEE_COLOURS.map(({ id, name }) => ({ id: `${garment}-${slogan}-worn-${id}`, name: `Worn · ${name}`, designs: both(id) })),
     ...TEE_COLOURS.map(({ id, name }) => ({ id: `${garment}-${slogan}-back-${id}`, name: `Back · ${name}`, designs: both(id) })),
     ...TEE_COLOURS.map(({ id, name }) => ({
-      id: `${garment}-${slogan}-front-${id}`,
+      id: `${garment}-${front}-front-${id}`,
       name: `Front · ${name}`,
-      designs: [`tee-${slogan}-front-${id}`],
+      designs: [`tee-${front}-front-${id}`],
     })),
   ];
 }
 
-/** A slogan T-shirt, in the T-shirt's three colours, front and back */
-function sloganTee(slogan: string, name: string, about: string): MerchProduct {
+/** A slogan T-shirt, in the T-shirt's three colours, front and back, either side maybe another slogan's */
+function sloganTee(slogan: string, name: string, about: string, sides: Sides = {}): MerchProduct {
+  const { front = slogan, back = slogan } = sides;
   return {
     id: `tee-${slogan}`,
     name: `T-shirt · ${name}`,
@@ -134,13 +146,49 @@ function sloganTee(slogan: string, name: string, about: string): MerchProduct {
       "Upload that colour’s Front PNG to Front print, and its Back PNG to Back print.",
       "Leave each file where it lands: it’s the whole print area, with the design already in place.",
     ],
-    designs: sloganDesigns(slogan),
-    mockups: sloganMockups("tee", slogan),
+    designs: sloganDesigns(front, back),
+    mockups: sloganMockups("tee", slogan, sides),
   };
 }
 
-/** A slogan T-shirt's files on the tank top, in the same three colours, front and back */
-function sloganTank(slogan: string, name: string): MerchProduct {
+/**
+ * A slogan T-shirt with nothing on the back: its front files; the photos of it worn, front and the plain back
+ * (tee-<slogan>-front-only-worn-<colour>), then merch.html's mockups of the front
+ */
+function frontOnlyTee(slogan: string, name: string, about: string): MerchProduct {
+  return {
+    id: `tee-${slogan}-front-only`,
+    name: `T-shirt · ${name}, front only`,
+    vendor: {
+      name: "Printful, Comfort Colors 1717",
+      url: "https://www.printful.com/custom/mens/t-shirts/unisex-garment-dyed-heavyweight-shirt-comfort-colors-1717",
+    },
+    specs: ["Black, Terracotta or White, S–4XL", "Front only, 12 × 16 in (30.5 × 40.6 cm)", "PNG at 300 dpi, DTG"],
+    notes: `${about} The front print is included in the price, and there’s no back to add.`,
+    steps: [
+      "On Printful, pick the colour: Black, Terracotta (the logo’s coral) or White.",
+      "Upload that colour’s Front PNG to Front print, and leave Back print empty.",
+      "Leave the file where it lands: it’s the whole print area, with the design already in place.",
+    ],
+    designs: sloganDesigns(slogan, null),
+    mockups: [
+      ...TEE_COLOURS.map(({ id, name }) => ({
+        id: `tee-${slogan}-front-only-worn-${id}`,
+        name: `Worn · ${name}`,
+        designs: [`tee-${slogan}-front-${id}`],
+      })),
+      ...TEE_COLOURS.map(({ id, name }) => ({
+        id: `tee-${slogan}-front-${id}`,
+        name: `Front · ${name}`,
+        designs: [`tee-${slogan}-front-${id}`],
+      })),
+    ],
+  };
+}
+
+/** A slogan T-shirt's files on the tank top, in the same three colours, front and back, either side maybe another slogan's */
+function sloganTank(slogan: string, name: string, sides: Sides = {}): MerchProduct {
+  const { front = slogan, back = slogan } = sides;
   return {
     id: `tank-${slogan}`,
     name: `Tank top · ${name}`,
@@ -159,8 +207,8 @@ function sloganTank(slogan: string, name: string): MerchProduct {
       "Upload that colour’s Front PNG to Front print, and its Back PNG to Back print.",
       "Centre each file across the print area, its top at the area’s top: it’s the T-shirt’s 12 × 16 in, narrower than the tank’s 14 × 16.",
     ],
-    designs: sloganDesigns(slogan),
-    mockups: sloganMockups("tank", slogan),
+    designs: sloganDesigns(front, back),
+    mockups: sloganMockups("tank", slogan, sides),
   };
 }
 
@@ -252,22 +300,46 @@ export const PRODUCTS: MerchProduct[] = [
     "It’s Massive on the front, at the foot of the logo’s mountain, all in halftone; on the back, “Ask me what’s Massive”.",
   ),
   sloganTee(
-    "default",
-    "Massive by Default",
-    "The slogan on the front; on the back, the fading mountain over +195 countries, <600ms, 99.8% success and 100% ethical.",
+    "askme",
+    "Ask Me What’s Massive",
+    "It’s Massive without It’s: Massive on the front, at the foot of the logo’s mountain, all in halftone; on the back, “Ask me what’s Massive”, the same files as It’s Massive’s back.",
+    { back: "itsmassive" },
   ),
+  {
+    ...sloganTee(
+      "default",
+      "Massive by Default",
+      "The slogan on the front; on the back, the fading mountain over +195 countries, <600ms, 99.8% success and 100% ethical.",
+    ),
+    archived: true,
+  },
+  frontOnlyTee("default", "Massive by Default", "The slogan on the front, and nothing on the back."),
   sloganTee(
     "ratelimit",
     "Too Big to Rate Limit",
     "The slogan on the front, as wide as the print area; on the back, a pop-up: “Warning: Use Massive for massive requests only”.",
   ),
+  {
+    ...sloganTee(
+      "gains",
+      "Massive Gains",
+      "Massive Gains on a barbell over Heavy bandwidth only, on the front; on the back, the mountain over a training split: Scrape, Scale, Ship, Repeat, all ticked.",
+    ),
+    archived: true,
+  },
   sloganTee(
-    "gains",
-    "Massive Gains",
-    "Massive Gains on a barbell over Heavy bandwidth only, on the front; on the back, the mountain over a training split: Scrape, Scale, Ship, Repeat, all ticked.",
+    "gains99",
+    "Massive Gains · 99",
+    "Massive Gains’ front, the same files; on the back, a vintage football jersey’s, as wide as the print area: Massive on the name bar, in Arvo Bold, a slab serif, over a 99 just as wide in Graduate, a collegiate block face, outlined and fading into halftone toward its foot.",
+    { front: "gains" },
   ),
-  sloganTank("gains", "Massive Gains"),
-  sloganTank("itsmassive", "It’s Massive"),
+  sloganTank("gains99", "Massive Gains · 99", { front: "gains" }),
+  {
+    ...frontOnlyTee("gains", "Massive Gains", "Massive Gains on a barbell over Heavy bandwidth only, on the front, and nothing on the back."),
+    archived: true,
+  },
+  { ...sloganTank("gains", "Massive Gains"), archived: true },
+  { ...sloganTank("itsmassive", "It’s Massive"), archived: true },
   {
     id: "button",
     name: '1" button',
@@ -483,6 +555,7 @@ export const PRODUCTS: MerchProduct[] = [
   },
   {
     id: "card",
+    archived: true,
     name: "Promo card · Darts night",
     vendor: { name: "Reads, Promo Cards", url: "https://reads.ie/products/promo-cards" },
     specs: ["A6, 105 × 148 mm, 3 mm bleed", "Double-sided, 350 gsm silk", "CMYK PDF, 600 dpi"],
@@ -496,6 +569,7 @@ export const PRODUCTS: MerchProduct[] = [
   },
   {
     id: "card-cabinet",
+    archived: true,
     name: "Cabinet card · Darts night",
     vendor: { name: "Reads, Promo Cards", url: "https://reads.ie/products/promo-cards" },
     specs: ["A6 flat, A7 folded, 3 mm bleed", "Gatefold: 36.5 | 75 | 36.5 mm", "CMYK PDF, 600 dpi"],
@@ -510,6 +584,7 @@ export const PRODUCTS: MerchProduct[] = [
   },
   {
     id: "brochure-cabinet",
+    archived: true,
     name: "Tri-fold brochure · Darts night",
     vendor: { name: "Reads, Brochures Tri-fold", url: "https://reads.ie/products/brochures-tri-fold" },
     specs: ["A4 flat, DL folded, 3 mm bleed", "Three equal panels, 99 mm each", "CMYK PDF, 400 dpi"],

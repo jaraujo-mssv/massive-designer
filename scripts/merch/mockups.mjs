@@ -34,13 +34,16 @@ const GROUPS = {
 
 // The shirts on a body (--only=worn for all of them): one photo per shirt and colour, <shirt>-worn-<colour>.jpg, the
 // front and the back side by side, from mockups/worn.txt, then cropped below the chin (crop-faces.mjs). Each sends that colour's vector mockups (`flats`, where the
-// prints sit) and its two prints (`front`, `back`), cut to the artwork and laid on the fabric's colour.
+// prints sit) and its two prints (`front`, `back`), cut to the artwork and laid on the fabric's colour. A shirt with
+// `back: null` has nothing on the back: it sends the front alone, and the photo shows the back plain.
 const COLOURS = {
   black: { name: "black", ground: "#1b1b1c" },
   orange: { name: "terracotta, a warm soft coral orange", ground: "#ff9364" },
   white: { name: "white", ground: "#ffffff" },
 };
 const PLACEMENT = "the front centred on the chest, the back centred on the upper back, below the collar.";
+const PLACEMENT_FRONT_ONLY =
+  "the front centred on the chest. The back has no print at all: it is the plain fabric, with no text, logo, number or graphic.";
 const SHIRTS = {
   "tee-mountain": {
     front: "tee-front",
@@ -78,6 +81,24 @@ const SHIRTS = {
     flats: ["tee-itsmassive-back"],
     person: "The model is a woman in her mid-twenties with long wavy auburn hair, standing relaxed with her arms by her sides, in plain black trousers.",
   },
+  "tee-gains99": {
+    front: "tee-gains-front",
+    back: "tee-gains99-back",
+    flats: ["tee-gains99-back"],
+    person: "The model is an athletic woman in her late twenties with her hair in a high ponytail and toned shoulders and arms, standing relaxed with her arms by her sides, in black athletic shorts.",
+  },
+  "tee-default-front-only": {
+    front: "tee-default-front",
+    back: null,
+    flats: ["tee-default-front"],
+    person: "The model is a woman in her early thirties with short curly black hair, standing relaxed with her arms by her sides, in plain light blue jeans.",
+  },
+  "tee-askme": {
+    front: "tee-askme-front",
+    back: "tee-itsmassive-back",
+    flats: ["tee-askme-back"],
+    person: "The model is a man in his early forties with short salt-and-pepper hair and a trimmed grey beard, standing relaxed with his arms by his sides, in plain dark blue jeans.",
+  },
   "tank-gains": {
     garment: "tank top",
     front: "tee-gains-front",
@@ -91,6 +112,13 @@ const SHIRTS = {
     back: "tee-itsmassive-back",
     flats: ["tank-itsmassive-back"],
     person: "The model is a woman in her late twenties with a short dark bob and athletic shoulders, standing relaxed with her arms by her sides, in grey athletic shorts.",
+  },
+  "tank-gains99": {
+    garment: "tank top",
+    front: "tee-gains-front",
+    back: "tee-gains99-back",
+    flats: ["tank-gains99-back"],
+    person: "The model is a tall, muscular man in his mid-thirties with a short dark fade and a trimmed beard, broad shoulders and big arms, standing relaxed with his arms by his sides, in black basketball shorts.",
   },
 };
 
@@ -159,22 +187,24 @@ for (const id of shirts) {
     const { name, ground } = COLOURS[colour];
     const refs = shirt.flats.map((flat) => resolve(outDir, `${flat}-${colour}.jpg`));
     refs.push(await printOn(`${shirt.front}-${colour}`, ground, resolve(refsDir, "worn", `${shirt.front}-${colour}.png`)));
-    refs.push(await printOn(`${shirt.back}-${colour}`, ground, resolve(refsDir, "worn", `${shirt.back}-${colour}.png`)));
+    if (shirt.back) refs.push(await printOn(`${shirt.back}-${colour}`, ground, resolve(refsDir, "worn", `${shirt.back}-${colour}.png`)));
     const list = [
       ...shirt.flats.map((flat, i) =>
-        shirt.flats.length > 1
-          ? `Image ${i + 1}: the flat mockup of the ${garment}'s ${i ? "back" : "front"}, where its print sits.`
-          : `Image ${i + 1}: the flat mockup of the ${garment}, front and back, where the prints sit.`,
+        !shirt.back
+          ? `Image ${i + 1}: the flat mockup of the ${garment}'s front, where its print sits. Its back is plain.`
+          : shirt.flats.length > 1
+            ? `Image ${i + 1}: the flat mockup of the ${garment}'s ${i ? "back" : "front"}, where its print sits.`
+            : `Image ${i + 1}: the flat mockup of the ${garment}, front and back, where the prints sit.`,
       ),
       `Image ${shirt.flats.length + 1}: the front print, on the fabric's colour.`,
-      `Image ${shirt.flats.length + 2}: the back print, on the fabric's colour.`,
+      ...(shirt.back ? [`Image ${shirt.flats.length + 2}: the back print, on the fabric's colour.`] : []),
     ].join("\n");
     const prompt = readFileSync(resolve(__dirname, "mockups", "worn.txt"), "utf8")
       .trim()
       .replaceAll("{garment}", garment)
       .replaceAll("{colour}", name)
       .replaceAll("{person}", shirt.person)
-      .replaceAll("{placement}", PLACEMENT);
+      .replaceAll("{placement}", shirt.back ? PLACEMENT : PLACEMENT_FRONT_ONLY);
     const jobId = `${id}-worn-${colour}`;
     jobs.push({ id: jobId, refs, prompt: `${prompt}\n\nThe reference images, in the order attached:\n${list}`, out: resolve(outDir, `${jobId}.jpg`), worn: true });
   }

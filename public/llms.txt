@@ -448,6 +448,7 @@ Finished designs, which can also be re-rendered with changes. Each link lists th
 - Brunch: the tray (café angle) (`events-brunch-cafe-tray`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=events-brunch-cafe-tray
 - Built to answer, built to be watched (`content-answers-vs-media`, 1080×1350): https://massive-designer.up.railway.app/api/images?id=content-answers-vs-media
 - Chalkboard menu: wings with blue cheese sauce (`content-wings-chalkboard`, 1080×1440): https://massive-designer.up.railway.app/api/images?id=content-wings-chalkboard
+- Claude took 14 minutes to read a website (`content-claude-14-minutes`, 1080×1350): https://massive-designer.up.railway.app/api/images?id=content-claude-14-minutes
 - Code reviews per week (`code-reviews-weekly-square`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=code-reviews-weekly-square
 - Code reviews: the last 15 months (`code-reviews-recent-square`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=code-reviews-recent-square
 - Company card: A front door to the web (`company-card`, 1920×1080): https://massive-designer.up.railway.app/api/images?id=company-card

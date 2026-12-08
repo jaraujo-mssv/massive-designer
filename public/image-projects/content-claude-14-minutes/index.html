@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <title>Claude took 14 minutes to read a website</title>
+    <link rel="stylesheet" href="../_brand/massive.css" />
+    <style>
+      /* A Claude chat as a retina screenshot, cropped to the conversation: the prompt, the run with its time, the
+         start of the answer and the reply box. The site's name and the answer's details are blurred, as in a real
+         screenshot with them taken out. Its own type, not the house's: a text serif for Claude, a UI sans for the
+         rest (Source Serif 4 and Inter, both OFL, in assets/). */
+      @font-face {
+        font-family: "Shot Serif";
+        src: url("assets/SourceSerif4.ttf") format("truetype");
+        font-weight: 200 900;
+      }
+      @font-face {
+        font-family: "Shot Sans";
+        src: url("assets/inter.woff2") format("woff2");
+        font-weight: 400 700;
+      }
+      #canvas {
+        width: 1080px;
+        height: 1350px;
+        --bg: #faf9f5;
+        --bubble: #f0eee6;
+        --card: #ffffff;
+        --line: rgba(31, 30, 29, 0.13);
+        --ink: #141413;
+        --ink-mid: #3d3d3a;
+        --ink-dim: #73726c;
+        --ink-faint: #a3a198;
+        --spark: #d97757;
+        --mark: var(--m-red);
+        --shadow: 0 4px 20px rgba(0, 0, 0, 0.035);
+        background: var(--bg);
+      }
+      #canvas[data-theme="dark"] {
+        --bg: #262624;
+        --bubble: #141413;
+        --card: #30302e;
+        --line: rgba(222, 220, 209, 0.15);
+        --ink: #f5f4ee;
+        --ink-mid: #c2c0b6;
+        --ink-dim: #9c9a92;
+        --ink-faint: #6e6c66;
+        --mark: var(--m-red-light);
+        --shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      /* The window at its real size, then scaled up as a retina capture would be. */
+      .screen {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 720px;
+        height: 900px;
+        transform: scale(1.5);
+        transform-origin: 0 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Shot Sans", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      .ic {
+        width: 16px;
+        height: 16px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0;
+      }
+      .blur {
+        filter: blur(4.5px);
+        user-select: none;
+      }
+
+      .top {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        height: 52px;
+        padding: 0 16px 0 22px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--ink-mid);
+      }
+      .top .ic {
+        width: 14px;
+        height: 14px;
+        color: var(--ink-dim);
+      }
+      .share {
+        margin-left: auto;
+        padding: 5px 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink-mid);
+        background: var(--card);
+      }
+
+      .chat {
+        padding: 18px 24px 0;
+      }
+      .you {
+        display: flex;
+        justify-content: flex-end;
+      }
+      .you p {
+        max-width: 470px;
+        margin: 0;
+        padding: 10px 16px;
+        border-radius: 14px;
+        background: var(--bubble);
+        color: var(--ink);
+      }
+
+      .claude {
+        margin-top: 26px;
+        font-family: "Shot Serif", Georgia, serif;
+        font-size: 16.5px;
+        line-height: 1.62;
+        color: var(--ink);
+      }
+      .claude p {
+        margin: 0 0 14px;
+      }
+      .claude ul {
+        margin: 0 0 14px;
+        padding-left: 22px;
+      }
+      .claude li {
+        margin-bottom: 6px;
+      }
+
+      /* The run: what it did, and for how long. */
+      .run {
+        margin: 4px 0 18px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--card);
+        font-family: "Shot Sans", system-ui, sans-serif;
+      }
+      .run-head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 14px;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+        color: var(--ink-mid);
+      }
+      .run-head .ic {
+        color: var(--ink-dim);
+      }
+      .run-head .time {
+        position: relative;
+        margin-left: 6px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .run-head .chev {
+        margin-left: auto;
+      }
+      /* Our mark on the screenshot: a hand-drawn ring round the time. */
+      .ring {
+        position: absolute;
+        left: -10px;
+        top: -9px;
+        width: calc(100% + 20px);
+        height: calc(100% + 18px);
+        overflow: visible;
+      }
+      .ring path {
+        fill: none;
+        stroke: var(--mark);
+        stroke-width: 2.4;
+        stroke-linecap: round;
+        vector-effect: non-scaling-stroke;
+      }
+      .claude .steps {
+        list-style: none;
+        margin: 0;
+        padding: 8px 14px 10px;
+      }
+      .claude .steps li {
+        margin: 0;
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 0;
+        font-size: 14px;
+        color: var(--ink-mid);
+      }
+      .steps li .ic {
+        color: var(--ink-dim);
+      }
+      .steps li:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        left: 7.5px;
+        top: calc(50% + 12px);
+        height: calc(100% - 24px);
+        border-left: 1px solid var(--line);
+      }
+
+      .after {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 4px;
+        font-family: "Shot Sans", system-ui, sans-serif;
+        color: var(--ink-dim);
+      }
+      .spark {
+        width: 30px;
+        height: 30px;
+        color: var(--spark);
+        margin-left: -4px;
+      }
+      .actions {
+        display: flex;
+        gap: 14px;
+        margin-left: auto;
+      }
+      .note {
+        font-size: 12px;
+        color: var(--ink-dim);
+      }
+
+      /* The reply box, pinned to the bottom. */
+      .reply {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        bottom: 20px;
+        padding: 14px 14px 12px 18px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--card);
+        box-shadow: var(--shadow);
+      }
+      .reply .placeholder {
+        font-size: 16px;
+        color: var(--ink-dim);
+        margin-bottom: 14px;
+      }
+      .reply .row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .reply .tool {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        color: var(--ink-dim);
+      }
+      .reply .model {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 14px;
+        color: var(--ink-mid);
+        padding-right: 6px;
+      }
+      .reply .model .ic {
+        width: 13px;
+        height: 13px;
+        color: var(--ink-dim);
+      }
+      .reply .send {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: var(--spark);
+        opacity: 0.55;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas" data-theme="light">
+      <div class="screen">
+        <div class="top">
+          <span data-field="title">Reading the charts on a website</span>
+          <svg class="ic" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+          <span class="share">Share</span>
+        </div>
+
+        <div class="chat">
+          <div class="you"><p class="prompt"></p></div>
+
+          <div class="claude">
+            <p data-field="opening">I'll open the page and read the charts for you.</p>
+
+            <div class="run">
+              <div class="run-head">
+                <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
+                <span data-field="label">Worked for</span>
+                <span class="time"
+                  ><span data-field="time">14m 26s</span
+                  ><svg class="ring" data-field-show="ring" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <path d="M52 4 C80 3 99 22 98 50 C97 80 74 97 48 96 C20 95 2 77 3 49 C4 22 24 5 56 7" /></svg
+                ></span>
+                <svg class="ic chev" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6" /></svg>
+              </div>
+              <ul class="steps"></ul>
+            </div>
+
+            <p data-field="answer">The page has a few charts. Here's what they show:</p>
+            <ul class="blur">
+              <li>Monthly totals rose through the first half of the year, then levelled off in the summer months.</li>
+              <li>The second chart splits the same figures by region, with two of them well ahead.</li>
+              <li>The last one compares this year with the year before, quarter by quarter.</li>
+            </ul>
+            <p class="blur">Overall the numbers point the same way, with most of the change in the last two quarters.</p>
+          </div>
+
+          <div class="after">
+            <svg class="spark" viewBox="0 0 100 100" aria-hidden="true">
+              <g stroke="currentColor" stroke-linecap="round" fill="none">
+                <line x1="50" y1="50" x2="50" y2="6" stroke-width="11" />
+                <line x1="50" y1="50" x2="75" y2="13" stroke-width="10" />
+                <line x1="50" y1="50" x2="91" y2="29" stroke-width="11" />
+                <line x1="50" y1="50" x2="94" y2="55" stroke-width="10" />
+                <line x1="50" y1="50" x2="83" y2="82" stroke-width="11" />
+                <line x1="50" y1="50" x2="59" y2="94" stroke-width="10" />
+                <line x1="50" y1="50" x2="33" y2="91" stroke-width="11" />
+                <line x1="50" y1="50" x2="11" y2="77" stroke-width="10" />
+                <line x1="50" y1="50" x2="6" y2="46" stroke-width="11" />
+                <line x1="50" y1="50" x2="17" y2="17" stroke-width="10" />
+              </g>
+            </svg>
+            <span class="note">Claude can make mistakes. Please double-check responses.</span>
+            <span class="actions">
+              <svg class="ic" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
+              <svg class="ic" viewBox="0 0 24 24"><path d="M7 10v12" /><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" /></svg>
+              <svg class="ic" viewBox="0 0 24 24"><path d="M17 14V2" /><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z" /></svg>
+              <svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="reply">
+          <div class="placeholder">Reply to Claude…</div>
+          <div class="row">
+            <span class="tool"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span>
+            <span class="tool"><svg class="ic" viewBox="0 0 24 24"><path d="M21 4h-7" /><path d="M10 4H3" /><path d="M21 12h-9" /><path d="M8 12H3" /><path d="M21 20h-5" /><path d="M12 20H3" /><path d="M14 2v4" /><path d="M8 10v4" /><path d="M16 18v4" /></svg></span>
+            <span class="model"><span data-field="model">Sonnet 5.5</span><svg class="ic" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg></span>
+            <span class="send"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Each line of the steps field is one step; its icon follows what it says.
+      const ICON = {
+        browser: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/><path d="M6 6.5h.01"/><path d="M9 6.5h.01"/>',
+        code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+        wait: '<path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/>',
+        download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+        step: '<circle cx="12" cy="12" r="3"/>',
+      };
+      const iconFor = (s) =>
+        /download|html|fetch|save/i.test(s)
+          ? ICON.download
+          : /wait|lazy/i.test(s)
+            ? ICON.wait
+            : /javascript|script|render|code/i.test(s)
+              ? ICON.code
+              : /browser|load|open|page/i.test(s)
+                ? ICON.browser
+                : ICON.step;
+
+      window.onFields = (values) => {
+        document.getElementById("canvas").dataset.theme = values.theme;
+
+        // The prompt, with [site] blurred where the address goes.
+        const prompt = document.querySelector(".prompt");
+        prompt.textContent = "";
+        String(values.prompt)
+          .split(/(\[site\])/)
+          .forEach((part) => {
+            if (part === "[site]") {
+              const site = document.createElement("span");
+              site.className = "blur";
+              site.textContent = "www.examplecharts.com/report";
+              prompt.append(site);
+            } else prompt.append(part);
+          });
+
+        const list = document.querySelector(".steps");
+        list.innerHTML = "";
+        for (const step of String(values.steps).split("\n").map((s) => s.trim()).filter(Boolean).slice(0, 6)) {
+          const li = document.createElement("li");
+          li.innerHTML = `<svg class="ic" viewBox="0 0 24 24">${iconFor(step)}</svg>`;
+          li.append(step);
+          list.append(li);
+        }
+      };
+    </script>
+    <script src="../_lib/image-kit.js"></script>
+  </body>
+</html>

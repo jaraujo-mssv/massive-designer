@@ -1,0 +1,101 @@
+{
+  "id": "content-claude-14-minutes",
+  "title": "Claude took 14 minutes to read a website",
+  "description": "A Claude chat as a retina screenshot, cropped to the conversation: the prompt, Worked for 14m 26s with the time ringed and the post's four steps, the start of the answer and the reply box. The site's name and the answer's details are blurred. A recreation, not the author's own run.",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": null,
+  "status": "draft",
+  "tags": [
+    "content",
+    "jason-grad",
+    "agents",
+    "ai-gluttony",
+    "screenshot",
+    "claude"
+  ],
+  "source": "The post: Claude took 14 minutes to read a website, and the steps it lists. The 14m 26s is the author's own run.",
+  "width": 1080,
+  "height": 1350,
+  "fields": [
+    {
+      "id": "time",
+      "label": "Time",
+      "type": "text",
+      "default": "14m 26s",
+      "hint": "How long the run took, as Claude shows it: 14m 26s."
+    },
+    {
+      "id": "label",
+      "label": "Before the time",
+      "type": "text",
+      "default": "Worked for",
+      "hint": "The words before the time. A few words."
+    },
+    {
+      "id": "steps",
+      "label": "Steps",
+      "type": "text",
+      "default": "Load the full page in a browser\nRender all the JavaScript\nWait for the lazy loading to finish\nDownload the HTML",
+      "hint": "One step a line, up to five; each gets an icon from its words."
+    },
+    {
+      "id": "prompt",
+      "label": "Prompt",
+      "type": "text",
+      "default": "Can you go to [site] and tell me what the charts on the page show?",
+      "hint": "What was asked. [site] is where the blurred address goes."
+    },
+    {
+      "id": "opening",
+      "label": "Claude's first line",
+      "type": "text",
+      "default": "I'll open the page and read the charts for you.",
+      "hint": "One short sentence, before the run."
+    },
+    {
+      "id": "answer",
+      "label": "Before the answer",
+      "type": "text",
+      "default": "The page has a few charts. Here's what they show:",
+      "hint": "One line; the answer under it stays blurred."
+    },
+    {
+      "id": "title",
+      "label": "Chat title",
+      "type": "text",
+      "default": "Reading the charts on a website",
+      "hint": "The chat's name at the top. A few words."
+    },
+    {
+      "id": "model",
+      "label": "Model",
+      "type": "text",
+      "default": "Sonnet 5.5",
+      "hint": "As the model picker shows it."
+    },
+    {
+      "id": "theme",
+      "label": "Theme",
+      "type": "select",
+      "default": "light",
+      "options": [
+        {
+          "value": "light",
+          "label": "Light"
+        },
+        {
+          "value": "dark",
+          "label": "Dark"
+        }
+      ]
+    },
+    {
+      "id": "ring",
+      "label": "Ring the time",
+      "type": "toggle",
+      "default": true
+    }
+  ]
+}

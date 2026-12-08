@@ -1,8 +1,8 @@
 import { postKey } from "../key";
-import type { Method, PlanEntry, SheetRow, SocialPosts, WriterSheet } from "../types";
+import type { LinkedInPost, Method, PlanEntry, SheetRow, SocialPosts, WriterSheet } from "../types";
 
 /** Where a post's image stands. Worked out from the sheet, the plan and the files, never set by hand. */
-export type ImageState = "make" | "blocked" | "upload" | "link" | "linked" | "none";
+export type ImageState = "make" | "blocked" | "upload" | "link" | "linked" | "posted" | "none";
 
 export const STATES: { id: ImageState; label: string; hint: string }[] = [
   { id: "make", label: "To make", hint: "No image yet" },
@@ -10,8 +10,15 @@ export const STATES: { id: ImageState; label: string; hint: string }[] = [
   { id: "upload", label: "Ready to upload", hint: "Made: upload it to Drive" },
   { id: "link", label: "Ready to link", hint: "On Drive: paste its link in Asset" },
   { id: "linked", label: "Linked", hint: "Asset has its link" },
-  { id: "none", label: "No image", hint: "Skipped: a text post, killed or past" },
+  { id: "posted", label: "Posted", hint: "Live on LinkedIn: nothing left to do" },
+  { id: "none", label: "No image", hint: "Skipped: Asset says none, or a text post" },
 ];
+
+export const LINKEDIN_IMAGE: Record<LinkedInPost["image"], { label: string; hint: string }> = {
+  ours: { label: "Our image", hint: "It went out with our image" },
+  other: { label: "Another image", hint: "It went out with an image that isn't ours" },
+  none: { label: "Text only", hint: "It went out without an image" },
+};
 
 export const METHODS: { id: Method; label: string; hint: string }[] = [
   { id: "capture", label: "Capture", hint: "The real thing: a headline, a photo, a document" },
@@ -22,7 +29,7 @@ export const METHODS: { id: Method; label: string; hint: string }[] = [
   { id: "none", label: "None", hint: "No image needed" },
 ];
 
-export type FlagId = "due" | "changed" | "red" | "sent-back";
+export type FlagId = "due" | "changed";
 
 export interface Post extends SheetRow {
   key: string;
@@ -39,9 +46,12 @@ export interface Post extends SheetRow {
 
 const isLink = (s: string) => /^https?:\/\//i.test(s);
 
+/** The sheet's Status (and Clears it, Live link) is left out on purpose: the only question here is whether a post has
+ * its image, and if not, making it. A post found live on LinkedIn needs nothing more, whatever went out with it. */
 export function imageState(row: SheetRow, plan: PlanEntry, files: Set<string>): ImageState {
+  if (plan.linkedin) return "posted";
   if (isLink(row.asset)) return "linked";
-  if (row.asset.toLowerCase() === "none" || row.status === "Killed" || plan.method === "none") return "none";
+  if (row.asset.toLowerCase() === "none" || plan.method === "none") return "none";
   if (/^text post$/i.test(row.media)) return "none";
   if (plan.drive) return "link";
   if (plan.file && files.has(plan.file)) return "upload";
@@ -77,17 +87,12 @@ const DAY = 24 * 60 * 60 * 1000;
 export const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const daysFrom = (today: Date, d: Date) => Math.round((startOfDay(d).getTime() - startOfDay(today).getTime()) / DAY);
 
-const isCleared = (row: SheetRow) =>
-  ["Cleared", "Author approved", "Scheduled", "Live"].includes(row.status) || /^approved/i.test(row.reviewerNotes);
-
 function flagsOf(row: SheetRow, plan: PlanEntry, state: ImageState, when: Date | null, today: Date): FlagId[] {
-  if (state === "none" || row.status === "Killed") return [];
+  if (state === "none" || state === "posted") return [];
   const flags: FlagId[] = [];
   const days = when ? daysFrom(today, when) : null;
-  if (days !== null && days >= 0 && days <= 3 && state !== "linked" && row.status !== "Live") flags.push("due");
+  if (days !== null && days >= 0 && days <= 3 && state !== "linked") flags.push("due");
   if (plan.draftHash && plan.draftHash !== row.draftHash) flags.push("changed");
-  if (row.tier === "Red" && !isCleared(row)) flags.push("red");
-  if (row.status === "Sent back") flags.push("sent-back");
   return flags;
 }
 
@@ -105,18 +110,20 @@ export function buildPosts(data: SocialPosts, today: Date): Post[] {
   );
 }
 
-/** Upcoming posts by date, then the ones without a date, then the past ones, newest first. */
+/**
+ * The furthest date first, down to the oldest: the posts without a date on top (not scheduled yet, the newest week
+ * first), then the dated ones from the latest down, split at today.
+ */
 export function groupPosts(posts: Post[], today: Date): { id: string; label: string; posts: Post[] }[] {
-  const isPast = (p: Post) => p.status === "Live" || (p.when !== null && daysFrom(today, p.when) < 0);
-  const at = (p: Post) => (p.when?.getTime() ?? 0) + Number((p.time ?? "23:59").replace(":", ""));
+  const at = (p: Post) => (p.when?.getTime() ?? 0) + Number((p.time ?? "00:00").replace(":", ""));
   const week = (p: Post) => Number(p.week.match(/\d+/)?.[0] ?? 0);
-  const past = posts.filter(isPast);
-  const dated = posts.filter((p) => !isPast(p) && p.when);
-  const undated = posts.filter((p) => !isPast(p) && !p.when);
+  const undated = posts.filter((p) => !p.when).sort((a, b) => week(b) - week(a));
+  const dated = posts.filter((p) => p.when).sort((a, b) => at(b) - at(a));
+  const isPast = (p: Post) => daysFrom(today, p.when!) < 0;
   return [
-    { id: "upcoming", label: "Scheduled", posts: dated.sort((a, b) => at(a) - at(b)) },
-    { id: "undated", label: "No date yet", posts: undated.sort((a, b) => week(a) - week(b)) },
-    { id: "past", label: "Live or past", posts: past.sort((a, b) => at(b) - at(a)) },
+    { id: "undated", label: "No date yet", posts: undated },
+    { id: "upcoming", label: "Coming up", posts: dated.filter((p) => !isPast(p)) },
+    { id: "past", label: "Past", posts: dated.filter(isPast) },
   ].filter((g) => g.posts.length > 0);
 }
 
@@ -129,7 +136,7 @@ export const fileUrl = (file: string, opts: { w?: number; download?: boolean } =
 
 /** The picture to show for a post: its finished image, or its project's thumbnail. */
 export const thumbOf = (post: Post, w: number) =>
-  post.state === "upload" || post.state === "link" || post.state === "linked"
+  post.state === "upload" || post.state === "link" || post.state === "linked" || post.state === "posted"
     ? post.plan.file
       ? fileUrl(post.plan.file, { w })
       : post.plan.project

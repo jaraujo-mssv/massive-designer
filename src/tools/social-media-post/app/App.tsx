@@ -14,8 +14,9 @@ import { buildPosts, cellOf, startOfDay, STATES, type ImageState } from "./state
 
 /**
  * The ghostwriting queues' images: every post in the writers' sheets, and where its image stands. Dev server only, on
- * local snapshots of the private sheets (see dev-api.ts). The view is in the URL: `state q author writer week status
- * tier method`, and `post=<key>` for the open one.
+ * local snapshots of the private sheets (see dev-api.ts). The sheet's Status is ignored: the only question is whether a
+ * post has its image, and once it's live on LinkedIn (plan.linkedin), whether it went out with ours. The view is in the
+ * URL: `state q author writer week tier method linkedin`, and `post=<key>` for the open one.
  */
 export default function App() {
   const [params, setParams] = useSearchParams();

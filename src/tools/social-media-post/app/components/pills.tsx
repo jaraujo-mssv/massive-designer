@@ -3,15 +3,17 @@ import {
   CheckCircle,
   Clock,
   HandPalm,
+  ImageSquare,
   Link as LinkIcon,
+  LinkedinLogo,
   MinusCircle,
   PaintBrush,
+  TextAa,
   UploadSimple,
-  Warning,
-  WarningOctagon,
   type Icon,
 } from "@phosphor-icons/react";
-import { STATES, type FlagId, type ImageState, type Post } from "../state";
+import type { LinkedInPost } from "../../types";
+import { LINKEDIN_IMAGE, STATES, type FlagId, type ImageState, type Post } from "../state";
 
 export const STATE_STYLE: Record<ImageState, { icon: Icon; text: string; chip: string }> = {
   make: { icon: PaintBrush, text: "text-brand-light", chip: "border-brand/40 bg-brand/10 text-brand-light" },
@@ -19,8 +21,27 @@ export const STATE_STYLE: Record<ImageState, { icon: Icon; text: string; chip: s
   upload: { icon: UploadSimple, text: "text-sky-300", chip: "border-sky-500/40 bg-sky-500/10 text-sky-200" },
   link: { icon: LinkIcon, text: "text-violet-300", chip: "border-violet-500/40 bg-violet-500/10 text-violet-200" },
   linked: { icon: CheckCircle, text: "text-emerald-300", chip: "border-emerald-500/40 bg-emerald-500/10 text-emerald-200" },
+  posted: { icon: LinkedinLogo, text: "text-[#70b5f9]", chip: "border-[#0a66c2]/60 bg-[#0a66c2]/15 text-[#9cc9fb]" },
   none: { icon: MinusCircle, text: "text-text-dim", chip: "border-border-subtle bg-surface-2 text-text-dim" },
 };
+
+const LINKEDIN_STYLE: Record<LinkedInPost["image"], { icon: Icon; chip: string }> = {
+  ours: { icon: CheckCircle, chip: "border-emerald-500/40 bg-emerald-500/10 text-emerald-200" },
+  other: { icon: ImageSquare, chip: "border-amber-500/40 bg-amber-500/10 text-amber-200" },
+  none: { icon: TextAa, chip: "border-border-subtle bg-surface-2 text-text-dim" },
+};
+
+/** What went out with a live post: our image, another one, or none. */
+export function LinkedInPill({ linkedin }: { linkedin: LinkedInPost }) {
+  const { icon: Icon, chip } = LINKEDIN_STYLE[linkedin.image];
+  const { label, hint } = LINKEDIN_IMAGE[linkedin.image];
+  return (
+    <span title={linkedin.note ? `${hint}. ${linkedin.note}` : hint} className={`${pill} ${chip}`}>
+      <Icon size={12} weight="fill" />
+      {label}
+    </span>
+  );
+}
 
 const pill = "inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-[0.7rem] font-semibold";
 
@@ -41,22 +62,10 @@ const FLAGS: Record<FlagId, { icon: Icon; label: string; title: string; classNam
     title: "Scheduled in the next three days, and Asset has no link yet",
     className: "border-red-500/50 bg-red-500/15 text-red-200",
   },
-  red: {
-    icon: WarningOctagon,
-    label: "Red, not cleared",
-    title: "A Red post that nobody has cleared: keep its image off the site",
-    className: "border-red-500/50 bg-red-500/15 text-red-200",
-  },
   changed: {
     icon: ArrowsClockwise,
     label: "Draft changed",
     title: "The draft changed after its image was made",
-    className: "border-amber-500/40 bg-amber-500/10 text-amber-200",
-  },
-  "sent-back": {
-    icon: Warning,
-    label: "Sent back",
-    title: "The post is being rewritten",
     className: "border-amber-500/40 bg-amber-500/10 text-amber-200",
   },
 };

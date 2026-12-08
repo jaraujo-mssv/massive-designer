@@ -53,6 +53,19 @@ export interface PlanEntry {
   note?: string;
   /** The draft the image was made from. */
   draftHash?: string;
+  /** The post on the author's LinkedIn, once it's live. */
+  linkedin?: LinkedInPost;
+}
+
+/** A live post, found on the author's LinkedIn activity and matched to its row by text. */
+export interface LinkedInPost {
+  url: string;
+  /** What went out with it: our image (the Asset's, or the file or project's), another image, or none. */
+  image: "ours" | "other" | "none";
+  /** What differs: a crop, a rewrite, whose image it was. */
+  note?: string;
+  /** When it was checked, as YYYY-MM-DD. */
+  checked: string;
 }
 
 export interface SocialPosts {

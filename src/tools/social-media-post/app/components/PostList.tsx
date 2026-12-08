@@ -1,6 +1,17 @@
 import { ImageSquare } from "@phosphor-icons/react";
-import { dateLabel, groupPosts, METHODS, thumbOf, type Post } from "../state";
-import { Face, FlagPills, StatePill, Tier } from "./pills";
+import { dateLabel, groupPosts, METHODS, thumbOf, type ImageState, type Post } from "../state";
+import { Face, FlagPills, LinkedInPill, StatePill, Tier } from "./pills";
+
+/** What an empty thumbnail says. */
+const EMPTY: Record<ImageState, string> = {
+  make: "No image yet",
+  blocked: "No image yet",
+  upload: "No image yet",
+  link: "On Drive",
+  linked: "On Drive",
+  posted: "No image here",
+  none: "No image needed",
+};
 
 export function PostList({
   posts,
@@ -28,7 +39,7 @@ export function PostList({
           </h2>
           <ul className="space-y-1.5">
             {g.posts.map((p) => {
-              const thumb = thumbOf(p, 160);
+              const thumb = thumbOf(p, 400);
               return (
                 <li key={p.key}>
                   <button
@@ -40,15 +51,20 @@ export function PostList({
                         : "border-border-subtle bg-surface hover:border-brand/50"
                     }`}
                   >
-                    <span className="flex h-[70px] w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface-2">
+                    <span className="flex h-[150px] w-[120px] shrink-0 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-lg bg-surface-2 md:h-[250px] md:w-[200px]">
                       {thumb ? (
-                        <img src={thumb} alt="" loading="lazy" className="h-full w-full object-cover" />
+                        <img src={thumb} alt="" loading="lazy" className="h-full w-full object-contain" />
                       ) : (
-                        <ImageSquare size={20} className="text-text-dim" />
+                        <>
+                          <ImageSquare size={28} className="text-text-dim" />
+                          <span className="text-xs text-text-dim">
+                            {p.state === "posted" && (p.plan.drive || /^https?:/.test(p.asset)) ? "On Drive" : EMPTY[p.state]}
+                          </span>
+                        </>
                       )}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="line-clamp-2 text-sm font-semibold leading-snug text-text-primary">{p.hook}</span>
+                      <span className="line-clamp-3 text-sm font-semibold leading-snug text-text-primary">{p.hook}</span>
                       <span className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-text-dim">
                         <span className="inline-flex items-center gap-1.5 text-text-mid">
                           <Face src={faceOf(p.author)} name={p.author} size={20} />
@@ -59,13 +75,13 @@ export function PostList({
                         </span>
                         <span>{p.week.replace(/\s*\(.*\)/, "") || "No week"}</span>
                         <Tier tier={p.tier} />
-                        <span>{p.status || "No status"}</span>
                         {p.plan.method && p.plan.method !== "none" && (
                           <span>{METHODS.find((m) => m.id === p.plan.method)?.label}</span>
                         )}
                       </span>
                       <span className="mt-1.5 flex flex-wrap items-center gap-1.5">
                         <StatePill state={p.state} />
+                        {p.plan.linkedin && <LinkedInPill linkedin={p.plan.linkedin} />}
                         <FlagPills post={p} />
                         <span className="ml-auto whitespace-nowrap text-xs text-text-mid" title={p.scheduled}>
                           {p.when ? dateLabel(p, today) : ""}

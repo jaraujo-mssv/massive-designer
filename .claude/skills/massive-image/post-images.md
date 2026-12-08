@@ -5,7 +5,7 @@ For the images that go with a person's own LinkedIn post (the ghostwriting queue
 
 | # | Question | Then |
 |---|---|---|
-| 1 | Does the post need no image? The sheet's Asset says `none`, Media says "Text post", or it's Killed. | **Skip** it |
+| 1 | Does the post need no image? The sheet's Asset says `none`, or Media says "Text post", or it's already live on LinkedIn (Posted in the tool). (Status is ignored.) | **Skip** it |
 | 2 | Is it already made? Look in the author's Drive folder and in `/images`. | **Reuse** it |
 | 3 | Does the real thing exist? A news post shows the source's own headline; a personal story, the author's own photo; a document or product, itself. | **Capture** it: crop and clean only |
 | 4 | Is the information the point? Numbers, charts, comparisons, steps, chats, app windows, diagrams, exact wording. | **Build** it in HTML |
@@ -25,8 +25,8 @@ needed and from whom.
 - **People:** generic ones only, unless that person's likeness was asked for.
 - **Brands:** no logos or brands in generated images. In built ones, the Massive logo is a `logo` toggle: off when the
   note says no logos.
-- **Red posts** (not cleared yet): no security detail, no client clue. Keep the project local until it's cleared: a push
-  publishes every project in `/images`.
+- **Red posts:** no security detail, no client clue. Keep the project local (statuses are ignored, so there's no
+  "cleared" to wait for): a push publishes every project in `/images`.
 - **Size:** 3:4 (1080×1440) for photos and cartoons, 4:5 (1080×1350) for built graphics.
 
 ## How each is made

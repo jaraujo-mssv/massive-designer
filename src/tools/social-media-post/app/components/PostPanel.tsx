@@ -1,9 +1,18 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowSquareOut, Check, CopySimple, DownloadSimple, PencilSimple, X } from "@phosphor-icons/react";
+import {
+  ArrowLeft,
+  ArrowSquareOut,
+  Check,
+  CopySimple,
+  DownloadSimple,
+  LinkedinLogo,
+  PencilSimple,
+  X,
+} from "@phosphor-icons/react";
 import { toast } from "sonner";
 import { sidebarInputClass } from "@/shared/components/SidebarLayout";
 import { cellOf, cellUrl, dateLabel, fileUrl, METHODS, type Post } from "../state";
-import { Face, FlagPills, StatePill, Tier } from "./pills";
+import { Face, FlagPills, LinkedInPill, StatePill, Tier } from "./pills";
 
 const button =
   "inline-flex items-center justify-center gap-1.5 rounded-lg border border-border-subtle bg-surface-2 px-3 py-2 text-xs font-semibold text-text-primary transition-colors hover:border-brand hover:text-brand-light";
@@ -128,30 +137,44 @@ export function PostPanel({
         </div>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-text-dim">
           <Tier tier={post.tier} />
-          <span>{post.status || "No status"}</span>
-          {post.clears && <span>Clears: {post.clears}</span>}
           <span title={post.scheduled}>{post.when ? dateLabel(post, today) : "No date"}</span>
-          {/^https?:/.test(post.live) && (
-            <a href={post.live} target="_blank" rel="noreferrer" className="text-brand-light underline">
-              Live post
-            </a>
-          )}
         </div>
+
+        {plan.linkedin && (
+          <section className="space-y-2.5 rounded-xl border border-[#0a66c2]/40 bg-[#0a66c2]/10 p-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className={`flex-1 ${heading}`}>On LinkedIn</h3>
+              <LinkedInPill linkedin={plan.linkedin} />
+            </div>
+            {plan.linkedin.note && <p className="text-sm leading-relaxed text-text-mid">{plan.linkedin.note}</p>}
+            <div className="flex flex-wrap items-center gap-2">
+              <a href={plan.linkedin.url} target="_blank" rel="noreferrer" className={button}>
+                <LinkedinLogo size={14} weight="fill" /> Open the post
+              </a>
+              <span className="text-xs text-text-dim">
+                Checked{" "}
+                {new Date(`${plan.linkedin.checked}T00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
+              </span>
+            </div>
+          </section>
+        )}
 
         <section className="space-y-3 rounded-xl border border-border-subtle bg-bg p-3">
           {hasFile ? (
             <a href={fileUrl(plan.file!)} target="_blank" rel="noreferrer" title="Open it full size" className="block">
               <img src={fileUrl(plan.file!, { w: 900 })} alt="" className="w-full rounded-lg" />
             </a>
-          ) : plan.project && post.state === "linked" ? (
+          ) : plan.project && (post.state === "linked" || post.state === "posted") ? (
             <img src={`/image-projects/${plan.project}/thumb.jpg`} alt="" className="w-full rounded-lg" />
           ) : (
             <p className="py-6 text-center text-sm text-text-dim">
-              {post.state === "linked" || post.state === "link"
+              {post.state === "linked" || post.state === "link" || (post.state === "posted" && link)
                 ? "The image is on Drive."
-                : post.state === "none"
-                  ? "This post has no image."
-                  : "No image here yet."}
+                : post.state === "posted"
+                  ? "No image of ours here."
+                  : post.state === "none"
+                    ? "This post has no image."
+                    : "No image here yet."}
             </p>
           )}
           <div className="flex flex-wrap gap-2">
@@ -174,7 +197,7 @@ export function PostPanel({
               <ArrowSquareOut size={14} weight="bold" /> Open cell {cellOf(post)}
             </a>
           </div>
-          {!asset && post.state !== "none" && (
+          {!asset && post.state !== "none" && post.state !== "posted" && (
             <SavedField
               label="Drive link"
               value={plan.drive ?? ""}
@@ -207,7 +230,7 @@ export function PostPanel({
           </section>
         )}
         <Section title="Note" text={plan.note} />
-        {post.state !== "linked" && post.state !== "none" && (
+        {post.state !== "linked" && post.state !== "none" && post.state !== "posted" && (
           <SavedField
             label="Waiting for"
             value={plan.blocker ?? ""}

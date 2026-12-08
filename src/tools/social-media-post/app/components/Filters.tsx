@@ -1,29 +1,32 @@
 import { useRef, useState } from "react";
 import { ArrowSquareOut, MagnifyingGlass, UploadSimple } from "@phosphor-icons/react";
 import { sidebarButtonClass, sidebarHeadingClass, sidebarInputClass, SidebarWarning } from "@/shared/components/SidebarLayout";
-import type { SocialPosts } from "../../types";
-import { METHODS, type Post } from "../state";
+import type { LinkedInPost, SocialPosts } from "../../types";
+import { LINKEDIN_IMAGE, METHODS, type Post } from "../state";
 
-export const FILTER_KEYS = ["author", "writer", "week", "status", "tier", "method"] as const;
+export const FILTER_KEYS = ["author", "writer", "week", "tier", "method", "linkedin"] as const;
 export type FilterKey = (typeof FILTER_KEYS)[number];
 
 const LABELS: Record<FilterKey, string> = {
   author: "Author",
   writer: "Writer",
   week: "Week",
-  status: "Status",
   tier: "Tier",
   method: "How it's made",
+  linkedin: "On LinkedIn",
 };
 
 export const filterValue = (post: Post, key: FilterKey) => {
   if (key === "writer") return post.sheet.name;
   if (key === "method") return post.plan.method ?? "";
+  if (key === "linkedin") return post.plan.linkedin?.image ?? "";
   return post[key];
 };
 
 const label = (key: FilterKey, value: string) =>
-  (key === "method" ? METHODS.find((m) => m.id === value)?.label : value) || "Not set";
+  key === "linkedin"
+    ? (LINKEDIN_IMAGE[value as LinkedInPost["image"]]?.label ?? "Not found")
+    : (key === "method" ? METHODS.find((m) => m.id === value)?.label : value) || "Not set";
 
 const DAY = 24 * 60 * 60 * 1000;
 

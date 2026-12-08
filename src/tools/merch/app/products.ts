@@ -112,13 +112,20 @@ interface Sides {
 }
 
 /**
- * Its mockups on the T-shirt or the tank top, each in every colour: the photos of it worn, front and back
- * (`npm run merch:mockups -- --only=worn`, <garment>-<slogan>-worn-<colour>); then merch.html's back beside the
- * front (<garment>-<slogan>-back-<colour>); then its front alone (<garment>-<front>-front-<colour>).
+ * A shirt's main mockup: its photos worn in one picture, the black front and back large and the white and
+ * terracotta sides beside them (`node scripts/merch/previews.mjs`, <shirt>-preview). Every file goes with it.
+ */
+const preview = (shirt: string, name = "Every colour") => ({ id: `${shirt}-preview`, name });
+
+/**
+ * Its mockups on the T-shirt or the tank top: its preview; then, each in every colour, the photos of it worn, front
+ * and back (`npm run merch:mockups -- --only=worn`, <garment>-<slogan>-worn-<colour>); then merch.html's back beside
+ * the front (<garment>-<slogan>-back-<colour>); then its front alone (<garment>-<front>-front-<colour>).
  */
 function sloganMockups(garment: "tee" | "tank", slogan: string, { front = slogan, back = slogan }: Sides = {}) {
   const both = (id: string) => [`tee-${front}-front-${id}`, `tee-${back}-back-${id}`];
   return [
+    preview(`${garment}-${slogan}`),
     ...TEE_COLOURS.map(({ id, name }) => ({ id: `${garment}-${slogan}-worn-${id}`, name: `Worn · ${name}`, designs: both(id) })),
     ...TEE_COLOURS.map(({ id, name }) => ({ id: `${garment}-${slogan}-back-${id}`, name: `Back · ${name}`, designs: both(id) })),
     ...TEE_COLOURS.map(({ id, name }) => ({
@@ -152,8 +159,8 @@ function sloganTee(slogan: string, name: string, about: string, sides: Sides = {
 }
 
 /**
- * A slogan T-shirt with nothing on the back: its front files; the photos of it worn, front and the plain back
- * (tee-<slogan>-front-only-worn-<colour>), then merch.html's mockups of the front
+ * A slogan T-shirt with nothing on the back: its front files; its preview, the photos of it worn, front and the plain
+ * back (tee-<slogan>-front-only-worn-<colour>), then merch.html's mockups of the front
  */
 function frontOnlyTee(slogan: string, name: string, about: string): MerchProduct {
   return {
@@ -172,6 +179,7 @@ function frontOnlyTee(slogan: string, name: string, about: string): MerchProduct
     ],
     designs: sloganDesigns(slogan, null),
     mockups: [
+      preview(`tee-${slogan}-front-only`),
       ...TEE_COLOURS.map(({ id, name }) => ({
         id: `tee-${slogan}-front-only-worn-${id}`,
         name: `Worn · ${name}`,
@@ -279,9 +287,11 @@ export const PRODUCTS: MerchProduct[] = [
     designs: TEE_COLOURS.flatMap(({ id, name, ground }) =>
       TEE_SIDES.map((side) => ({ file: `tee-${side.id}-${id}`, name: `${side.name} · ${name}`, ground })),
     ),
-    // Each colour's photos worn, the front and each back (tee-<back>-worn-<colour>); then each side alone. No drawn
-    // mockup shows both sides.
+    // Each back's preview; each colour's photos worn, the front and each back (tee-<back>-worn-<colour>); then each
+    // side alone. No drawn mockup shows both sides.
     mockups: [
+      preview("tee-mountain", "Every colour · Mountain"),
+      preview("tee-404", "Every colour · 404"),
       ...TEE_COLOURS.flatMap(({ id, name }) =>
         TEE_SIDES.filter((side) => side.id !== "front").map((side) => ({
           id: `tee-${side.id.replace("back-", "")}-worn-${id}`,

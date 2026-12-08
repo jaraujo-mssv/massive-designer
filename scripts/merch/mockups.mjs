@@ -17,6 +17,7 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import * as elevenlabs from "../content/lib/elevenlabs-image.mjs";
 import { cropFaces } from "./crop-faces.mjs";
+import { shirtsWithPhotos, writePreviews } from "./previews.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(__dirname, "..", "..");
@@ -265,4 +266,8 @@ for (const j of jobs) {
     console.log(`  ✗ ${j.id}: ${elevenlabs.redact(e.message)}`);
   }
 }
+// Each shirt with new photos worn gets its preview (previews.mjs) remade, once it has all three colours
+const worn = new Set(jobs.filter((j) => j.worn).map((j) => j.id.replace(/-worn-[a-z]+$/, "")));
+const previews = shirtsWithPhotos().filter((shirt) => worn.has(shirt));
+for (const path of await writePreviews(previews)) console.log(`  ✓ ${path}`);
 if (failed) process.exit(1);

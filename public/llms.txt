@@ -427,6 +427,7 @@ Finished designs, which can also be re-rendered with changes. Each link lists th
 
 - $21.4 billion and 5 minutes (`content-split-numbers`, 1440×1080): https://massive-designer.up.railway.app/api/images?id=content-split-numbers
 - 195+ countries (`milestone-195-countries`, 1080×1350): https://massive-designer.up.railway.app/api/images?id=milestone-195-countries
+- Accept or decline (cartoon) (`content-msa-mugging-cartoon`, 1080×1440): https://massive-designer.up.railway.app/api/images?id=content-msa-mugging-cartoon
 - Adding machine and a notched shield (`content-adding-machine-shield`, 1080×1440): https://massive-designer.up.railway.app/api/images?id=content-adding-machine-shield
 - Agent memory: new repos a month (`content-agent-memory-growth`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-agent-memory-growth
 - AI answers: a new era (`content-ai-answers`, 1080×1350): https://massive-designer.up.railway.app/api/images?id=content-ai-answers
@@ -436,6 +437,7 @@ Finished designs, which can also be re-rendered with changes. Each link lists th
 - AIDHD: a definition (AI) (`content-aidhd-definition-ai`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-aidhd-definition-ai
 - API in a few lines (`product-code-snippet`, 1920×1080): https://massive-designer.up.railway.app/api/images?id=product-code-snippet
 - Ask before doing: agent approval (`content-ask-before-doing`, 1080×1350): https://massive-designer.up.railway.app/api/images?id=content-ask-before-doing
+- Black October: 3x and 5x (`content-black-october`, 1080×1350): https://massive-designer.up.railway.app/api/images?id=content-black-october
 - Blog: Hotel Prices Without a Browser (`blog-radisson-hotel-prices`, 1376×768): https://massive-designer.up.railway.app/api/images?id=blog-radisson-hotel-prices
 - Brunch: the croissant (café angle) (`events-brunch-cafe-croissant`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=events-brunch-cafe-croissant
 - Brunch: the latte (`events-brunch-latte`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=events-brunch-latte
@@ -461,6 +463,7 @@ Finished designs, which can also be re-rendered with changes. Each link lists th
 - Feature spotlight: Web Render (`product-web-render`, 1080×1350): https://massive-designer.up.railway.app/api/images?id=product-web-render
 - First aid for a PC (`content-first-aid-pc`, 1080×1440): https://massive-designer.up.railway.app/api/images?id=content-first-aid-pc
 - For agents and engineers only (`content-agents-engineers-only`, 1080×1350): https://massive-designer.up.railway.app/api/images?id=content-agents-engineers-only
+- Get your agents closer to your data (`content-agents-own-data`, 1080×1350): https://massive-designer.up.railway.app/api/images?id=content-agents-own-data
 - Happy New Year (`seasonal-new-year`, 1080×1350): https://massive-designer.up.railway.app/api/images?id=seasonal-new-year
 - Hiring: Account Executive (`hiring-account-executive-square`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=hiring-account-executive-square
 - Hiring: Account Executive (San Francisco) (`hiring-account-executive-sf-square`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=hiring-account-executive-sf-square
@@ -513,6 +516,7 @@ Finished designs, which can also be re-rendered with changes. Each link lists th
 - Sticky note: I don’t know (`content-sticky-note-dont-know`, 1080×1440): https://massive-designer.up.railway.app/api/images?id=content-sticky-note-dont-know
 - Suitcase: open weekends only (`content-suitcase-weekends-only`, 1080×1440): https://massive-designer.up.railway.app/api/images?id=content-suitcase-weekends-only
 - The cox isn’t rowing (`content-rowing-cox`, 1080×1440): https://massive-designer.up.railway.app/api/images?id=content-rowing-cox
+- The exploit and the fix (`content-exploit-and-fix`, 1080×1350): https://massive-designer.up.railway.app/api/images?id=content-exploit-and-fix
 - The factory reset is step 3 (`content-factory-reset-phone`, 1080×1440): https://massive-designer.up.railway.app/api/images?id=content-factory-reset-phone
 - They’re shopping instead (receipt) (`content-shopping-receipt`, 1080×1350): https://massive-designer.up.railway.app/api/images?id=content-shopping-receipt
 - Toaster full of crumbs (`content-toaster-crumbs`, 1080×1440): https://massive-designer.up.railway.app/api/images?id=content-toaster-crumbs

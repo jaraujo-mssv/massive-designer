@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <title>Black October: 3x and 5x</title>
+    <link rel="stylesheet" href="../_brand/massive.css" />
+    <style>
+      /* Two figures of one month, each a tile. The label names whose caseload it is and what it’s compared with. */
+      #canvas {
+        width: 1080px;
+        height: 1350px;
+      }
+      .stack {
+        position: absolute;
+        inset: 88px 80px 64px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .eyebrow {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--m-red-light);
+      }
+      .headline {
+        margin-top: 20px;
+        font-size: 76px;
+        font-weight: 900;
+        line-height: 1.02;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+      .tile {
+        height: 480px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 40px 38px 38px;
+        border-radius: 24px;
+        background: #1a1920;
+        border: 1px solid rgba(250, 244, 236, 0.12);
+      }
+      .tile.red {
+        background: var(--m-red);
+        border-color: var(--m-red);
+        color: #ffffff;
+      }
+      .tile b {
+        font-size: 230px;
+        font-weight: 900;
+        line-height: 0.8;
+        letter-spacing: -0.05em;
+      }
+      .tile strong {
+        display: block;
+        font-size: 40px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .tile span {
+        display: block;
+        margin-top: 8px;
+        font-size: 30px;
+        line-height: 1.22;
+      }
+      .source {
+        font-size: 25px;
+        color: var(--m-cream-dim);
+      }
+      .logo {
+        align-self: center;
+        height: 32px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas">
+      <img class="m-bg-dark" src="../_code-reviews/bg-glow.jpg" alt="" />
+      <div class="stack">
+        <div>
+          <div class="eyebrow">Black October</div>
+          <div class="headline" data-field="headline">Hackers have gotten so busy, they’re asking victims to slow down payments.</div>
+        </div>
+        <div class="pair">
+          <div class="tile"><b>3x</b><div><strong>Sygnia</strong><span>October caseload, against the same month last year</span></div></div>
+          <div class="tile red"><b>5x</b><div><strong>GuidePoint Security</strong><span>requests for response teams from existing clients</span></div></div>
+        </div>
+        <div class="source" data-field="source">Source: Reuters</div>
+        <img class="logo" src="../_brand/logo-massive.svg" alt="Massive" data-field-show="logo" />
+      </div>
+    </div>
+    <script src="../_lib/image-kit.js"></script>
+  </body>
+</html>

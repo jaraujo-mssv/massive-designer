@@ -1212,6 +1212,62 @@
       "thumb": "/image-projects/content-agents-engineers-only/thumb.jpg"
     },
     {
+      "id": "content-agents-own-data",
+      "title": "Get your agents closer to your data",
+      "description": "A diagram, 4:5 dark: five kinds of tools are pulled routinely into your own database or data warehouse, and your agents connect directly to that.",
+      "group": "massive",
+      "category": "content",
+      "template": null,
+      "series": null,
+      "status": "draft",
+      "tags": [
+        "content",
+        "ryan",
+        "agents",
+        "data",
+        "diagram"
+      ],
+      "source": "The post: the tools, the flow and the line about sensitive data are its own.",
+      "width": 1080,
+      "height": 1350,
+      "scale": 2,
+      "format": "portrait",
+      "formats": null,
+      "updated": "2026-12-03T17:45:24.926Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "headline",
+          "label": "Headline",
+          "type": "text",
+          "default": "Get your agents closer to your own data",
+          "hint": "Up to about 45 characters."
+        },
+        {
+          "id": "warehouse",
+          "label": "Middle box",
+          "type": "text",
+          "default": "Your database or data warehouse",
+          "hint": "Up to about 35 characters."
+        },
+        {
+          "id": "agents",
+          "label": "Last box",
+          "type": "text",
+          "default": "Your agents",
+          "hint": "One or two words."
+        },
+        {
+          "id": "logo",
+          "label": "Massive logo",
+          "type": "toggle",
+          "default": true
+        }
+      ],
+      "path": "/image-projects/content-agents-own-data/index.html",
+      "thumb": "/image-projects/content-agents-own-data/thumb.jpg"
+    },
+    {
       "id": "content-ai-answers",
       "title": "AI answers: a new era",
       "description": "A text post: a few lines of prose over one illustration. Pick the chase or the stampede, or upload another. Copy adapted from a LinkedIn post by Linas Beliūnas.",
@@ -1915,6 +1971,55 @@
       "thumb": "/image-projects/content-bathroom-cartoon/thumb.jpg"
     },
     {
+      "id": "content-black-october",
+      "title": "Black October: 3x and 5x",
+      "description": "A dark card, 4:5: the post’s two figures. 3x, Sygnia’s October caseload on the same month last year; 5x, GuidePoint’s requests for response teams from existing clients.",
+      "group": "massive",
+      "category": "content",
+      "template": null,
+      "series": null,
+      "status": "draft",
+      "tags": [
+        "content",
+        "vova",
+        "security",
+        "ransomware",
+        "numbers"
+      ],
+      "source": "The post’s own figures, which it takes from Reuters. The Reuters article refused an automated read, so nothing beyond the post is drawn.",
+      "width": 1080,
+      "height": 1350,
+      "scale": 2,
+      "format": "portrait",
+      "formats": null,
+      "updated": "2026-12-03T17:45:24.925Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "headline",
+          "label": "Headline",
+          "type": "text",
+          "default": "Hackers have gotten so busy, they’re asking victims to slow down payments.",
+          "hint": "Up to about 75 characters."
+        },
+        {
+          "id": "source",
+          "label": "Source",
+          "type": "text",
+          "default": "Source: Reuters",
+          "hint": "Names the source."
+        },
+        {
+          "id": "logo",
+          "label": "Massive logo",
+          "type": "toggle",
+          "default": true
+        }
+      ],
+      "path": "/image-projects/content-black-october/index.html",
+      "thumb": "/image-projects/content-black-october/thumb.jpg"
+    },
+    {
       "id": "content-blog-quote",
       "title": "Blog quote card",
       "description": "A pull quote from a Massive blog post with its author, the post's title and the blog link. Source: https://www.joinmassive.com/blog/is-robots-txt-legally-binding (quote, author, role and title as published, Oct 27, 2026).",
@@ -2352,6 +2457,62 @@
       ],
       "path": "/image-projects/content-dress-code-cartoon/index.html",
       "thumb": "/image-projects/content-dress-code-cartoon/thumb.jpg"
+    },
+    {
+      "id": "content-exploit-and-fix",
+      "title": "The exploit and the fix",
+      "description": "Two code windows, 4:5 dark: “The exploit” and “The fix”, every line of both covered with static. No real code or detail.",
+      "group": "massive",
+      "category": "content",
+      "template": null,
+      "series": null,
+      "status": "draft",
+      "tags": [
+        "content",
+        "marco",
+        "security",
+        "engineering",
+        "censored"
+      ],
+      "source": "The brief (Dec 2026). The static is drawn from a seed, as in content-whatsapp-hotel-speed-test; there is no code under it.",
+      "width": 1080,
+      "height": 1350,
+      "scale": 2,
+      "format": "portrait",
+      "formats": null,
+      "updated": "2026-12-03T17:43:42.277Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "headline",
+          "label": "Headline",
+          "type": "text",
+          "default": "I show them the exploit.\nThen I suggest the fix.",
+          "hint": "Two short lines."
+        },
+        {
+          "id": "leftLabel",
+          "label": "First window",
+          "type": "text",
+          "default": "The exploit",
+          "hint": "Two or three words."
+        },
+        {
+          "id": "rightLabel",
+          "label": "Second window",
+          "type": "text",
+          "default": "The fix",
+          "hint": "Two or three words."
+        },
+        {
+          "id": "logo",
+          "label": "Massive logo",
+          "type": "toggle",
+          "default": true
+        }
+      ],
+      "path": "/image-projects/content-exploit-and-fix/index.html",
+      "thumb": "/image-projects/content-exploit-and-fix/thumb.jpg"
     },
     {
       "id": "content-factory-reset-phone",
@@ -3244,6 +3405,61 @@
       ],
       "path": "/image-projects/content-members-only-rope/index.html",
       "thumb": "/image-projects/content-members-only-rope/thumb.jpg"
+    },
+    {
+      "id": "content-msa-mugging-cartoon",
+      "title": "Accept or decline (cartoon)",
+      "description": "A New Yorker-style single-panel cartoon, 3:4: a masked executive pushes a tower of paper across the table at two startup people with their hands up.",
+      "group": "massive",
+      "category": "content",
+      "template": null,
+      "series": null,
+      "status": "draft",
+      "tags": [
+        "content",
+        "cartoon",
+        "illustration",
+        "humour",
+        "chen",
+        "contract",
+        "procurement"
+      ],
+      "source": "Drawings generated 2026-12-03 with ElevenLabs (gpt-image-2.6-sunburst, 1:1, 2K, high), flow USm5APIRjTs78kTEWtSn, whitened and trimmed, from the brief (assets/prompt.txt). Caption type: Libre Caslon Text Italic (SIL Open Font License, assets/OFL.txt), as content-scam-strong-word-cartoon.",
+      "width": 1080,
+      "height": 1440,
+      "scale": 2,
+      "format": "other",
+      "formats": null,
+      "updated": "2026-12-03T17:38:12.254Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "photo",
+          "label": "Drawing",
+          "type": "image",
+          "default": "assets/drawing-1.webp",
+          "options": [
+            {
+              "value": "assets/drawing-1.webp",
+              "label": "Drawing 1"
+            },
+            {
+              "value": "assets/drawing-2.webp",
+              "label": "Drawing 2"
+            }
+          ],
+          "hint": "Pick one of the two drawings."
+        },
+        {
+          "id": "caption",
+          "label": "Caption",
+          "type": "text",
+          "default": "“You can either accept or decline, we don’t make any changes to the MSA.”",
+          "hint": "One sentence in quotes; about 80 characters."
+        }
+      ],
+      "path": "/image-projects/content-msa-mugging-cartoon/index.html",
+      "thumb": "/image-projects/content-msa-mugging-cartoon/thumb.jpg"
     },
     {
       "id": "content-rowing-cox",

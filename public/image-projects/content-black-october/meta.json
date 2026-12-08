@@ -1,0 +1,42 @@
+{
+  "id": "content-black-october",
+  "title": "Black October: 3x and 5x",
+  "description": "A dark card, 4:5: the post’s two figures. 3x, Sygnia’s October caseload on the same month last year; 5x, GuidePoint’s requests for response teams from existing clients.",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": null,
+  "status": "draft",
+  "tags": [
+    "content",
+    "vova",
+    "security",
+    "ransomware",
+    "numbers"
+  ],
+  "source": "The post’s own figures, which it takes from Reuters. The Reuters article refused an automated read, so nothing beyond the post is drawn.",
+  "width": 1080,
+  "height": 1350,
+  "fields": [
+    {
+      "id": "headline",
+      "label": "Headline",
+      "type": "text",
+      "default": "Hackers have gotten so busy, they’re asking victims to slow down payments.",
+      "hint": "Up to about 75 characters."
+    },
+    {
+      "id": "source",
+      "label": "Source",
+      "type": "text",
+      "default": "Source: Reuters",
+      "hint": "Names the source."
+    },
+    {
+      "id": "logo",
+      "label": "Massive logo",
+      "type": "toggle",
+      "default": true
+    }
+  ]
+}

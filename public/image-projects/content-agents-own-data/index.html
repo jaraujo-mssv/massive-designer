@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <title>Get your agents closer to your data</title>
+    <link rel="stylesheet" href="../_brand/massive.css" />
+    <style>
+      /* Three tiers joined by arrows: the tools, the store you own (the one red box), and the agents. No product logos: the tools are named as the post names them. */
+      #canvas {
+        width: 1080px;
+        height: 1350px;
+      }
+      .stack {
+        position: absolute;
+        inset: 80px 80px 60px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .headline {
+        font-size: 84px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.035em;
+        text-align: center;
+        text-wrap: balance;
+      }
+      .flow {
+        width: 920px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .tools {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+      }
+      .tools span {
+        padding: 20px 32px;
+        background: #1a1920;
+        border: 1px solid rgba(250, 244, 236, 0.18);
+        border-radius: 16px;
+        font-size: 34px;
+        font-weight: 600;
+      }
+      .arrow {
+        position: relative;
+        height: 118px;
+        width: 920px;
+        display: grid;
+        place-items: center;
+      }
+      .arrow svg {
+        position: absolute;
+        left: 50%;
+        top: 10px;
+        width: 40px;
+        height: 98px;
+        margin-left: -20px;
+        fill: none;
+        stroke: rgba(250, 244, 236, 0.6);
+        stroke-width: 4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .arrow em {
+        position: absolute;
+        left: 500px;
+        font-style: normal;
+        font-size: 30px;
+        color: var(--m-cream-mid);
+      }
+      .store {
+        width: 860px;
+        padding: 42px 40px;
+        background: var(--m-red);
+        border-radius: 24px;
+        text-align: center;
+        color: #ffffff;
+      }
+      .store b {
+        display: block;
+        font-size: 48px;
+        font-weight: 900;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+      }
+      .store span {
+        display: block;
+        margin-top: 14px;
+        font-size: 30px;
+        line-height: 1.25;
+        text-wrap: balance;
+      }
+      .agents {
+        padding: 34px 72px;
+        background: #1a1920;
+        border: 2px solid var(--m-cream);
+        border-radius: 20px;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: -0.03em;
+      }
+      .logo {
+        height: 32px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas">
+      <img class="m-bg-dark" src="../_code-reviews/bg-glow.jpg" alt="" />
+      <div class="stack">
+        <div class="headline" data-field="headline">Get your agents closer to your own data</div>
+        <div class="flow">
+          <div class="tools"><span>Google Analytics</span><span>Search Console</span><span>HubSpot</span><span>E-commerce platforms</span><span>Usage and error tracking</span></div>
+          <div class="arrow"><svg viewBox="0 0 40 98"><path d="M20 3v90M6 79l14 14 14-14" /></svg><em>pulled routinely</em></div>
+          <div class="store"><b data-field="warehouse">Your database or data warehouse</b><span>Sensitive customer and payment information stays out of reach</span></div>
+          <div class="arrow"><svg viewBox="0 0 40 98"><path d="M20 3v90M6 79l14 14 14-14" /></svg><em>connected directly</em></div>
+          <div class="agents" data-field="agents">Your agents</div>
+        </div>
+        <img class="logo" src="../_brand/logo-massive.svg" alt="Massive" data-field-show="logo" />
+      </div>
+    </div>
+    <script src="../_lib/image-kit.js"></script>
+  </body>
+</html>

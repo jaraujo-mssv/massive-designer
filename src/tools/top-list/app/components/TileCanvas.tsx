@@ -24,6 +24,8 @@ interface TileCanvasProps {
   legacy: boolean;
   /** A minimal theme: a text-only numbered list, whatever the view (minimalList.ts). */
   minimal: boolean;
+  /** The minimal List shows each company's logo between its rank and name. */
+  minimalLogos?: boolean;
   layout: Layout;
   /** List only (not legacy): one or two columns, or by the count. */
   columns: ListColumns;
@@ -73,6 +75,7 @@ export function TileCanvas({
   view,
   legacy,
   minimal,
+  minimalLogos = false,
   layout,
   columns,
   rankStyle,
@@ -136,7 +139,7 @@ export function TileCanvas({
     if (box.w === 0 || box.h === 0 || items.length === 0) return { tiles: [], atMinimum: 0, rankSize: 0 };
     if (minimal) {
       const entries = items.map((i) => ({ name: i.name, value: valueText(i, symbol), rank: i.rank }));
-      const minimalList = minimalListLayout(entries, box, legible);
+      const minimalList = minimalListLayout(entries, box, legible, minimalLogos);
       if (!minimalList) return { tiles: [], atMinimum: 0, rankSize: 0 };
       return {
         tiles: items.map((item, i) => ({ item, rect: minimalList.rects[i], sizing: undefined })),
@@ -242,7 +245,7 @@ export function TileCanvas({
       rankSize: 0,
     };
     // fontsVersion re-runs the tiles' text fitting after the font loads.
-  }, [view, legacy, minimal, layout, columns, rankStyle, items, symbol, withDescriptions, box.w, box.h, minTileSide, tileGap, legible, fontsVersion]);
+  }, [view, legacy, minimal, minimalLogos, layout, columns, rankStyle, items, symbol, withDescriptions, box.w, box.h, minTileSide, tileGap, legible, fontsVersion]);
 
   useEffect(() => {
     onMinimumCountChange?.(placed.atMinimum);
@@ -320,6 +323,8 @@ export function TileCanvas({
               nameSize={placed.minimalList.nameSizes[i]}
               rank={item.rank}
               name={item.name}
+              logoUrl={item.logoUrl}
+              website={item.website}
               value={value}
               onClick={onClick}
             />

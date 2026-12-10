@@ -6,7 +6,8 @@ import { textWidth } from '@/shared/canvas/measureText';
  * The Minimal themes' List (themes.ts `minimal`): text only, like a printed
  * ranking. Each row is the rank in the accent, right-aligned in a gutter, then
  * the name, and the value (when the sheet has one) at the row's right in dim
- * text. No logos, cards or rank styles.
+ * text. No cards or rank styles, and no logos unless they're switched on: then
+ * a logo, about as tall as the name, sits between the rank and the name.
  *
  * Rows fill each column top to bottom, ranked down the first column first, and
  * the columns are as many as gives the biggest names: up to MAX_COLUMNS, as
@@ -27,6 +28,9 @@ export const MINIMAL_LINE_HEIGHT = 1.2;
 const PITCH = 1.6;
 /** Between the number and the name, as a multiple of the name size. */
 const NUMBER_GAP = 0.45;
+/** The logo's side and the gap after it, when logos are shown, as multiples of the name size. */
+const LOGO_SCALE = 1.1;
+const LOGO_GAP = 0.4;
 /** The value's size, as a share of the name size, and the room before it. */
 const VALUE_SCALE = 0.85;
 const VALUE_GAP = 0.8;
@@ -59,9 +63,12 @@ export interface MinimalListLayout {
   /** The shared name size, which the numbers share too. */
   nameSize: number;
   valueSize: number;
-  /** From the row's left edge to the name: the widest number and the gap after it. */
+  /** From the row's left edge to the logo (or the name): the widest number and the gap after it. */
   gutter: number;
   numberGap: number;
+  /** The logo's side and the gap after it, or 0 when logos are hidden. */
+  logoSize: number;
+  logoGap: number;
   /** The room kept at the row's right for the value (0 when no entry has one), and the gap before it. */
   valueRoom: number;
   valueGap: number;
@@ -80,12 +87,13 @@ interface Option {
 
 /**
  * Lays out the Minimal List in `box`, or null when there's no room. See the
- * file comment for the rules.
+ * file comment for the rules; `logos` keeps room for a logo in every row.
  */
 export function minimalListLayout(
   entries: MinimalListEntry[],
   box: { w: number; h: number },
   legible: LegibleSizes,
+  logos = false,
 ): MinimalListLayout | null {
   const n = entries.length;
   if (n === 0 || box.w <= 0 || box.h <= 0) return null;
@@ -98,7 +106,8 @@ export function minimalListLayout(
     ? Math.max(...values.map((v) => textWidth(v, 100 * VALUE_SCALE, MINIMAL_VALUE_WEIGHT))) * WIDTH_SLACK
     : 0;
   // A row's width at a name size of 1px, less its name.
-  const chrome = numberW / 100 + NUMBER_GAP + (valueW ? VALUE_GAP + valueW / 100 : 0);
+  const logoUnit = logos ? LOGO_SCALE + LOGO_GAP : 0;
+  const chrome = numberW / 100 + NUMBER_GAP + logoUnit + (valueW ? VALUE_GAP + valueW / 100 : 0);
   const fMax = legible.primary * MAX_NAME_SCALE;
 
   const best = (nameShare: number): Option => {
@@ -146,7 +155,7 @@ export function minimalListLayout(
     const row = i % o.rows;
     rects.push({ x: lefts[col], y: top + row * rowH, w: widths[col], h: rowH });
     // A name wider than its room shrinks to fit, never below MIN_NAME_SHARE (the layout made room for that).
-    const nameRoom = widths[col] - gutter - valueRoom - valueGap;
+    const nameRoom = widths[col] - gutter - logoUnit * f - valueRoom - valueGap;
     const wide = (nameW[i] / 100) * f;
     nameSizes.push(wide <= nameRoom ? f : Math.max(f * MIN_NAME_SHARE, (f * nameRoom) / wide));
   });
@@ -158,6 +167,8 @@ export function minimalListLayout(
     valueSize: f * VALUE_SCALE,
     gutter,
     numberGap: NUMBER_GAP * f,
+    logoSize: logos ? LOGO_SCALE * f : 0,
+    logoGap: logos ? LOGO_GAP * f : 0,
     valueRoom,
     valueGap,
     columns: o.columns,

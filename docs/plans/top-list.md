@@ -53,7 +53,7 @@ Rules:
 - **Duplicate names:** both rows are kept as separate tiles, and a warning is shown.
 - **Currency:** Bento tiles show a compact value such as `$4.2T`. If the sheet's values use another symbol (such as `€`), that symbol is used instead.
 - **Google Sheets:** the sheet must be shared as "Anyone with the link can view". Import by URL, or open `/top-list?e=<sheet id or url>`. The dashboard's "Open in editor" uses the `?e=` link.
-- **Examples:** the Import section lists example sheets with **Load** and **Open** (`EXAMPLES` in `constants.ts`): the AI Infrastructure Bento sheet, and three top lists from the Master Spreadsheet (Top Frontier AI Labs, which has valuations and becomes a Bento map; Top 10 ETL Platforms; Top 10 AI SDRs; 10 Web Scraping APIs was removed in Nov 2026, when its sheet stopped being shared). They must stay shared as "Anyone with the link can view".
+- **Examples:** the Import section lists example sheets with **Load** and **Open** (`EXAMPLES` in `constants.ts`): the AI Infrastructure Bento sheet, and three top lists from the Master Spreadsheet (Top Frontier AI Labs, which has valuations and becomes a Bento map; Top 10 ETL Platforms; Top 10 AI SDRs; 10 Web Scraping APIs was removed in Nov 2026, when its sheet stopped being shared). They must stay shared as "Anyone with the link can view". Last, **100 AI Companies** (`public/top-list-examples/100-ai-companies.tsv`), a file in the repo rather than a sheet: a hundred AI companies numbered A to Z, with no values, to show the Minimal themes' long lists. Alphabetical so it can't be taken for a ranking; Google favicons as logos, like the sheets.
 
 ## Bento layout
 
@@ -203,8 +203,9 @@ Minimal Light and Minimal Dark (the theme's `minimal` flag; ids `minimal-light` 
 
 - **Header:** centred, as the Classic themes', with a bigger title: twice readable up to 3.6× (108 px at 1080 wide) or an eighth of the height. The subtitle is half the title. Margins are the Classic ones.
 - **Texture and credit:** an ASCII-character gradient in the accent falls from the top to the middle, and "Presented by" is centred at the very top, in a clearing of it, above the title (shared with Market Map; see Themes in [market-map.md](market-map.md)). The header still moves down onto a short list; the credit stays at the top.
-- **Always List**, whatever the View (`utils/minimalList.ts`, `components/MinimalListRow.tsx`). The View, Columns and Rank controls are hidden.
-- **Row:** the rank right-aligned in a gutter (Outfit 700, `--canvas-red`), the name (400, `--canvas-text`), and the value, when the sheet has one, right-aligned in `--canvas-text-dim` at 0.85 of the name. No logos, so none are looked up: no low-res warning, and Download doesn't wait for logos. Descriptions aren't shown.
+- **Always List**, whatever the View (`utils/minimalList.ts`, `components/MinimalListRow.tsx`). The View, Columns and Rank controls are hidden; a **Show Company Logos** switch takes their place, off by default and remembered (`top-list.minimal-logos`).
+- **Row:** the rank right-aligned in a gutter (Outfit 700, `--canvas-red`), the name (400, `--canvas-text`), and the value, when the sheet has one, right-aligned in `--canvas-text-dim` at 0.85 of the name. Descriptions aren't shown.
+- **Logos:** off by default, so none are looked up: no low-res warning, and Download doesn't wait for logos. Switched on, each row gets the company's logo between the rank and the name, 1.1 names square and 0.4 names before the name, centred on its line, looked up as in the other themes (initials until one draws). Every row keeps that room, so names come out a little smaller: Top Frontier AI Labs (17 rows, Vertical) drops from readable to about 9.6pt.
 - **Columns:** rows fill each column top to bottom, ranked down the first column first, in 1 to 5 columns: as many as gives the biggest names (fewest columns within 2%). Each column is as wide as its own longest row, so one long name only widens its column. Columns are spread up to 4 names apart and the block is centred, with the header just above it.
 - **Name size:** one size for every name, as big as fits the height (rows 1.6 names tall) and width, up to 2× readable. Only when it gains more than 15% does a long name shrink on its own, never below 0.8 of the others.
 - **Measured (Vertical):** a hundred names lay out in four columns of 25, like a printed "top 100", at about 19 px (6.5pt on a phone), below readable, so the legibility warning shows. Ten names with values fill one column at about 57 px, held by the height.
@@ -215,8 +216,8 @@ It uses the shared **Design** panel, with no spreadsheet switch because sizing i
 
 - **Size:** Vertical / Square / Horizontal
 - **Theme:** a sideways-scrolling row of theme cards, each a live preview (`components/ThemePreview.tsx`)
-- **Layout:** List / Grid; under List, **Columns** (Auto / One; Dark and Light only) and **Rank** (Badge / Number / Tab / Circle)
-- **Remembered:** the theme, the layout, the List's columns and rank style (the Classic themes' apart), and the version (New, the default, or Legacy) are kept in the browser (`top-list.theme`, `top-list.layout`, `top-list.columns`, `top-list.rank`, `top-list.classic-rank`, `top-list.version`), so the tool opens as it was left. See Themes in [market-map.md](market-map.md).
+- **Layout:** List / Grid; under List, **Columns** (Auto / One; Dark and Light only) and **Rank** (Badge / Number / Tab / Circle). Under Minimal, only **Show Company Logos**
+- **Remembered:** the theme, the layout, the List's columns and rank style (the Classic themes' apart), and the version (New, the default, or Legacy) are kept in the browser (`top-list.theme`, `top-list.layout`, `top-list.columns`, `top-list.rank`, `top-list.classic-rank`, `top-list.minimal-logos`, `top-list.version`), so the tool opens as it was left. See Themes in [market-map.md](market-map.md).
 - **Show "Presented by":** a switch
 - **Data:** the company count and which layout was chosen, skipped rows with reasons, duplicate names, and (Bento) how many tiles are shown at minimum size
 - **Import:** CSV/TSV file, Google Sheets URL, a column hint, and the Examples list (Load / Open); shown only while no list is loaded

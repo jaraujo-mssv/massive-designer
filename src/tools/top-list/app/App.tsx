@@ -21,6 +21,7 @@ import { VersionSwitch } from "@/shared/canvas/ToolVersion";
 import { clearSheetParam, useSheetLoader } from "@/shared/canvas/useSheetLoader";
 import { SidebarWarning } from "@/shared/components/SidebarLayout";
 import { Label } from "@/shared/components/ui/label";
+import { Switch } from "@/shared/components/ui/switch";
 import { warmImageCache } from "@/shared/utils/imageDataUrl";
 import { ListEditor, ListEditTarget } from "./components/ListEditor";
 import { LegibilityReport, TileCanvas } from "./components/TileCanvas";
@@ -34,6 +35,8 @@ const EXPORT_AREA_ID = "top-list-export-area";
 const LIST_VIEWS: readonly ListView[] = ["list", "grid"];
 const LIST_COLUMNS: readonly ListColumns[] = ["auto", "one"];
 const RANK_STYLES: readonly RankStyle[] = ["badge", "number", "tab", "circle"];
+type LogoShow = "hide" | "show";
+const LOGO_SHOWS: readonly LogoShow[] = ["hide", "show"];
 const DEFAULT_TITLE = "<b>Top List</b>";
 const DEFAULT_DATE = "<b>By Massive</b>";
 
@@ -57,6 +60,8 @@ export default function App() {
   const [columns, setColumns] = useRemembered<ListColumns>("top-list.columns", "auto", LIST_COLUMNS);
   const [rankStyle, setRankStyle] = useRemembered<RankStyle>("top-list.rank", "badge", RANK_STYLES);
   const [classicRank, setClassicRank] = useRemembered<RankStyle>("top-list.classic-rank", "number", RANK_STYLES);
+  // The Minimal themes are text only unless their logos are switched on, kept the same way.
+  const [minimalLogoShow, setMinimalLogoShow] = useRemembered<LogoShow>("top-list.minimal-logos", "hide", LOGO_SHOWS);
   const [symbol, setSymbol] = useState("$");
   const [title, setTitle] = useState(DEFAULT_TITLE);
   const [date, setDate] = useState(DEFAULT_DATE);
@@ -82,6 +87,9 @@ export default function App() {
   // Minimal themes draw a text-only numbered list, whatever the view, with the same centred
   // header and margin.
   const { legacy, minimal } = getCanvasTheme(theme);
+  const minimalLogos = minimalLogoShow === "show";
+  // Whether the canvas draws logos at all.
+  const drawsLogos = !minimal || minimalLogos;
   const shownView: ListView = minimal ? "list" : view;
   // Drawn faded on the empty canvas: a top 10, or a hundred for Minimal's long rankings.
   const placeholder = useMemo(() => placeholderItems(minimal ? 100 : 10), [minimal]);
@@ -160,8 +168,8 @@ export default function App() {
     setIsExporting(true);
     try {
       // Logos still being looked up would be captured half-way (the sheet's broken one).
-      // Minimal draws none.
-      if (!minimal) await whenLogosSettled();
+      // Minimal draws none unless its logos are on.
+      if (drawsLogos) await whenLogosSettled();
       await exportCanvasJpg(element, {
         width: canvasW,
         height: canvasH,
@@ -253,8 +261,13 @@ export default function App() {
         showPresentedBy={showPresentedBy}
         onShowPresentedByChange={setShowPresentedBy}
         designExtra={
-          // Minimal is always a plain numbered list, so there's nothing to pick.
-          !minimal && (
+          // Minimal is always a plain numbered list: only its logos can be switched on.
+          minimal ? (
+            <div className="flex items-center justify-between p-3 bg-surface-2 rounded-lg border border-border-subtle">
+              <Label className="text-sm text-text-primary">Show Company Logos</Label>
+              <Switch checked={minimalLogos} onCheckedChange={(on) => setMinimalLogoShow(on ? "show" : "hide")} />
+            </div>
+          ) : (
             <>
               <div className="space-y-2">
                 <Label className="text-xs font-medium text-text-dim uppercase tracking-wide">Layout</Label>
@@ -340,7 +353,7 @@ export default function App() {
         logoUrls={logoUrls}
         warnings={[
           legibilityWarning && <Fragment key="legibility">{legibilityWarning}</Fragment>,
-          !minimal && lowResLogos.length > 0 && <LowResWarning key="low-res" names={lowResLogos} />,
+          drawsLogos && lowResLogos.length > 0 && <LowResWarning key="low-res" names={lowResLogos} />,
         ]}
       >
         <CanvasFrame
@@ -374,6 +387,7 @@ export default function App() {
               view={view}
               legacy={legacy}
               minimal={minimal}
+              minimalLogos={minimalLogos}
               layout={layout}
               columns={columns}
               rankStyle={legacy ? classicRank : rankStyle}
@@ -391,6 +405,7 @@ export default function App() {
             view={view}
             legacy={legacy}
             minimal={minimal}
+            minimalLogos={minimalLogos}
             layout={layout}
             columns={columns}
             rankStyle={legacy ? classicRank : rankStyle}

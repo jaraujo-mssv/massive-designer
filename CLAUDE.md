@@ -152,7 +152,8 @@ Both turn a spreadsheet of companies into a branded JPG. They share `src/shared/
   must be shared as "Anyone with the link can view". `sheetText.ts` reads the `__TITLE__`, `__DATE__` and `__COLUMNS__`
   rows and ignores every other `__` row.
 - `remembered.ts`: localStorage `<tool>.version`, `<tool>.theme` and `<tool>.layout` (Top List also keeps
-  `top-list.columns`, `top-list.rank` and, for the Classic themes, `top-list.classic-rank`).
+  `top-list.columns`, `top-list.rank`, for the Classic themes `top-list.classic-rank`, and for the Minimal themes
+  `top-list.minimal-logos`).
 - `ToolVersion.tsx`: the **New | Legacy** switch. Both versions live at the same URL; the pick is remembered per browser.
 - `logos/`: a logo is looked up in this order: the sheet's own logo, Logo.dev, Google favicon, unavatar, DuckDuckGo,
   then initials (`InitialsLogo.tsx`). A 16 px favicon is used only when nothing sharper is found, with a low-res
@@ -329,7 +330,8 @@ switch, Light | Dark (its `appearance`); each pair is one theme id (`canvasTheme
 Legacy, which is the New | Legacy switch's word for the old editor. The Minimal themes (`theme.minimal`, ids
 `minimal-light` and `minimal-dark`) are text only, in the brand registers: a centred title, then Top List as a
 numbered list in up to five columns (`utils/minimalList.ts`) and Market Map as plain columns (`ColumnLook`
-`minimal`), with no logos, cards, tiles or rules; an ASCII-character gradient in the accent falls from the top to
+`minimal`), with no logos (Top List has a switch for them, off by default: the logo then sits between the rank and
+the name), cards, tiles or rules; an ASCII-character gradient in the accent falls from the top to
 the middle (`AsciiTexture.tsx`, drawn by `CanvasFrame`), and "Presented by" is centred at the very top, in it. Tools branch on `theme.legacy` and
 `theme.minimal`, never on the id.
 

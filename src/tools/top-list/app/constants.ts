@@ -23,7 +23,9 @@ export const PRESETS: Record<TopListSizeId, SizePreset> = {
 /**
  * Example sheets listed under Import, each with Load and Open. The top lists
  * come from the Master Spreadsheet's Top Lists tab. They must stay shared as
- * "Anyone with the link can view", or Load fails.
+ * "Anyone with the link can view", or Load fails. The last is a file of ours
+ * (public/top-list-examples/), a hundred companies A to Z to show the Minimal
+ * themes' long lists: no ranking, so it can't be taken for one.
  */
 export const EXAMPLES: Example[] = [
   {
@@ -45,5 +47,10 @@ export const EXAMPLES: Example[] = [
     label: 'Top 10 AI SDRs',
     hint: 'Grid',
     url: 'https://docs.google.com/spreadsheets/d/1cdGR4qskMaQtDY0cIVhYozRdQdNCjEUa-QEZM6egST4/edit?usp=sharing',
+  },
+  {
+    label: '100 AI Companies',
+    hint: 'A to Z, for Minimal',
+    url: '/top-list-examples/100-ai-companies.tsv',
   },
 ];

@@ -1,0 +1,8 @@
+{
+  "id": "bumper-world-ultrawide",
+  "name": "Bumper: world network (10240×1440)",
+  "group": "massive",
+  "kind": "native",
+  "status": "draft",
+  "source": "Event visuals brief, Dec 2026: logo floating over a world map, packets travelling between network nodes, 7 s loop"
+}

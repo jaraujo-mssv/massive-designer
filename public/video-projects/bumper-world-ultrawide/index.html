@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=10240, height=1440" />
+    <title>Bumper: world network (10240×1440)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=JetBrains+Mono:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="js/loop-kit.js"></script>
+    <link rel="stylesheet" href="lib/frame-kit.css" />
+    <link rel="stylesheet" href="lib/massive.css" />
+    <style>
+      html,
+      body {
+        width: 10240px;
+        height: 1440px;
+        overflow: hidden;
+        background: #0a0a0f;
+      }
+      #stage {
+        position: relative;
+        width: 10240px;
+        height: 1440px;
+        overflow: hidden;
+      }
+      canvas {
+        position: absolute;
+        left: 0;
+        top: 0;
+      }
+      /* A soft red glow behind the logo; it breathes once per loop. */
+      #glow {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 2100px;
+        height: 820px;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(closest-side, rgba(215, 73, 57, 0.14), rgba(215, 73, 57, 0.05) 55%, transparent);
+      }
+      #logo {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        height: 144px;
+        transform: translate(-50%, -50%);
+        filter: drop-shadow(0 0 80px rgba(215, 73, 57, 0.27));
+      }
+    </style>
+  </head>
+  <body>
+    <!-- An abstract 7 s bumper for event screens: Massive's dotted world map (the landing site's, js/world-paths.js),
+         packets riding arcs between cities, and the logo floating in the middle. A seamless loop at 60 fps
+         (420 frames), so meta.json has no posterFromEnd. The scene is js/bumper.js, shared verbatim with
+         bumper-world-8k (7680×4320); this page only sets its size and the config. -->
+    <div id="stage" data-composition-id="bumper-world-ultrawide" data-start="0" data-duration="7" data-fps="60" data-width="10240" data-height="1440">
+      <div class="m-ground"></div>
+      <canvas id="map" width="10240" height="1440"></canvas>
+      <div id="glow"></div>
+      <canvas id="fx" width="10240" height="1440"></canvas>
+      <img id="logo" src="assets/brand/logo-massive.svg" alt="Massive" />
+    </div>
+    <script src="js/world-paths.js"></script>
+    <script src="js/bumper.js"></script>
+    <script>
+      // The world repeats about 2.4 times across, from about 60°N to 41°S; the logo sits over the Atlantic.
+      const stage = document.getElementById("stage");
+      const render = Bumper.init(stage, {
+        wrap: true,
+        worldWidth: 4340,
+        centerLon: -30,
+        centerLat: 15,
+        u: 1.333,
+        dotStep: 22.6,
+        logoH: 144,
+        edgeMargin: 70,
+      });
+      const tl = gsap.timeline({ paused: true });
+      LoopKit.drive(tl, stage, render);
+      window.__timelines["bumper-world-ultrawide"] = tl;
+    </script>
+  </body>
+</html>

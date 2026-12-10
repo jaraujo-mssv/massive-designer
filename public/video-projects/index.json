@@ -422,6 +422,102 @@
       "gif": null
     },
     {
+      "id": "bumper-world-8k",
+      "title": "Bumper: world network (7680×4320)",
+      "group": "massive",
+      "kind": "native",
+      "brand": null,
+      "status": "draft",
+      "source": "Event visuals brief, Dec 2026: logo floating over a world map, packets travelling between network nodes, 7 s loop",
+      "compositionId": "bumper-world-8k",
+      "width": 7680,
+      "height": 4320,
+      "fps": 60,
+      "duration": 7,
+      "path": "/video-projects/bumper-world-8k/index.html",
+      "storyboard": {
+        "globals": {
+          "extra": {
+            "duration": "7s"
+          },
+          "format": "7680x4320",
+          "message": "Massive, a network that spans the world",
+          "arc": "One seamless loop, no start or end: an event bumper",
+          "audience": "People at an event, on a large screen"
+        },
+        "warnings": [],
+        "frames": [
+          {
+            "index": 1,
+            "title": "World network loop",
+            "status": "built",
+            "scene": "Massive's dotted world map on the dark ground. Packets ride faint red arcs between cities on every",
+            "voiceover": null,
+            "narrative": "continent, and each lands with a ring. The logo (gradient mark, white wordmark) floats in a clear space in the\n  middle, with a soft red glow. Everything repeats every 7 s, so the last frame flows into the first.",
+            "src": "index.html (scene in js/bumper.js)",
+            "start": 0,
+            "duration": 7,
+            "poster": null,
+            "transitionIn": null
+          }
+        ]
+      },
+      "script": null,
+      "media": [],
+      "output": "mp4",
+      "series": null,
+      "alt": null,
+      "gif": null
+    },
+    {
+      "id": "bumper-world-ultrawide",
+      "title": "Bumper: world network (10240×1440)",
+      "group": "massive",
+      "kind": "native",
+      "brand": null,
+      "status": "draft",
+      "source": "Event visuals brief, Dec 2026: logo floating over a world map, packets travelling between network nodes, 7 s loop",
+      "compositionId": "bumper-world-ultrawide",
+      "width": 10240,
+      "height": 1440,
+      "fps": 60,
+      "duration": 7,
+      "path": "/video-projects/bumper-world-ultrawide/index.html",
+      "storyboard": {
+        "globals": {
+          "extra": {
+            "duration": "7s"
+          },
+          "format": "10240x1440",
+          "message": "Massive, a network that spans the world",
+          "arc": "One seamless loop, no start or end: an event bumper",
+          "audience": "People at an event, on a large screen"
+        },
+        "warnings": [],
+        "frames": [
+          {
+            "index": 1,
+            "title": "World network loop",
+            "status": "built",
+            "scene": "Massive's dotted world map on the dark ground, as a band from about 60°N to 41°S that repeats about 2.4 times across, so arcs can cross the Pacific. Packets ride faint red arcs between cities on every",
+            "voiceover": null,
+            "narrative": "continent, and each lands with a ring. The logo (gradient mark, white wordmark) floats in a clear space in the\n  middle, with a soft red glow. Everything repeats every 7 s, so the last frame flows into the first.",
+            "src": "index.html (scene in js/bumper.js)",
+            "start": 0,
+            "duration": 7,
+            "poster": null,
+            "transitionIn": null
+          }
+        ]
+      },
+      "script": null,
+      "media": [],
+      "output": "mp4",
+      "series": null,
+      "alt": null,
+      "gif": null
+    },
+    {
       "id": "consent-circuit-loop",
       "title": "Consent Circuit Loop",
       "group": "massive",

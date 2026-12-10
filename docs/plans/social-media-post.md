@@ -41,6 +41,8 @@ The sheets are private, and so is everything from them: it all lives in the giti
 - `config.json`: each writer's id, name, sheet id and tab.
 - `sheets/<writer>.csv`: the latest snapshot. Its file date is when it was taken.
 - `plan.json`: our layer over a post (method, concept, project, file, Drive link, blocker, note, and a hash of the draft the image was made from). Its keys name the post, `writer/week/author/post` (`key.ts`), so entries follow rows that move. The writer is the sheet's, since a cell can be wrong.
+- `authors.json` and `authors/<handle>.jpg`: each author's name, headline and photo on LinkedIn, by the Author cell as the
+  sheets write it, for the Content Queue (`docs/plans/content-queue.md`).
 - `<author>/<sheet letter><row>-<slug>.jpg`: the finished images. `in/`: photos people send.
 - `linkedin/`: each LinkedIn check's matches and collected posts, by date, and its scripts (`collector.js` for the
   page, `hash-local.mjs` for our images, `match.py`).

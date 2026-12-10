@@ -68,9 +68,22 @@ export interface LinkedInPost {
   checked: string;
 }
 
+/** An author as their LinkedIn profile shows them, for the Content Queue's mockups. */
+export interface AuthorProfile {
+  /** Their name on LinkedIn. */
+  name: string;
+  /** linkedin.com/in/<handle> */
+  handle: string;
+  headline: string;
+  /** Their profile photo, relative to output/social/. */
+  photo?: string;
+}
+
 export interface SocialPosts {
   writers: WriterSheet[];
   plan: Record<string, PlanEntry>;
+  /** By the Author cell as the sheets write it: a full name, or just a first name. */
+  authors: Record<string, AuthorProfile>;
   /** Files under output/social/ that the plan names and that exist. */
   files: string[];
 }

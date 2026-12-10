@@ -4,7 +4,7 @@ import path from 'path'
 import Papa from 'papaparse'
 import type { Connect, ViteDevServer } from 'vite'
 import { postKey } from './key'
-import type { PlanEntry, SheetRow, SocialPosts } from './types'
+import type { AuthorProfile, PlanEntry, SheetRow, SocialPosts } from './types'
 
 /**
  * The Social Posts tool's data, dev server only (a build has no such endpoint). The sheets are private, so everything
@@ -12,6 +12,7 @@ import type { PlanEntry, SheetRow, SocialPosts } from './types'
  *   config.json          the writers and their sheets
  *   sheets/<writer>.csv  a snapshot of each sheet
  *   plan.json            our layer over the posts, by postKey()
+ *   authors.json         each author's LinkedIn name, headline and photo (authors/<handle>.jpg), for the Content Queue
  *   <author>/…           the finished images
  *
  *   GET  /api/social-posts                      → SocialPosts
@@ -101,7 +102,13 @@ export function socialPostsPlugin(root: string) {
       }
     })
     const files = Object.values(plan).flatMap((p) => (p.file && imageFile(p.file) ? [p.file] : []))
-    return { writers, plan, files }
+    const authors = Object.fromEntries(
+      Object.entries(readJson<Record<string, AuthorProfile>>(path.join(root, 'authors.json'), {})).map(([k, a]) => [
+        k,
+        { ...a, photo: a.photo && imageFile(a.photo) ? a.photo : undefined },
+      ]),
+    )
+    return { writers, plan, authors, files }
   }
 
   const readBody = (req: Connect.IncomingMessage) =>

@@ -91,7 +91,7 @@ npm start            # the whole site with every API, as Railway runs it (PORT, 
   - **In Railway's settings:** set the healthcheck path to `/api/health`. Railway's `railway.json` is deprecated
     (its replacement is `.railway/railway.ts`, applied with their CLI), so there's no config file.
   - Docker can't run on the dev Mac, so `npm start` is the way to test the server before pushing.
-- **Dev server only:** Video, Content and Social Posts work on local files. In a build `import.meta.env.DEV` is false, so their
+- **Dev server only:** Video, Content, Social Posts and Content Queue work on local files. In a build `import.meta.env.DEV` is false, so their
   routes, nav entries and code drop out, and `localOnlyPublicDirs()` deletes their `public/` folders from `dist/`. On
   the deployed site their old links show the 404 page, saying why.
 - Script commands that render through Playwright Chromium: `image:render`, `print`, `deck`, `deck:pptx`, `docs`, `onepager`,
@@ -137,6 +137,7 @@ npm start            # the whole site with every API, as Railway runs it (PORT, 
 | Team Photo | `/team-photo` | `src/tools/team-photo/`; faces in `public/team-photo/` from `npm run team-photo:cutouts` (macOS: Vision outlines each picked photo in `content/team-shoot/photos.md`, or a better one in `public/content/team-shoot/originals/profiles/<name-slug>.jpg`, and `scripts/team-photo/matte.py` mattes the hair, run through `uv`; a hand-edited cut-out in `public/team-photo/edited/` is used as it is). Options in a sidebar: the Mix, a colour, or a theme (SVGs in `public/team-photo/themes/` from `node scripts/team-photo/themes.mjs`), a badge (a red pill drawn once by `badge.ts` and laid over the face in both the tile and the download), and a circle-crop preview | Live |
 | Video, Content | `/video`, `/content` | `src/tools/…` | Dev server only |
 | Social Posts | `/social-media-post` | `src/tools/social-media-post/` (doc: `docs/plans/social-media-post.md`): the ghostwriting sheets' posts and where each one's image stands. Its data is private and gitignored, in `output/social/`: sheet snapshots, `plan.json` and the finished images, read and written by the dev-only `dev-api.ts`. Keep post text, names and sheet links out of `src/`. Which images to capture, build or generate: `.claude/skills/massive-image/post-images.md` | Dev server only |
+| Content Queue | `/content-queue` | `src/tools/content-queue/` (doc: `docs/plans/content-queue.md`): the same posts as Social Posts, each as a post in LinkedIn's light feed, in the order they go out. Authors' LinkedIn names, headlines and photos are in the gitignored `output/social/authors.json` | Dev server only |
 | Trash | `/trash` | `src/tools/trash/` | URL only, not in the nav |
 | Social Media, Campaign Designer, Dither | `/social-media`, … | `src/tools/…` | Deprecated: hidden from the nav, still routable |
 

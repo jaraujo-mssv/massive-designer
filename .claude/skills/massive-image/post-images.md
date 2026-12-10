@@ -27,7 +27,8 @@ needed and from whom.
   note says no logos.
 - **Red posts:** no security detail, no client clue. Keep the project local (statuses are ignored, so there's no
   "cleared" to wait for): a push publishes every project in `/images`.
-- **Size:** 3:4 (1080×1440) for photos and cartoons, 4:5 (1080×1350) for built graphics.
+- **Size:** never taller than square, since LinkedIn crops taller images in the feed (seen 2026-12-08). Square
+  (1080×1080) for photos, cartoons and built graphics; landscape is fine, and captures usually are.
 
 ## How each is made
 
@@ -36,11 +37,12 @@ needed and from whom.
   someone's browser or asked for; don't work around it.
 - **Build:** a project in the light register (`#canvas.soft-orange`) or the dark one, one accent. Copy is quoted from
   the post. Details of a real ticket, chat or incident are grey bars or static, never invented text.
-- **Generate:** `gpt-image` through ElevenLabs, two takes, aspect ratio set on the node (about $0.07 a take; ask before
-  spending). Keep `assets/prompt.txt`, and offer the takes as the image field's options. Proofread any words in it, and
-  allow at most about three short lines. Look for protected marks: a red cross becomes green.
-- **Cartoon:** start from `content-scam-strong-word-cartoon`: the drawing has no text, and the caption is the post's
-  own line in Libre Caslon italic.
+- **Generate:** `gpt-image` through ElevenLabs, two takes, aspect ratio set on the node: 1:1 for a photo, 4:3 for a
+  cartoon's drawing, which sits above its caption (about $0.07 to $0.11 a take at 2K; ask before spending). Keep
+  `assets/prompt.txt`, and offer the takes as the image field's options. Proofread any words in it, and allow at most
+  about three short lines. Look for protected marks: a red cross becomes green.
+- **Cartoon:** start from `content-agent-billing-cartoon` (square): the drawing has no text, and the caption is the
+  post's own line in Libre Caslon italic.
 - **Hybrid:** ask for an empty screen, sign or wall, then place the text on it (`content-factory-reset-phone`,
   `content-bar-table-bubbles`).
 

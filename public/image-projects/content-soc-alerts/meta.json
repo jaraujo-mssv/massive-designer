@@ -1,7 +1,7 @@
 {
   "id": "content-soc-alerts",
   "title": "Most alerts didn’t need a closer look",
-  "description": "A chart, 4:5 dark: every alert of a shift as a square. Night, about 100, 10 to 20 needing a closer look; day, around 30, 4 or 5 that mattered. The post’s own estimates.",
+  "description": "A chart, square dark: every alert of a shift as a square. Night, about 100, 10 to 20 needing a closer look; day, around 30, 4 or 5 that mattered. The post’s own estimates.",
   "group": "massive",
   "category": "content",
   "template": null,
@@ -16,7 +16,7 @@
   ],
   "source": "The post’s own figures (“my own estimates”): night about 100 alerts, 10 to 20 needing a closer look; day around 30, 4 or 5 that mattered.",
   "width": 1080,
-  "height": 1350,
+  "height": 1080,
   "fields": [
     {
       "id": "headline",

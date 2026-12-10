@@ -2,142 +2,349 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1080, height=1350" />
+    <meta name="viewport" content="width=1080, height=1080" />
     <title>Love Letter, May 2000</title>
     <link rel="stylesheet" href="../_brand/massive.css" />
     <style>
-      /* A mail window in the manner of 2000 (bevels, a flat title bar) but nobody’s in particular, the envelope that leaves it, and the folder already sitting where its file had to go. Everything is drawn here. File names are code, so they’re in the mono face. */
+      /* The ILOVEYOU mail in a Windows 98 window, after a screenshot of it: grey bevels, a navy title bar, the shortcuts bar, the list with the mail picked, the preview pane. No product's name, logo or icons (the brief), so the title bar says Inbox and every icon is drawn here. Below it, the envelope that leaves it bouncing off the folder already sitting where its file had to go. The window is built at Windows 98's own pixel sizes and doubled (.desk). DejaVu Sans Condensed (free, assets/DejaVu-LICENSE.txt) stands in for Tahoma; the body is in it too, not in Courier, since mono is only for code. */
+      @font-face {
+        font-family: "UI 98";
+        src: url("assets/DejaVuSansCondensed.ttf") format("truetype");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: "UI 98";
+        src: url("assets/DejaVuSansCondensed-Bold.ttf") format("truetype");
+        font-weight: 700;
+      }
       #canvas {
         width: 1080px;
-        height: 1350px;
+        height: 1080px;
       }
       #canvas {
         background: #edf1f5;
-        color: #171615;
+        color: #000000;
+        font-family: "UI 98", sans-serif;
+      }
+      .desk {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 540px;
+        height: 540px;
+        transform: scale(2);
+        transform-origin: 0 0;
+        font-size: 12px;
+        line-height: 1;
+      }
+      .desk svg {
+        display: block;
+        flex: none;
+      }
+      .raised {
+        background: #c0c0c0;
+        box-shadow: inset -1px -1px #000, inset 1px 1px #dfdfdf, inset -2px -2px #808080, inset 2px 2px #fff;
       }
       .win {
         position: absolute;
-        left: 90px;
-        top: 96px;
-        width: 900px;
-        background: #d9d5cf;
-        border: 3px solid;
-        border-color: #ffffff #6f6a64 #6f6a64 #ffffff;
-        box-shadow: 0 0 0 2px #3a3733, 14px 16px 0 rgba(23, 22, 21, 0.14);
-        padding: 6px;
+        left: 20px;
+        top: 18px;
+        width: 500px;
+        height: 288px;
+        padding: 3px;
+        display: flex;
+        flex-direction: column;
+        background: #c0c0c0;
+        box-shadow: inset -1px -1px #000, inset 1px 1px #dfdfdf, inset -2px -2px #808080, inset 2px 2px #fff;
       }
-      .bar {
+      .title {
         display: flex;
         align-items: center;
-        height: 58px;
-        padding: 0 10px 0 18px;
-        background: #35506b;
+        gap: 3px;
+        height: 18px;
+        padding: 0 2px 0 3px;
+        background: linear-gradient(90deg, #000080, #1084d0);
         color: #ffffff;
-        font-size: 28px;
         font-weight: 700;
       }
-      .bar span {
+      .title span {
         flex: 1;
       }
-      .bar i {
+      .tb {
         display: grid;
         place-items: center;
-        width: 38px;
-        height: 36px;
-        margin-left: 6px;
-        background: #d9d5cf;
-        border: 2px solid;
-        border-color: #ffffff #6f6a64 #6f6a64 #ffffff;
+        width: 16px;
+        height: 14px;
       }
-      .bar svg {
-        width: 18px;
-        height: 18px;
-        stroke: #171615;
-        stroke-width: 3;
-        fill: none;
+      .tb.x {
+        margin-left: 2px;
       }
-      .rows {
-        padding: 22px 20px 18px;
-        display: grid;
-        grid-template-columns: 150px 1fr;
-        row-gap: 12px;
+      .menu {
+        display: flex;
         align-items: center;
-        font-size: 28px;
+        height: 20px;
+        padding: 0 2px;
       }
-      .rows div:nth-child(even) {
-        min-height: 52px;
-        padding: 7px 14px;
-        background: #ffffff;
-        border: 2px solid;
-        border-color: #6f6a64 #ffffff #ffffff #6f6a64;
+      .menu span {
+        padding: 0 6px;
       }
-      .rows .subject {
-        font-size: 40px;
-        font-weight: 800;
-        letter-spacing: -0.01em;
-        color: #c8372b;
-      }
-      .rows u {
-        display: inline-block;
+      .grip {
+        width: 3px;
         height: 16px;
-        margin-top: 9px;
-        border-radius: 3px;
-        background: #d9d5cf;
+        margin: 0 3px 0 1px;
+        box-shadow: inset -1px -1px #808080, inset 1px 1px #ffffff;
       }
-      .msg {
-        margin: 0 14px 14px;
-        padding: 26px 28px;
+      .tools {
+        display: flex;
+        align-items: center;
+        height: 28px;
+        padding: 0 2px;
+        box-shadow: inset 0 1px #808080, inset 0 2px #ffffff, inset 0 -1px #ffffff, inset 0 -2px #808080;
+      }
+      .btn {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        height: 22px;
+        padding: 0 4px;
+      }
+      .sep {
+        width: 2px;
+        height: 20px;
+        margin: 0 3px;
+        box-shadow: inset 1px 0 #808080, inset -1px 0 #ffffff;
+      }
+      .main {
+        flex: 1;
+        display: flex;
+        gap: 2px;
+        min-height: 0;
+        padding-top: 2px;
+      }
+      .side {
+        display: flex;
+        flex-direction: column;
+        width: 82px;
+        padding: 2px;
+        background: #808080;
+        box-shadow: inset 1px 1px #808080, inset -1px -1px #fff, inset 2px 2px #000, inset -2px -2px #dfdfdf;
+      }
+      .side .hd {
+        display: grid;
+        place-items: center;
+        height: 18px;
+        font-size: 11px;
+      }
+      .side .items {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-evenly;
+        color: #ffffff;
+        font-size: 11px;
+      }
+      .side .item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+      }
+      .right {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .folderbar {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        height: 24px;
+        padding: 0 6px;
+        background: #808080;
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .list {
+        position: relative;
+        height: 52px;
+        margin-top: 2px;
+        padding: 2px 18px 2px 2px;
         background: #ffffff;
-        border: 2px solid;
-        border-color: #6f6a64 #ffffff #ffffff #6f6a64;
-        font-size: 38px;
-        line-height: 1.3;
-        text-wrap: balance;
+        box-shadow: inset 1px 1px #808080, inset -1px -1px #fff, inset 2px 2px #000, inset -2px -2px #dfdfdf;
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: 13px 17px 15px 15px 66px 1fr 78px;
+        align-items: center;
+      }
+      .cols.hd > * {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 16px;
+        padding: 0 3px;
+        font-size: 11px;
+        background: #c0c0c0;
+        box-shadow: inset -1px -1px #808080, inset 1px 1px #ffffff;
+      }
+      .cols.hd > .l {
+        justify-content: space-between;
+      }
+      .cols.row {
+        height: 17px;
+        background: #000080;
+        color: #ffffff;
+        font-weight: 700;
+      }
+      .cols.row > * {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 3px;
+      }
+      .cols.row > .l {
+        justify-content: flex-start;
+      }
+      .scroll {
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        bottom: 2px;
+        width: 16px;
+        display: flex;
+        flex-direction: column;
+        background: repeating-conic-gradient(#c0c0c0 0 25%, #ffffff 0 50%) 0 0 / 2px 2px;
+      }
+      .scroll .tb {
+        height: 16px;
+      }
+      .scroll i {
+        flex: 1;
+      }
+      .phead {
+        position: relative;
+        display: grid;
+        grid-template-columns: 52px 130px 26px 1fr;
+        row-gap: 4px;
+        align-items: center;
+        height: 36px;
+        margin-top: 4px;
+        padding: 3px 26px 3px 6px;
+        font-size: 11px;
+      }
+      .phead b {
+        font-weight: 700;
+      }
+      .phead .clip {
+        position: absolute;
+        right: 4px;
+        top: 4px;
+      }
+      .body {
+        flex: 1;
+        margin-top: 2px;
+        padding: 9px 10px;
+        background: #ffffff;
+        box-shadow: inset 1px 1px #808080, inset -1px -1px #fff, inset 2px 2px #000, inset -2px -2px #dfdfdf;
+      }
+      .body .text {
+        font-size: 14px;
+        line-height: 1.25;
       }
       .att {
         display: inline-flex;
+        flex-direction: column;
         align-items: center;
-        gap: 16px;
-        margin-top: 26px;
-        padding: 12px 20px 12px 14px;
-        background: #f1ede8;
-        border: 2px solid #b3ada5;
-        font-size: 25px;
+        gap: 4px;
+        margin-top: 10px;
+        font-size: 11px;
       }
-      .att svg {
-        width: 36px;
-        height: 36px;
+      .status {
+        display: flex;
+        gap: 2px;
+        height: 20px;
+        margin-top: 2px;
+        font-size: 11px;
+      }
+      .status div {
+        display: flex;
+        align-items: center;
+        padding: 0 5px;
+        box-shadow: inset 1px 1px #808080, inset -1px -1px #ffffff;
+      }
+      .status div:first-child {
+        width: 130px;
+      }
+      .status div:last-child {
+        flex: 1;
       }
       .scene {
         position: absolute;
         left: 0;
-        top: 666px;
+        top: 494px;
         width: 1080px;
         height: 1350px;
       }
       .folder-name {
         position: absolute;
         left: 626px;
-        top: 1158px;
+        top: 988px;
         width: 367px;
         text-align: center;
-        font-size: 38px;
-        font-weight: 600;
+        font-size: 36px;
       }
     </style>
   </head>
   <body>
     <div id="canvas">
-      <div class="win">
-        <div class="bar"><span>New message</span><i><svg viewBox="0 0 18 18"><path d="M3 14h12" /></svg></i><i><svg viewBox="0 0 18 18"><path d="M3 3h12v12H3z" /></svg></i><i><svg viewBox="0 0 18 18"><path d="m3 3 12 12M15 3 3 15" /></svg></i></div>
-        <div class="rows">
-          <div>From:</div><div><u style="width: 300px"></u></div>
-          <div>To:</div><div><u style="width: 220px"></u></div>
-          <div>Subject:</div><div class="subject" data-field="subject">ILOVEYOU</div>
-        </div>
-        <div class="msg">
-          <div data-field="body">Kindly check the attached love letter coming from me.</div>
-          <div class="att"><svg viewBox="0 0 36 36"><path d="M7 3h15l8 8v22H7z" fill="#ffffff" stroke="#3a3733" stroke-width="2.500" /><path d="M22 3v8h8" fill="none" stroke="#3a3733" stroke-width="2.500" /><path d="M18.500 27c-5-3.600-6.500-5.600-6.500-8a3.300 3.300 0 0 1 6.500-1 3.300 3.300 0 0 1 6.500 1c0 2.400-1.500 4.400-6.500 8Z" fill="#e0435c" /></svg><code data-field="attachment">LOVE-LETTER-FOR-YOU.TXT.vbs</code></div>
+      <div class="desk">
+        <div class="win">
+          <div class="title"><svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1.5" y="3.5" width="13" height="9" fill="#ffffcc" stroke="#000"/><path d="M2 4l6 5 6-5" fill="none" stroke="#000" shape-rendering="auto"/></svg><span>Inbox</span><div class="tb raised"><svg width="8" height="7" viewBox="0 0 8 7" shape-rendering="crispEdges"><rect x="1" y="5" width="6" height="2"/></svg></div><div class="tb raised"><svg width="9" height="9" viewBox="0 0 9 9" shape-rendering="crispEdges"><path d="M0 0h9v9H0z M1 2v6h7V2z" fill-rule="evenodd"/></svg></div><div class="tb raised x"><svg width="8" height="7" viewBox="0 0 8 7"><path d="M.5.5l7 6M7.5.5l-7 6" stroke="#000" stroke-width="1.700"/></svg></div></div>
+          <div class="menu"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>G</u>o</span><span><u>T</u>ools</span><span><u>A</u>ctions</span><span><u>H</u>elp</span></div>
+          <div class="tools">
+            <div class="grip"></div>
+            <div class="btn"><svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="M3.5 1.5h6l3 3v10h-9z" fill="#fff" stroke="#000"/><path d="M9.5 1.5v3h3" fill="none" stroke="#000"/></svg><svg width="7" height="4" viewBox="0 0 7 4"><path d="M0 0h7L3.5 4z"/></svg></div>
+            <div class="btn"><svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="4.5" y="1.5" width="7" height="5" fill="#fff" stroke="#000"/><rect x="1.5" y="6.5" width="13" height="6" fill="#c0c0c0" stroke="#000"/><rect x="4.5" y="10.5" width="7" height="4" fill="#fff" stroke="#000"/><rect x="12" y="8" width="1" height="1" fill="#008000"/></svg></div>
+            <div class="btn"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="#000" stroke-width="2.400"/></svg></div>
+            <div class="sep"></div>
+            <div class="btn"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M13 13c0-5-3-7-8-7" fill="none" stroke="#800080" stroke-width="2"/><path d="M1 6l5-4v8z" fill="#800080"/></svg>Reply</div>
+            <div class="btn"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M14 13c0-5-3-7-7-7" fill="none" stroke="#800080" stroke-width="2"/><path d="M3 6l4-4v8z" fill="#800080"/><path d="M0 6l4-4v8z" fill="#800080" transform="translate(0 0)"/></svg>Reply to All</div>
+            <div class="btn"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 13c0-5 3-7 8-7" fill="none" stroke="#000080" stroke-width="2"/><path d="M15 6l-5-4v8z" fill="#000080"/></svg>Forward</div>
+            <div class="sep"></div>
+            <div class="btn"><svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1.5" y="5.5" width="11" height="8" fill="#ffffcc" stroke="#000"/><path d="M2 6l5 4 5-4" fill="none" stroke="#000" shape-rendering="auto"/><path d="M10 1h4v4" fill="none" stroke="#008000" stroke-width="2" shape-rendering="auto"/></svg>Send and Receive</div>
+          </div>
+          <div class="main">
+            <div class="side">
+              <div class="hd raised">Shortcuts</div>
+              <div class="items">
+                <div class="item"><svg width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges"><path d="M3.5 16.5l5-8h15l5 8v9h-25z" fill="#c0c0c0" stroke="#000"/><rect x="9.5" y="3.5" width="13" height="11" fill="#ffffcc" stroke="#000"/><path d="M10 4l6 6 6-6" fill="none" stroke="#000" shape-rendering="auto"/><path d="M3.5 16.5h8l1 3h7l1-3h8" fill="none" stroke="#000"/></svg>Inbox (1)</div>
+                <div class="item"><svg width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges"><rect x="4.5" y="5.5" width="23" height="22" fill="#fff" stroke="#000"/><rect x="5" y="6" width="22" height="5" fill="#000080"/><path d="M5 16.500h22M5 21.500h22M10.500 11v16M16.500 11v16M21.500 11v16" stroke="#808080"/><rect x="17" y="17" width="4" height="4" fill="#c00"/></svg>Calendar</div>
+                <div class="item"><svg width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges"><rect x="3.5" y="7.5" width="25" height="18" fill="#fff" stroke="#000"/><circle cx="11" cy="14" r="3.500" fill="#c08040" stroke="#000" shape-rendering="auto"/><path d="M6 23c0-4 2.500-5 5-5s5 1 5 5z" fill="#000080" shape-rendering="auto"/><path d="M18 13h7M18 17h7M18 21h5" stroke="#808080"/></svg>Contacts</div>
+              </div>
+              <div class="hd raised">My Shortcuts</div>
+            </div>
+            <div class="right">
+              <div class="folderbar">Inbox<svg width="7" height="4" viewBox="0 0 7 4"><path d="M0 0h7L3.5 4z" fill="#fff"/></svg></div>
+              <div class="list">
+                <div class="cols hd"><div>!</div><div><svg width="9" height="11" viewBox="0 0 9 11" shape-rendering="crispEdges"><path d="M.5.5h5l3 3v7h-8z" fill="#fff" stroke="#000"/></svg></div><div><svg width="9" height="11" viewBox="0 0 9 11" shape-rendering="crispEdges"><path d="M1 0v11" stroke="#000"/><path d="M1.500.5h7l-2 2.500 2 2.500h-7z" fill="#fff" stroke="#000"/></svg></div><div><svg width="7" height="12" viewBox="0 0 7 12"><path d="M5.500 4v5a2 2 0 0 1-4 0V2.500a1.500 1.500 0 0 1 3 0V8" fill="none" stroke="#000"/></svg></div><div class="l">From</div><div class="l">Subject</div><div class="l">Received<svg width="7" height="4" viewBox="0 0 7 4"><path d="M.5.5h6L3.5 3.500z" fill="none" stroke="#808080"/></svg></div></div>
+                <div class="cols row"><div></div><div><svg width="14" height="10" viewBox="0 0 14 10" shape-rendering="crispEdges"><rect x=".5" y=".5" width="13" height="9" fill="#ffffcc" stroke="#000"/><path d="M1 1l6 5 6-5" fill="none" stroke="#000" shape-rendering="auto"/></svg></div><div></div><div><svg width="7" height="12" viewBox="0 0 7 12"><path d="M5.500 4v5a2 2 0 0 1-4 0V2.500a1.500 1.500 0 0 1 3 0V8" fill="none" stroke="#fff"/></svg></div><div class="l"></div><div class="l" data-field="subject">ILOVEYOU</div><div class="l">Thu 5/4/00</div></div>
+                <div class="scroll"><div class="tb raised"><svg width="7" height="4" viewBox="0 0 7 4"><path d="M3.5 0L7 4H0z"/></svg></div><i></i><div class="tb raised"><svg width="7" height="4" viewBox="0 0 7 4"><path d="M0 0h7L3.5 4z"/></svg></div></div>
+              </div>
+              <div class="phead">
+                <b>From:</b><span></span><b>To:</b><span></span>
+                <b>Subject:</b><span data-field="subject">ILOVEYOU</span><b>Cc:</b><span></span>
+                <svg class="clip" width="16" height="28" viewBox="0 0 16 28"><path d="M12 9v11a5 5 0 0 1-10 0V6a3.500 3.500 0 0 1 7 0v13a1.500 1.500 0 0 1-3 0V9" fill="none" stroke="#8a7a2a" stroke-width="2" stroke-linecap="round" transform="rotate(20 8 14)"/></svg>
+              </div>
+              <div class="body">
+                <div class="text" data-field="body">kindly check the attached LOVELETTER coming from me.</div>
+                <div class="att"><svg width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges"><path d="M6.500 2.500h14l6 6v21h-20z" fill="#fff" stroke="#000"/><path d="M20.500 2.500v6h6" fill="#c0c0c0" stroke="#000"/><path d="M16 25c-5-3.600-6.500-5.600-6.500-8a3.300 3.300 0 0 1 6.500-1 3.300 3.300 0 0 1 6.500 1c0 2.400-1.500 4.400-6.500 8Z" fill="#e0435c" shape-rendering="auto"/></svg><span data-field="attachment">LOVE-LETTER-FOR-YOU.TXT.vbs</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="status"><div>1 Item, 1 Unread</div><div></div></div>
         </div>
       </div>
       <svg class="scene" viewBox="61 776 1000 1250" fill="none">
@@ -161,7 +368,7 @@
           <path d="M0 70C-42 40-54 22-54 2a28 28 0 0 1 54-10A28 28 0 0 1 54 2c0 20-12 38-54 68Z" fill="#d7263d" />
         </g>
       </svg>
-      <div class="folder-name"><code data-field="folder">MSKERNEL32.VBS</code></div>
+      <div class="folder-name" data-field="folder">MSKERNEL32.VBS</div>
     </div>
     <script src="../_lib/image-kit.js"></script>
   </body>

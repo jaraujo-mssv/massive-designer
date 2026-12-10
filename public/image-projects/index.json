@@ -1114,6 +1114,61 @@
       "thumb": "/image-projects/content-aeo-still/thumb.jpg"
     },
     {
+      "id": "content-agent-billing-cartoon",
+      "title": "The agent’s billing machine (cartoon)",
+      "description": "A New Yorker-style single-panel cartoon, square: a robot proudly shows off an enormous machine that drops one slip of paper, while an engineer holds the small old box that already worked.",
+      "group": "massive",
+      "category": "content",
+      "template": "content-scrum-robots-cartoon",
+      "series": null,
+      "status": "draft",
+      "tags": [
+        "content",
+        "cartoon",
+        "illustration",
+        "humour",
+        "gianni",
+        "agents",
+        "billing"
+      ],
+      "source": "Drawings generated 2026-12-08 with ElevenLabs (gpt-image-2.6-sunburst, 4:3, 2K, high), flow USm5APIRjTs78kTEWtSn, whitened and trimmed, from the brief (assets/prompt.txt). The caption is the post's own line. Caption type: Libre Caslon Text Italic (SIL Open Font License, assets/OFL.txt), as content-scam-strong-word-cartoon.",
+      "width": 1080,
+      "height": 1080,
+      "scale": 2,
+      "format": "square",
+      "formats": null,
+      "updated": "2026-12-08T15:44:11.369Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "photo",
+          "label": "Drawing",
+          "type": "image",
+          "default": "assets/drawing-1.webp",
+          "options": [
+            {
+              "value": "assets/drawing-1.webp",
+              "label": "Drawing 1"
+            },
+            {
+              "value": "assets/drawing-2.webp",
+              "label": "Drawing 2"
+            }
+          ],
+          "hint": "Pick one of the two drawings."
+        },
+        {
+          "id": "caption",
+          "label": "Caption",
+          "type": "text",
+          "default": "“The mistake was mine, because I never showed it the system that already worked.”",
+          "hint": "One sentence in quotes; about 80 characters."
+        }
+      ],
+      "path": "/image-projects/content-agent-billing-cartoon/index.html",
+      "thumb": "/image-projects/content-agent-billing-cartoon/thumb.jpg"
+    },
+    {
       "id": "content-agent-memory-growth",
       "title": "Agent memory: new repos a month",
       "description": "New Python GitHub repos and new arXiv papers per month matching agent-memory terms, Jan 2024 to Oct 2026, each line on its own scale: repos went from 12 a month to 2,809, papers to 117. Replicated from the team's own chart.",
@@ -1154,6 +1209,66 @@
       ],
       "path": "/image-projects/content-agent-memory-growth/index.html",
       "thumb": "/image-projects/content-agent-memory-growth/thumb.jpg"
+    },
+    {
+      "id": "content-agent-pull-requests",
+      "title": "Agents start more than 40% of pull requests",
+      "description": "Square, light: GitHub's share of pull requests started by an AI agent, 17% in March against more than 40% in September 2026, one square per percent.",
+      "group": "massive",
+      "category": "content",
+      "template": null,
+      "series": null,
+      "status": "draft",
+      "tags": [
+        "content",
+        "chart",
+        "agents",
+        "github",
+        "gianni"
+      ],
+      "source": "GitHub Octoverse 2026 (blog.github.com, \"Octoverse: Commits, pushes, reach new highs in 2026 as developers build with agents\"): \"As of September, developers start more than 40% of pull requests with an agent. In March, it was 17%.\"",
+      "width": 1080,
+      "height": 1080,
+      "scale": 2,
+      "format": "square",
+      "formats": null,
+      "updated": "2026-12-08T15:42:40.674Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "headline",
+          "label": "Headline",
+          "type": "text",
+          "default": "AI agents started more than 40% of pull requests on GitHub",
+          "hint": "Two or three lines."
+        },
+        {
+          "id": "before",
+          "label": "First month",
+          "type": "text",
+          "default": "March"
+        },
+        {
+          "id": "after",
+          "label": "Second month",
+          "type": "text",
+          "default": "September"
+        },
+        {
+          "id": "source",
+          "label": "Source",
+          "type": "text",
+          "default": "Source: GitHub Octoverse 2026"
+        },
+        {
+          "id": "logo",
+          "label": "Massive logo",
+          "type": "toggle",
+          "default": true
+        }
+      ],
+      "path": "/image-projects/content-agent-pull-requests/index.html",
+      "thumb": "/image-projects/content-agent-pull-requests/thumb.jpg"
     },
     {
       "id": "content-agents-engineers-only",
@@ -1233,7 +1348,7 @@
       "scale": 2,
       "format": "portrait",
       "formats": null,
-      "updated": "2026-12-03T17:45:24.926Z",
+      "updated": "2026-12-10T16:01:00.135Z",
       "brief": null,
       "fields": [
         {
@@ -1709,7 +1824,7 @@
     {
       "id": "content-answers-vs-media",
       "title": "Built to answer, built to be watched",
-      "description": "A two-column card, 4:5 light: sites built to answer (Stack Overflow, Chegg, Wikipedia) and one built to be watched (YouTube, a record 15.8% of US TV viewing), with the post’s own figures.",
+      "description": "A two-column card, square light, no headline: sites built to answer (Stack Overflow, Chegg, Wikipedia) and one built to be watched (YouTube, a record 15.8% of US TV viewing), with the post’s own figures, each card washed in its company’s logo as the Top List’s modern tiles are.",
       "group": "massive",
       "category": "content",
       "template": null,
@@ -1722,22 +1837,15 @@
         "youtube",
         "numbers"
       ],
-      "source": "The post’s own figures. Checked 2026-12-03: Stack Overflow (ppc.land, 1,442 new questions in July 2026 against a 207,204 peak in March 2014) and YouTube (ppc.land, Nielsen’s August 2026 Gauge). Chegg and Wikipedia are as the post states them; their pages refused an automated read.",
+      "source": "The post’s own figures. Checked 2026-12-03: Stack Overflow (ppc.land, 1,442 new questions in July 2026 against a 207,204 peak in March 2014) and YouTube (ppc.land, Nielsen’s August 2026 Gauge). Chegg and Wikipedia are as the post states them; their pages refused an automated read. Logos: each company’s own icon through Google’s favicon service (assets/logo-*.png), 2026-12-08.",
       "width": 1080,
-      "height": 1350,
+      "height": 1080,
       "scale": 2,
-      "format": "portrait",
+      "format": "square",
       "formats": null,
-      "updated": "2026-12-03T17:45:24.898Z",
+      "updated": "2026-12-08T19:36:13.625Z",
       "brief": null,
       "fields": [
-        {
-          "id": "headline",
-          "label": "Headline",
-          "type": "text",
-          "default": "An answer is the easiest thing online to summarize",
-          "hint": "Up to about 50 characters."
-        },
         {
           "id": "left",
           "label": "Left column",
@@ -1870,7 +1978,7 @@
     {
       "id": "content-bar-table-bubbles",
       "title": "If we disagreed, you were in",
-      "description": "A small bar table with two drinks and two empty chairs, 3:4, and over it two overlapping speech bubbles: a green check and a red cross.",
+      "description": "A small bar table with two drinks and two empty chairs, square, and over it two overlapping speech bubbles: a green check and a red cross.",
       "group": "massive",
       "category": "content",
       "template": null,
@@ -1887,11 +1995,11 @@
       ],
       "source": "The photo was generated 2026-12-03 with ElevenLabs (gpt-image-2.6-sunburst, 3:4, 2K, high), flow USm5APIRjTs78kTEWtSn, from the brief (assets/prompt.txt).",
       "width": 1080,
-      "height": 1440,
+      "height": 1080,
       "scale": 2,
-      "format": "other",
+      "format": "square",
       "formats": null,
-      "updated": "2026-12-03T17:39:23.480Z",
+      "updated": "2026-12-08T20:06:28.226Z",
       "brief": null,
       "fields": [
         {
@@ -1918,7 +2026,7 @@
     {
       "id": "content-bathroom-cartoon",
       "title": "Just going to the bathroom (cartoon)",
-      "description": "A New Yorker-style single-panel cartoon, 3:4: a family waits outside a closed bathroom door, a phone’s glow coming from under it.",
+      "description": "A New Yorker-style single-panel cartoon, square: a family waits outside a closed bathroom door, a phone’s glow coming from under it.",
       "group": "massive",
       "category": "content",
       "template": null,
@@ -1935,11 +2043,11 @@
       ],
       "source": "Drawings generated 2026-12-03 with ElevenLabs (gpt-image-2.6-sunburst, 1:1, 2K, high), flow USm5APIRjTs78kTEWtSn, whitened and trimmed, from the brief (assets/prompt.txt). Caption type: Libre Caslon Text Italic (SIL Open Font License, assets/OFL.txt), as content-scam-strong-word-cartoon.",
       "width": 1080,
-      "height": 1440,
+      "height": 1080,
       "scale": 2,
-      "format": "other",
+      "format": "square",
       "formats": null,
-      "updated": "2026-12-03T17:38:13.139Z",
+      "updated": "2026-12-08T20:07:14.797Z",
       "brief": null,
       "fields": [
         {
@@ -1992,7 +2100,7 @@
       "scale": 2,
       "format": "portrait",
       "formats": null,
-      "updated": "2026-12-03T17:45:24.925Z",
+      "updated": "2026-12-10T16:01:00.134Z",
       "brief": null,
       "fields": [
         {
@@ -2091,7 +2199,7 @@
     {
       "id": "content-claude-14-minutes",
       "title": "Claude took 14 minutes to read a website",
-      "description": "A Claude chat as a retina screenshot, cropped to the conversation: the prompt, Worked for 14m 26s with the time ringed and the post's four steps, the start of the answer and the reply box. The site's name and the answer's details are blurred. A recreation, not the author's own run.",
+      "description": "A Claude chat as a retina screenshot, square, cropped to the conversation: the prompt, Worked for 14m 26s with the time ringed and the post's four steps, the start of the answer (one blurred point) and the reply box. The site's name and the answer's details are blurred. A recreation, not the author's own run.",
       "group": "massive",
       "category": "content",
       "template": null,
@@ -2107,11 +2215,11 @@
       ],
       "source": "The post: Claude took 14 minutes to read a website, and the steps it lists. The 14m 26s is the author's own run.",
       "width": 1080,
-      "height": 1350,
+      "height": 1080,
       "scale": 2,
-      "format": "portrait",
+      "format": "square",
       "formats": null,
-      "updated": "2026-12-07T21:20:21.550Z",
+      "updated": "2026-12-08T16:22:06.020Z",
       "brief": null,
       "fields": [
         {
@@ -2199,7 +2307,7 @@
     {
       "id": "content-coding-tools-switch",
       "title": "No brand loyalty: AI coding tools",
-      "description": "Paired bars, 4:5 dark: adoption at work, January and May–July 2026 (JetBrains). Claude Code 18 to 39%, Codex 3 to 16%, Copilot 21%.",
+      "description": "Paired bars, square dark: adoption at work, January and May–July 2026 (JetBrains). Claude Code 18 to 39%, Codex 3 to 16%, Copilot 21%.",
       "group": "massive",
       "category": "content",
       "template": null,
@@ -2214,11 +2322,11 @@
       ],
       "source": "The post’s figures, from JetBrains’ 2026 developer survey. Its page couldn’t be read here; the press coverage of it agrees (May–July 2026, over 15,000 professional developers). The post gives no January figure for Copilot, so its bar has no pair.",
       "width": 1080,
-      "height": 1350,
+      "height": 1080,
       "scale": 2,
-      "format": "portrait",
+      "format": "square",
       "formats": null,
-      "updated": "2026-12-03T17:45:24.926Z",
+      "updated": "2026-12-08T15:37:33.668Z",
       "brief": null,
       "fields": [
         {
@@ -2350,7 +2458,7 @@
     {
       "id": "content-designed-to-be-deleted",
       "title": "Designed to be deleted",
-      "description": "Two bars, 4:5 light: revenue per payer, Hinge $33.13 and Tinder $17.56 (Match Group, Q1 2026), drawn to scale. “The app designed to be deleted earns almost double.”",
+      "description": "Two bars, square light, no headline: revenue per payer, Hinge $33.13 and Tinder $17.56 (Match Group, Q1 2026), drawn to scale and standing on a park bench’s backrest behind two guys, one happy with fresh flowers (Hinge), one anxious with wilted ones (Tinder). The companies’ logos name the bars.",
       "group": "massive",
       "category": "content",
       "template": null,
@@ -2361,43 +2469,31 @@
         "jason-grad",
         "dating-apps",
         "incentives",
-        "numbers"
+        "numbers",
+        "illustration"
       ],
-      "source": "Match Group’s Q1 2026 earnings call (fool.com transcript, May 5, 2026), read 2026-12-03: revenue per payer $33.13 at Hinge, $17.56 at Tinder. The transcript doesn’t say “per month”, so the image doesn’t either.",
+      "source": "Match Group’s Q1 2026 earnings call (fool.com transcript, May 5, 2026), read 2026-12-03: revenue per payer $33.13 at Hinge, $17.56 at Tinder. The transcript doesn’t say “per month”, so the image doesn’t either. Illustration: pasted in chat 2026-12-08, cut out with Vision and a white key (output/social/jason-grad/A19-source/cutout.mjs), its bottom part. Logos: Wikimedia Commons, Hinge logo.svg (from hinge.co, its frame fixed and set in white) and Tinder logo (2026).svg (from tinder.com, set in white).",
       "width": 1080,
-      "height": 1350,
+      "height": 1080,
       "scale": 2,
-      "format": "portrait",
+      "format": "square",
       "formats": null,
-      "updated": "2026-12-03T17:45:24.898Z",
+      "updated": "2026-12-08T20:31:12.239Z",
       "brief": null,
       "fields": [
-        {
-          "id": "headline",
-          "label": "Headline",
-          "type": "text",
-          "default": "The app designed to be deleted earns almost double",
-          "hint": "Up to about 55 characters."
-        },
         {
           "id": "label",
           "label": "Label",
           "type": "text",
           "default": "Revenue per payer",
-          "hint": "What both figures are."
+          "hint": "What both figures are; top right, above the Tinder bar."
         },
         {
           "id": "source",
           "label": "Source",
           "type": "text",
           "default": "Source: Match Group, Q1 2026 results",
-          "hint": "Small line at the bottom."
-        },
-        {
-          "id": "logo",
-          "label": "Massive logo",
-          "type": "toggle",
-          "default": false
+          "hint": "Small line under the label."
         }
       ],
       "path": "/image-projects/content-designed-to-be-deleted/index.html",
@@ -2406,7 +2502,7 @@
     {
       "id": "content-dress-code-cartoon",
       "title": "We barely have a dress code (cartoon)",
-      "description": "A New Yorker-style single-panel cartoon, 3:4: at a conference, five identical suits on one stand, two people in t-shirts on the other, and a visitor between them.",
+      "description": "A New Yorker-style single-panel cartoon, square: at a conference, five identical suits on one stand, two people in t-shirts on the other, and a visitor between them.",
       "group": "massive",
       "category": "content",
       "template": null,
@@ -2423,11 +2519,11 @@
       ],
       "source": "Drawings generated 2026-12-03 with ElevenLabs (gpt-image-2.6-sunburst, 1:1, 2K, high), flow USm5APIRjTs78kTEWtSn, whitened and trimmed, from the brief (assets/prompt.txt). Caption type: Libre Caslon Text Italic (SIL Open Font License, assets/OFL.txt), as content-scam-strong-word-cartoon.",
       "width": 1080,
-      "height": 1440,
+      "height": 1080,
       "scale": 2,
-      "format": "other",
+      "format": "square",
       "formats": null,
-      "updated": "2026-12-03T17:38:12.685Z",
+      "updated": "2026-12-08T20:07:14.797Z",
       "brief": null,
       "fields": [
         {
@@ -2586,7 +2682,7 @@
     {
       "id": "content-first-aid-pc",
       "title": "First aid for a PC",
-      "description": "A photo, 3:4: a beige early-1990s PC with a floppy half inserted and a small first-aid kit on top of the monitor.",
+      "description": "A photo, square: a beige early-1990s PC with a floppy half inserted and a small first-aid kit on top of the monitor.",
       "group": "massive",
       "category": "content",
       "template": null,
@@ -2601,13 +2697,13 @@
         "computer",
         "virus"
       ],
-      "source": "Generated 2026-12-03 with ElevenLabs (gpt-image-2.6-sunburst, 3:4, 2K, high), flow USm5APIRjTs78kTEWtSn, from the brief (assets/prompt.txt). The cross on the kit was turned from red to green, since the red cross is a protected emblem.",
+      "source": "Generated 2026-12-08 with ElevenLabs (gpt-image-2.6-sunburst, 1:1, 2K, high), flow USm5APIRjTs78kTEWtSn, from the brief (assets/prompt.txt), replacing the 3:4 takes of 2026-12-03 for LinkedIn's square crop. The cross on the kit is green, since the red cross is a protected emblem.",
       "width": 1080,
-      "height": 1440,
+      "height": 1080,
       "scale": 2,
-      "format": "other",
+      "format": "square",
       "formats": null,
-      "updated": "2026-12-03T17:38:09.471Z",
+      "updated": "2026-12-08T15:44:01.314Z",
       "brief": null,
       "fields": [
         {
@@ -2625,11 +2721,64 @@
               "label": "Take 2"
             }
           ],
-          "hint": "Pick a take, or upload another 3:4 image."
+          "hint": "Pick a take, or upload another square image."
         }
       ],
       "path": "/image-projects/content-first-aid-pc/index.html",
       "thumb": "/image-projects/content-first-aid-pc/thumb.jpg"
+    },
+    {
+      "id": "content-five-minutes-a-week",
+      "title": "Five minutes a week",
+      "description": "Square, light: a work week drawn to scale, empty but for one red sliver, the 5-minute weekly interruption kept instead of building a feature, under the post's opening line.",
+      "group": "massive",
+      "category": "content",
+      "template": null,
+      "series": null,
+      "status": "draft",
+      "tags": [
+        "content",
+        "calendar",
+        "prioritisation",
+        "gianni"
+      ],
+      "source": "The post's own figure (a feature that would save about 5 minutes a week). The week is a scale, nine to six, Monday to Friday; nothing else in it is real or invented.",
+      "width": 1080,
+      "height": 1080,
+      "scale": 2,
+      "format": "square",
+      "formats": null,
+      "updated": "2026-12-08T15:45:20.150Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "headline",
+          "label": "Headline",
+          "type": "text",
+          "default": "Saying “no” is one of the most helpful things an engineer can do for a hypergrowth startup",
+          "hint": "The post's opening line; three lines at most."
+        },
+        {
+          "id": "label",
+          "label": "Label",
+          "type": "text",
+          "default": "About 5 minutes a week"
+        },
+        {
+          "id": "note",
+          "label": "Note",
+          "type": "text",
+          "default": "The interruption I’d rather keep"
+        },
+        {
+          "id": "logo",
+          "label": "Massive logo",
+          "type": "toggle",
+          "default": true
+        }
+      ],
+      "path": "/image-projects/content-five-minutes-a-week/index.html",
+      "thumb": "/image-projects/content-five-minutes-a-week/thumb.jpg"
     },
     {
       "id": "content-hub-repo",
@@ -3250,7 +3399,7 @@
     {
       "id": "content-love-letter-2000",
       "title": "Love Letter, May 2000",
-      "description": "A 2000-style mail window, 4:5 light, its subject “ILOVEYOU”, and below it a yellow folder labelled MSKERNEL32.VBS that a pink envelope bounces off. Generic: no Microsoft look or logo.",
+      "description": "The ILOVEYOU mail in a Windows 98 mail window (grey bevels, navy title bar, the mail picked in the list, its text and attachment in the preview pane), square and light, and below it a yellow folder labelled MSKERNEL32.VBS that a pink envelope bounces off. No product name, logo or icons.",
       "group": "massive",
       "category": "content",
       "template": null,
@@ -3265,11 +3414,11 @@
       ],
       "source": "The post, and the public record of the ILOVEYOU worm (en.wikipedia.org/wiki/ILOVEYOU): the subject line, the request to check the attached love letter, and the file name. The window is made up, in no real mail program’s design.",
       "width": 1080,
-      "height": 1350,
+      "height": 1080,
       "scale": 2,
-      "format": "portrait",
+      "format": "square",
       "formats": null,
-      "updated": "2026-12-03T17:45:24.898Z",
+      "updated": "2026-12-08T20:38:42.464Z",
       "brief": null,
       "fields": [
         {
@@ -3283,7 +3432,7 @@
           "id": "body",
           "label": "Message",
           "type": "text",
-          "default": "Kindly check the attached love letter coming from me.",
+          "default": "kindly check the attached LOVELETTER coming from me.",
           "hint": "One sentence."
         },
         {
@@ -3361,7 +3510,7 @@
     {
       "id": "content-members-only-rope",
       "title": "Velvet rope: members only",
-      "description": "A photo, 3:4: a plain envelope on a plinth behind a velvet rope, with a small brass sign: “Members only. Minimum user count applies.”",
+      "description": "A photo, square: a plain envelope on a plinth behind a velvet rope, with a small brass sign: “Members only. Minimum user count applies.”",
       "group": "massive",
       "category": "content",
       "template": null,
@@ -3378,11 +3527,11 @@
       ],
       "source": "Generated 2026-12-03 with ElevenLabs (gpt-image-2.6-sunburst, 3:4, 2K, high), flow USm5APIRjTs78kTEWtSn, from the brief (assets/prompt.txt).",
       "width": 1080,
-      "height": 1440,
+      "height": 1080,
       "scale": 2,
-      "format": "other",
+      "format": "square",
       "formats": null,
-      "updated": "2026-12-03T17:38:08.518Z",
+      "updated": "2026-12-08T20:06:28.225Z",
       "brief": null,
       "fields": [
         {
@@ -3400,7 +3549,7 @@
               "label": "Take 2"
             }
           ],
-          "hint": "Pick a take, or upload another 3:4 image."
+          "hint": "Pick a take, or upload another image (it is cropped to a square)."
         }
       ],
       "path": "/image-projects/content-members-only-rope/index.html",
@@ -3430,7 +3579,7 @@
       "scale": 2,
       "format": "other",
       "formats": null,
-      "updated": "2026-12-03T17:38:12.254Z",
+      "updated": "2026-12-10T16:01:00.134Z",
       "brief": null,
       "fields": [
         {
@@ -3464,7 +3613,7 @@
     {
       "id": "content-rowing-cox",
       "title": "The cox isn’t rowing",
-      "description": "A photo, 3:4: a rowing eight pulling hard at dawn, seen from behind the cox, the only one not rowing.",
+      "description": "A photo, square: a rowing eight pulling hard at dawn, seen from behind the cox, the only one not rowing.",
       "group": "massive",
       "category": "content",
       "template": null,
@@ -3481,11 +3630,11 @@
       ],
       "source": "Generated 2026-12-03 with ElevenLabs (gpt-image-2.6-sunburst, 3:4, 2K, high), flow USm5APIRjTs78kTEWtSn, from the brief (assets/prompt.txt).",
       "width": 1080,
-      "height": 1440,
+      "height": 1080,
       "scale": 2,
-      "format": "other",
+      "format": "square",
       "formats": null,
-      "updated": "2026-12-03T17:38:11.832Z",
+      "updated": "2026-12-08T15:42:04.723Z",
       "brief": null,
       "fields": [
         {
@@ -3504,6 +3653,17 @@
             }
           ],
           "hint": "Pick a take, or upload another 3:4 image."
+        },
+        {
+          "id": "focus",
+          "label": "Crop",
+          "type": "range",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 44,
+          "hint": "Which part of the 3:4 take the square shows: 0 the top, 100 the bottom."
         }
       ],
       "path": "/image-projects/content-rowing-cox/index.html",
@@ -3575,7 +3735,7 @@
     {
       "id": "content-scrum-robots-cartoon",
       "title": "Scrum, with robots (cartoon)",
-      "description": "A New Yorker-style single-panel cartoon, 3:4: one man sticks notes on a board for a stand-up of robots.",
+      "description": "A New Yorker-style single-panel cartoon, square: one man sticks notes on a board for a stand-up of robots.",
       "group": "massive",
       "category": "content",
       "template": null,
@@ -3592,11 +3752,11 @@
       ],
       "source": "Drawings generated 2026-12-03 with ElevenLabs (gpt-image-2.6-sunburst, 1:1, 2K, high), flow USm5APIRjTs78kTEWtSn, whitened and trimmed, from the brief (assets/prompt.txt). Caption type: Libre Caslon Text Italic (SIL Open Font License, assets/OFL.txt), as content-scam-strong-word-cartoon.",
       "width": 1080,
-      "height": 1440,
+      "height": 1080,
       "scale": 2,
-      "format": "other",
+      "format": "square",
       "formats": null,
-      "updated": "2026-12-03T17:38:13.583Z",
+      "updated": "2026-12-08T16:54:13.287Z",
       "brief": null,
       "fields": [
         {
@@ -3620,8 +3780,8 @@
           "id": "caption",
           "label": "Caption",
           "type": "text",
-          "default": "“Scrum was designed to help humans build software.”",
-          "hint": "One sentence in quotes; about 80 characters."
+          "default": "“I’m starting to think this process was built for humans doing the building.”",
+          "hint": "One line of the post, in quotes; up to about 100 characters."
         }
       ],
       "path": "/image-projects/content-scrum-robots-cartoon/index.html",
@@ -3681,8 +3841,8 @@
     },
     {
       "id": "content-shopping-receipt",
-      "title": "They’re shopping instead (receipt)",
-      "description": "A till receipt, 4:5 light: “They’re shopping instead”, with the three acquisitions of the post (MongoDB–Firebolt, Cohere–Cubic, Amazon–Decart) as its items.",
+      "title": "In November alone (receipt)",
+      "description": "A till receipt, square light: “In November alone”, with the three acquisitions of the post (MongoDB–Firebolt, Cohere–cubic, Amazon–Decart) as its items, under the post’s line that North America’s tech companies are choosing to buy instead of build.",
       "group": "massive",
       "category": "content",
       "template": null,
@@ -3695,27 +3855,27 @@
         "big-tech",
         "receipt"
       ],
-      "source": "The post’s three deals, each read on the buyer’s or seller’s own page 2026-12-03: MongoDB–Firebolt (Nov 17, 2026), Cohere–cubic (Nov 13), Amazon–Decart optimisation technology and team (agreed, Nov 23). None of them states a price, so there are none.",
+      "source": "The post’s three deals, each read on the buyer’s or seller’s own page 2026-12-03: MongoDB–Firebolt (Nov 17, 2026), Cohere–cubic (Nov 13), Amazon–the technology behind Decart’s optimization stack, with its founders and team (agreed, Nov 23). None of them states a price, so there are none.",
       "width": 1080,
-      "height": 1350,
+      "height": 1080,
       "scale": 2,
-      "format": "portrait",
+      "format": "square",
       "formats": null,
-      "updated": "2026-12-03T17:45:24.925Z",
+      "updated": "2026-12-08T15:51:33.173Z",
       "brief": null,
       "fields": [
         {
           "id": "headline",
           "label": "Headline",
           "type": "text",
-          "default": "North America’s biggest tech companies have stopped building.",
-          "hint": "Up to about 65 characters."
+          "default": "North America’s tech companies are choosing to buy instead of build.",
+          "hint": "A line from the post; up to about 70 characters."
         },
         {
           "id": "title",
           "label": "Receipt title",
           "type": "text",
-          "default": "They’re shopping instead",
+          "default": "In November alone",
           "hint": "Two to four words."
         },
         {
@@ -3925,7 +4085,7 @@
     {
       "id": "content-soc-alerts",
       "title": "Most alerts didn’t need a closer look",
-      "description": "A chart, 4:5 dark: every alert of a shift as a square. Night, about 100, 10 to 20 needing a closer look; day, around 30, 4 or 5 that mattered. The post’s own estimates.",
+      "description": "A chart, square dark: every alert of a shift as a square. Night, about 100, 10 to 20 needing a closer look; day, around 30, 4 or 5 that mattered. The post’s own estimates.",
       "group": "massive",
       "category": "content",
       "template": null,
@@ -3940,11 +4100,11 @@
       ],
       "source": "The post’s own figures (“my own estimates”): night about 100 alerts, 10 to 20 needing a closer look; day around 30, 4 or 5 that mattered.",
       "width": 1080,
-      "height": 1350,
+      "height": 1080,
       "scale": 2,
-      "format": "portrait",
+      "format": "square",
       "formats": null,
-      "updated": "2026-12-03T17:43:42.277Z",
+      "updated": "2026-12-08T20:07:35.501Z",
       "brief": null,
       "fields": [
         {
@@ -4237,7 +4397,7 @@
     {
       "id": "content-suitcase-weekends-only",
       "title": "Suitcase: open weekends only",
-      "description": "A photo, 3:4: a single carry-on in the corner of a hotel room, a small shop-style sign hanging from its handle: “Open weekends only.”",
+      "description": "A photo, square: a single carry-on in the corner of a hotel room, a small shop-style sign hanging from its handle: “Open weekends only.”",
       "group": "massive",
       "category": "content",
       "template": null,
@@ -4254,11 +4414,11 @@
       ],
       "source": "Generated 2026-12-02 with ElevenLabs (gpt-image-2.6-sunburst, 3:4, 2K, high), flow USm5APIRjTs78kTEWtSn, four takes, from the brief (assets/prompt.txt).",
       "width": 1080,
-      "height": 1440,
+      "height": 1080,
       "scale": 2,
-      "format": "other",
+      "format": "square",
       "formats": null,
-      "updated": "2026-12-02T20:04:08.248Z",
+      "updated": "2026-12-08T20:06:59.396Z",
       "brief": null,
       "fields": [
         {
@@ -4284,7 +4444,7 @@
               "label": "Take 4"
             }
           ],
-          "hint": "Pick one of the four takes, or upload another 3:4 image."
+          "hint": "Pick one of the four takes, or upload another image (it is cropped to a square)."
         }
       ],
       "path": "/image-projects/content-suitcase-weekends-only/index.html",
@@ -4341,7 +4501,7 @@
     {
       "id": "content-two-calendars",
       "title": "Who decides the workday",
-      "description": "Two week calendars side by side, 4:5 light: the last job, its days filled by alerts at any hour; and now, decided by me, with the extra mile in the evening.",
+      "description": "Two week calendars side by side, square light: the last job, its days filled by alerts at any hour; and now, decided by me, with the extra mile in the evening.",
       "group": "massive",
       "category": "content",
       "template": null,
@@ -4356,11 +4516,11 @@
       ],
       "source": "The brief (Dec 2026); the copy is the post’s own.",
       "width": 1080,
-      "height": 1350,
+      "height": 1080,
       "scale": 2,
-      "format": "portrait",
+      "format": "square",
       "formats": null,
-      "updated": "2026-12-03T17:43:42.278Z",
+      "updated": "2026-12-08T20:08:04.034Z",
       "brief": null,
       "fields": [
         {
@@ -4565,7 +4725,7 @@
     {
       "id": "content-wings-chalkboard",
       "title": "Chalkboard menu: wings with blue cheese sauce",
-      "description": "A photo, 3:4: a pub’s A-frame chalkboard on an Irish street after rain with one item on it, “Wings with blue cheese sauce”, and a man’s hand pointing at it.",
+      "description": "A photo, square: a pub’s A-frame chalkboard on an Irish street after rain with one item on it, “Wings with blue cheese sauce”, and a man’s hand pointing at it.",
       "group": "massive",
       "category": "content",
       "template": null,
@@ -4582,11 +4742,11 @@
       ],
       "source": "Generated 2026-12-02 with ElevenLabs (gpt-image-2.6-sunburst, 3:4, 2K, high), flow USm5APIRjTs78kTEWtSn, four takes, from the brief (assets/prompt.txt).",
       "width": 1080,
-      "height": 1440,
+      "height": 1080,
       "scale": 2,
-      "format": "other",
+      "format": "square",
       "formats": null,
-      "updated": "2026-12-02T20:04:08.248Z",
+      "updated": "2026-12-08T15:41:47.811Z",
       "brief": null,
       "fields": [
         {
@@ -4613,6 +4773,17 @@
             }
           ],
           "hint": "Pick one of the four takes, or upload another 3:4 image."
+        },
+        {
+          "id": "focus",
+          "label": "Crop",
+          "type": "range",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 80,
+          "hint": "Which part of the 3:4 take the square shows: 0 the top, 100 the bottom."
         }
       ],
       "path": "/image-projects/content-wings-chalkboard/index.html",

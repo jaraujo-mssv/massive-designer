@@ -1,7 +1,7 @@
 {
   "id": "content-answers-vs-media",
   "title": "Built to answer, built to be watched",
-  "description": "A two-column card, 4:5 light: sites built to answer (Stack Overflow, Chegg, Wikipedia) and one built to be watched (YouTube, a record 15.8% of US TV viewing), with the post’s own figures.",
+  "description": "A two-column card, square light, no headline: sites built to answer (Stack Overflow, Chegg, Wikipedia) and one built to be watched (YouTube, a record 15.8% of US TV viewing), with the post’s own figures, each card washed in its company’s logo as the Top List’s modern tiles are.",
   "group": "massive",
   "category": "content",
   "template": null,
@@ -14,17 +14,10 @@
     "youtube",
     "numbers"
   ],
-  "source": "The post’s own figures. Checked 2026-12-03: Stack Overflow (ppc.land, 1,442 new questions in July 2026 against a 207,204 peak in March 2014) and YouTube (ppc.land, Nielsen’s August 2026 Gauge). Chegg and Wikipedia are as the post states them; their pages refused an automated read.",
+  "source": "The post’s own figures. Checked 2026-12-03: Stack Overflow (ppc.land, 1,442 new questions in July 2026 against a 207,204 peak in March 2014) and YouTube (ppc.land, Nielsen’s August 2026 Gauge). Chegg and Wikipedia are as the post states them; their pages refused an automated read. Logos: each company’s own icon through Google’s favicon service (assets/logo-*.png), 2026-12-08.",
   "width": 1080,
-  "height": 1350,
+  "height": 1080,
   "fields": [
-    {
-      "id": "headline",
-      "label": "Headline",
-      "type": "text",
-      "default": "An answer is the easiest thing online to summarize",
-      "hint": "Up to about 50 characters."
-    },
     {
       "id": "left",
       "label": "Left column",

@@ -2,24 +2,24 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1080, height=1350" />
-    <title>They’re shopping instead (receipt)</title>
+    <meta name="viewport" content="width=1080, height=1080" />
+    <title>In November alone (receipt)</title>
     <link rel="stylesheet" href="../_brand/massive.css" />
     <style>
       /* A paper receipt with its edges cut to a zigzag, set in Outfit like everything else. The items are DATA: buyer, what was bought, what it is, and how the deal was announced. */
       #canvas {
         width: 1080px;
-        height: 1350px;
+        height: 1080px;
       }
       .stack {
         position: absolute;
-        inset: 76px 72px 48px;
+        inset: 56px 64px 26px;
         display: flex;
         flex-direction: column;
         align-items: center;
       }
       .headline {
-        font-size: 70px;
+        font-size: 60px;
         font-weight: 900;
         line-height: 1;
         letter-spacing: -0.04em;
@@ -28,16 +28,16 @@
       }
       .paper {
         position: relative;
-        width: 712px;
-        margin: 46px 0 auto;
-        padding: 58px 60px 60px;
+        width: 740px;
+        margin: 42px 0 auto;
+        padding: 46px 56px 48px;
         background: #ffffff;
         filter: drop-shadow(0 14px 26px rgba(90, 50, 30, 0.16));
       }
       .paper svg.edge {
         position: absolute;
         left: 0;
-        width: 712px;
+        width: 740px;
         height: 18px;
       }
       .paper svg.edge.t {
@@ -47,7 +47,7 @@
         bottom: -17px;
       }
       h2 {
-        font-size: 52px;
+        font-size: 48px;
         white-space: nowrap;
         font-weight: 900;
         line-height: 1;
@@ -56,14 +56,14 @@
         color: var(--m-paper-red);
       }
       .date {
-        margin-top: 12px;
-        font-size: 26px;
+        margin-top: 8px;
+        font-size: 24px;
         text-align: center;
         color: rgba(23, 22, 21, 0.65);
       }
       .rule {
         height: 0;
-        margin: 28px 0;
+        margin: 24px 0;
         border-top: 3px dashed rgba(23, 22, 21, 0.3);
       }
       .item {
@@ -73,29 +73,29 @@
         align-items: baseline;
       }
       .item + .item {
-        margin-top: 26px;
+        margin-top: 20px;
       }
       .item b {
-        font-size: 40px;
+        font-size: 36px;
         font-weight: 800;
         letter-spacing: -0.02em;
       }
       .item em {
         font-style: normal;
-        font-size: 30px;
+        font-size: 27px;
         font-weight: 600;
       }
       .item span {
         grid-column: 1 / -1;
-        font-size: 28px;
-        line-height: 1.25;
+        font-size: 26px;
+        line-height: 1.22;
         color: rgba(23, 22, 21, 0.7);
       }
       .total {
         display: flex;
         justify-content: space-between;
         align-items: baseline;
-        font-size: 46px;
+        font-size: 42px;
         font-weight: 900;
         letter-spacing: -0.02em;
       }
@@ -103,26 +103,25 @@
         display: flex;
         justify-content: center;
         gap: 0;
-        height: 70px;
-        margin-top: 34px;
+        height: 56px;
+        margin-top: 24px;
       }
       .code i {
         background: var(--m-ink);
       }
       .logo {
-        height: 76px;
+        height: 72px;
       }
     </style>
   </head>
   <body>
     <div id="canvas" class="soft-orange">
       <div class="stack">
-        <div class="headline" data-field="headline">North America’s biggest tech companies have stopped building.</div>
+        <div class="headline" data-field="headline">North America’s tech companies are choosing to buy instead of build.</div>
         <div class="paper">
-          <svg class="edge t" viewBox="0 0 712 18"><path id="t" fill="#ffffff" /></svg>
-          <svg class="edge b" viewBox="0 0 712 18"><path id="b" fill="#ffffff" /></svg>
-          <h2 data-field="title">They’re shopping instead</h2>
-          <div class="date">November 2026</div>
+          <svg class="edge t" viewBox="0 0 740 18"><path id="t" fill="#ffffff" /></svg>
+          <svg class="edge b" viewBox="0 0 740 18"><path id="b" fill="#ffffff" /></svg>
+          <h2 data-field="title">In November alone</h2>
           <div class="rule"></div>
           <div id="items"></div>
           <div class="rule"></div>
@@ -135,8 +134,8 @@
     <script>
       const DATA = [
         ["MongoDB", "Firebolt", "An analytics database", "acquired"],
-        ["Cohere", "Cubic", "A code-review startup", "acquired"],
-        ["Amazon", "Decart’s optimisation technology", "With its founders and engineering team", "agreed"],
+        ["Cohere", "cubic", "A code-review startup", "acquired"],
+        ["Amazon", "Decart’s optimization stack", "Its technology, with its founders and team of researchers and engineers", "agreed"],
       ];
       document.getElementById("items").innerHTML = DATA.map(
         ([buyer, what, note, deal]) =>
@@ -144,9 +143,9 @@
       ).join("");
       // The torn edges, and a barcode of seeded bars (it encodes nothing).
       let topEdge = "M0 18", bottomEdge = "M0 0";
-      for (let x = 0; x < 712; x += 17.8) {
-        topEdge += `L${x + 8.9} 4L${x + 17.8} 18`;
-        bottomEdge += `L${x + 8.9} 14L${x + 17.8} 0`;
+      for (let x = 0; x < 740; x += 18.5) {
+        topEdge += `L${x + 9.25} 4L${x + 18.5} 18`;
+        bottomEdge += `L${x + 9.25} 14L${x + 18.5} 0`;
       }
       document.getElementById("t").setAttribute("d", topEdge + "Z");
       document.getElementById("b").setAttribute("d", bottomEdge + "Z");

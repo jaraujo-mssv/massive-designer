@@ -1,7 +1,7 @@
 {
   "id": "content-members-only-rope",
   "title": "Velvet rope: members only",
-  "description": "A photo, 3:4: a plain envelope on a plinth behind a velvet rope, with a small brass sign: “Members only. Minimum user count applies.”",
+  "description": "A photo, square: a plain envelope on a plinth behind a velvet rope, with a small brass sign: “Members only. Minimum user count applies.”",
   "group": "massive",
   "category": "content",
   "template": null,
@@ -18,7 +18,7 @@
   ],
   "source": "Generated 2026-12-03 with ElevenLabs (gpt-image-2.6-sunburst, 3:4, 2K, high), flow USm5APIRjTs78kTEWtSn, from the brief (assets/prompt.txt).",
   "width": 1080,
-  "height": 1440,
+  "height": 1080,
   "fields": [
     {
       "id": "image",
@@ -35,7 +35,7 @@
           "label": "Take 2"
         }
       ],
-      "hint": "Pick a take, or upload another 3:4 image."
+      "hint": "Pick a take, or upload another image (it is cropped to a square)."
     }
   ]
 }

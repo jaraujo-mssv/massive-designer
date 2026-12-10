@@ -1,7 +1,7 @@
 {
   "id": "content-coding-tools-switch",
   "title": "No brand loyalty: AI coding tools",
-  "description": "Paired bars, 4:5 dark: adoption at work, January and May–July 2026 (JetBrains). Claude Code 18 to 39%, Codex 3 to 16%, Copilot 21%.",
+  "description": "Paired bars, square dark: adoption at work, January and May–July 2026 (JetBrains). Claude Code 18 to 39%, Codex 3 to 16%, Copilot 21%.",
   "group": "massive",
   "category": "content",
   "template": null,
@@ -16,7 +16,7 @@
   ],
   "source": "The post’s figures, from JetBrains’ 2026 developer survey. Its page couldn’t be read here; the press coverage of it agrees (May–July 2026, over 15,000 professional developers). The post gives no January figure for Copilot, so its bar has no pair.",
   "width": 1080,
-  "height": 1350,
+  "height": 1080,
   "fields": [
     {
       "id": "headline",

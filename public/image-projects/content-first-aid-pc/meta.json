@@ -1,7 +1,7 @@
 {
   "id": "content-first-aid-pc",
   "title": "First aid for a PC",
-  "description": "A photo, 3:4: a beige early-1990s PC with a floppy half inserted and a small first-aid kit on top of the monitor.",
+  "description": "A photo, square: a beige early-1990s PC with a floppy half inserted and a small first-aid kit on top of the monitor.",
   "group": "massive",
   "category": "content",
   "template": null,
@@ -16,9 +16,9 @@
     "computer",
     "virus"
   ],
-  "source": "Generated 2026-12-03 with ElevenLabs (gpt-image-2.6-sunburst, 3:4, 2K, high), flow USm5APIRjTs78kTEWtSn, from the brief (assets/prompt.txt). The cross on the kit was turned from red to green, since the red cross is a protected emblem.",
+  "source": "Generated 2026-12-08 with ElevenLabs (gpt-image-2.6-sunburst, 1:1, 2K, high), flow USm5APIRjTs78kTEWtSn, from the brief (assets/prompt.txt), replacing the 3:4 takes of 2026-12-03 for LinkedIn's square crop. The cross on the kit is green, since the red cross is a protected emblem.",
   "width": 1080,
-  "height": 1440,
+  "height": 1080,
   "fields": [
     {
       "id": "image",
@@ -35,7 +35,7 @@
           "label": "Take 2"
         }
       ],
-      "hint": "Pick a take, or upload another 3:4 image."
+      "hint": "Pick a take, or upload another square image."
     }
   ]
 }

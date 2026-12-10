@@ -1,7 +1,7 @@
 {
   "id": "content-claude-14-minutes",
   "title": "Claude took 14 minutes to read a website",
-  "description": "A Claude chat as a retina screenshot, cropped to the conversation: the prompt, Worked for 14m 26s with the time ringed and the post's four steps, the start of the answer and the reply box. The site's name and the answer's details are blurred. A recreation, not the author's own run.",
+  "description": "A Claude chat as a retina screenshot, square, cropped to the conversation: the prompt, Worked for 14m 26s with the time ringed and the post's four steps, the start of the answer (one blurred point) and the reply box. The site's name and the answer's details are blurred. A recreation, not the author's own run.",
   "group": "massive",
   "category": "content",
   "template": null,
@@ -17,7 +17,7 @@
   ],
   "source": "The post: Claude took 14 minutes to read a website, and the steps it lists. The 14m 26s is the author's own run.",
   "width": 1080,
-  "height": 1350,
+  "height": 1080,
   "fields": [
     {
       "id": "time",

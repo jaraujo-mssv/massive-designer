@@ -1,7 +1,7 @@
 {
   "id": "content-bar-table-bubbles",
   "title": "If we disagreed, you were in",
-  "description": "A small bar table with two drinks and two empty chairs, 3:4, and over it two overlapping speech bubbles: a green check and a red cross.",
+  "description": "A small bar table with two drinks and two empty chairs, square, and over it two overlapping speech bubbles: a green check and a red cross.",
   "group": "massive",
   "category": "content",
   "template": null,
@@ -18,7 +18,7 @@
   ],
   "source": "The photo was generated 2026-12-03 with ElevenLabs (gpt-image-2.6-sunburst, 3:4, 2K, high), flow USm5APIRjTs78kTEWtSn, from the brief (assets/prompt.txt).",
   "width": 1080,
-  "height": 1440,
+  "height": 1080,
   "fields": [
     {
       "id": "photo",

@@ -1,7 +1,7 @@
 {
   "id": "content-love-letter-2000",
   "title": "Love Letter, May 2000",
-  "description": "A 2000-style mail window, 4:5 light, its subject “ILOVEYOU”, and below it a yellow folder labelled MSKERNEL32.VBS that a pink envelope bounces off. Generic: no Microsoft look or logo.",
+  "description": "The ILOVEYOU mail in a Windows 98 mail window (grey bevels, navy title bar, the mail picked in the list, its text and attachment in the preview pane), square and light, and below it a yellow folder labelled MSKERNEL32.VBS that a pink envelope bounces off. No product name, logo or icons.",
   "group": "massive",
   "category": "content",
   "template": null,
@@ -16,7 +16,7 @@
   ],
   "source": "The post, and the public record of the ILOVEYOU worm (en.wikipedia.org/wiki/ILOVEYOU): the subject line, the request to check the attached love letter, and the file name. The window is made up, in no real mail program’s design.",
   "width": 1080,
-  "height": 1350,
+  "height": 1080,
   "fields": [
     {
       "id": "subject",
@@ -29,7 +29,7 @@
       "id": "body",
       "label": "Message",
       "type": "text",
-      "default": "Kindly check the attached love letter coming from me.",
+      "default": "kindly check the attached LOVELETTER coming from me.",
       "hint": "One sentence."
     },
     {

@@ -2,15 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1080, height=1440" />
+    <meta name="viewport" content="width=1080, height=1080" />
     <title>Suitcase: open weekends only</title>
     <link rel="stylesheet" href="../_brand/massive.css" />
     <style>
       /* A finished AI image, not a layout: four takes of one prompt (assets/prompt.txt), full bleed. The image field
          picks one. */
+      /* Square since 2026-12-08 (LinkedIn crops anything taller): the 3:4 take is cut from just above the sign to
+         below the wheels (the handle loses its top). */
       #canvas {
         width: 1080px;
-        height: 1440px;
+        height: 1080px;
         background: #17120e;
       }
       #canvas img {
@@ -19,6 +21,7 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
+        object-position: 50% 84%;
       }
     </style>
   </head>

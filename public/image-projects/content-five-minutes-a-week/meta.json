@@ -1,0 +1,20 @@
+{
+  "id": "content-five-minutes-a-week",
+  "title": "Five minutes a week",
+  "description": "Square, light: a work week drawn to scale, empty but for one red sliver, the 5-minute weekly interruption kept instead of building a feature, under the post's opening line.",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": null,
+  "status": "draft",
+  "tags": ["content", "calendar", "prioritisation", "gianni"],
+  "source": "The post's own figure (a feature that would save about 5 minutes a week). The week is a scale, nine to six, Monday to Friday; nothing else in it is real or invented.",
+  "width": 1080,
+  "height": 1080,
+  "fields": [
+    { "id": "headline", "label": "Headline", "type": "text", "default": "Saying “no” is one of the most helpful things an engineer can do for a hypergrowth startup", "hint": "The post's opening line; three lines at most." },
+    { "id": "label", "label": "Label", "type": "text", "default": "About 5 minutes a week" },
+    { "id": "note", "label": "Note", "type": "text", "default": "The interruption I’d rather keep" },
+    { "id": "logo", "label": "Massive logo", "type": "toggle", "default": true }
+  ]
+}

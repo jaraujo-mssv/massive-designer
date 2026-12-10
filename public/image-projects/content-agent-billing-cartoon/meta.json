@@ -1,0 +1,48 @@
+{
+  "id": "content-agent-billing-cartoon",
+  "title": "The agent’s billing machine (cartoon)",
+  "description": "A New Yorker-style single-panel cartoon, square: a robot proudly shows off an enormous machine that drops one slip of paper, while an engineer holds the small old box that already worked.",
+  "group": "massive",
+  "category": "content",
+  "template": "content-scrum-robots-cartoon",
+  "series": null,
+  "status": "draft",
+  "tags": [
+    "content",
+    "cartoon",
+    "illustration",
+    "humour",
+    "gianni",
+    "agents",
+    "billing"
+  ],
+  "source": "Drawings generated 2026-12-08 with ElevenLabs (gpt-image-2.6-sunburst, 4:3, 2K, high), flow USm5APIRjTs78kTEWtSn, whitened and trimmed, from the brief (assets/prompt.txt). The caption is the post's own line. Caption type: Libre Caslon Text Italic (SIL Open Font License, assets/OFL.txt), as content-scam-strong-word-cartoon.",
+  "width": 1080,
+  "height": 1080,
+  "fields": [
+    {
+      "id": "photo",
+      "label": "Drawing",
+      "type": "image",
+      "default": "assets/drawing-1.webp",
+      "options": [
+        {
+          "value": "assets/drawing-1.webp",
+          "label": "Drawing 1"
+        },
+        {
+          "value": "assets/drawing-2.webp",
+          "label": "Drawing 2"
+        }
+      ],
+      "hint": "Pick one of the two drawings."
+    },
+    {
+      "id": "caption",
+      "label": "Caption",
+      "type": "text",
+      "default": "“The mistake was mine, because I never showed it the system that already worked.”",
+      "hint": "One sentence in quotes; about 80 characters."
+    }
+  ]
+}

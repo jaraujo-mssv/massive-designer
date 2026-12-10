@@ -2,21 +2,22 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1080, height=1350" />
+    <meta name="viewport" content="width=1080, height=1080" />
     <title>Who decides the workday</title>
     <link rel="stylesheet" href="../_brand/massive.css" />
     <style>
-      /* Two calendars of the same week. On the left the blocks land wherever an alert did, evenings included, and some days run long while others are ordinary. On the right the same five days are planned, with one evening block: the extra mile. No real calendar is drawn. */
+      /* Two calendars of the same week. On the left the blocks land wherever an alert did, evenings included, and some days run long while others are ordinary. On the right the same five days are planned, with one evening block: the extra mile. No real calendar is drawn.
+         Square since 2026-12-08 (LinkedIn crops anything taller): the day is drawn at 0.8 of its height (K below). */
       #canvas {
         width: 1080px;
-        height: 1350px;
+        height: 1080px;
       }
       #canvas {
         --line: rgba(23, 22, 21, 0.16);
       }
       .stack {
         position: absolute;
-        inset: 88px 72px 52px;
+        inset: 62px 72px 46px;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -24,7 +25,7 @@
       }
       .headline {
         width: 936px;
-        font-size: 84px;
+        font-size: 74px;
         font-weight: 900;
         line-height: 1;
         letter-spacing: -0.04em;
@@ -55,7 +56,8 @@
         position: relative;
         margin-top: 24px;
         width: 452px;
-        height: 668px;
+        /* The days row, then 610 px of day at K = 0.8. */
+        height: 546px;
         background: #ffffff;
         border: 1px solid var(--line);
         border-radius: 20px;
@@ -145,7 +147,7 @@
       }
       .logo {
         display: block;
-        height: 80px;
+        height: 60px;
       }
     </style>
   </head>
@@ -171,16 +173,17 @@
       </div>
     </div>
     <script>
-      // A grid is 610 px of day: the evening starts at 440. Blocks are [day, top, height, kind].
+      // A grid is 610 px of day, drawn at K of that: the evening starts at 440. Blocks are [day, top, height, kind].
+      const K = 0.8;
       const BELL = '<svg viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.410 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></svg>';
       const build = (id, blocks, bell) => {
         const grid = document.getElementById(id);
         for (let d = 1; d < 5; d++) grid.insertAdjacentHTML("beforeend", `<div class="v" style="left:${d * 90.4}px"></div>`);
-        for (let y = 88; y < 600; y += 88) grid.insertAdjacentHTML("beforeend", `<div class="h${y === 440 ? " eve" : ""}" style="top:${y}px"></div>`);
+        for (let y = 88; y < 600; y += 88) grid.insertAdjacentHTML("beforeend", `<div class="h${y === 440 ? " eve" : ""}" style="top:${y * K}px"></div>`);
         for (const [d, top, height, kind] of blocks)
           grid.insertAdjacentHTML(
             "beforeend",
-            `<div class="block ${kind || ""}" style="left:${d * 90.4 + 7}px;top:${top}px;width:76px;height:${height}px">${bell && height > 40 ? BELL : ""}</div>`,
+            `<div class="block ${kind || ""}" style="left:${d * 90.4 + 7}px;top:${top * K}px;width:76px;height:${height * K}px">${bell && height > 40 ? BELL : ""}</div>`,
           );
       };
       build("l", [
@@ -197,7 +200,7 @@
         [3, 32, 148], [3, 212, 148],
         [4, 32, 148], [4, 212, 100],
       ]);
-      document.querySelectorAll(".grid").forEach((g) => g.insertAdjacentHTML("beforeend", '<div class="eve-label" style="top:414px;left:104px">Evening</div>'));
+      document.querySelectorAll(".grid").forEach((g) => g.insertAdjacentHTML("beforeend", `<div class="eve-label" style="top:${414 * K}px;left:104px">Evening</div>`));
     </script>
     <script src="../_lib/image-kit.js"></script>
   </body>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1080" />
+    <title>Agents start more than 40% of pull requests</title>
+    <link rel="stylesheet" href="../_brand/massive.css" />
+    <style>
+      /* GitHub's Octoverse share of pull requests started by an agent, March against September 2026: one square per
+         percent, so the jump is counted rather than read off a scale. "More than 40%" stays a hedge, not a number. */
+      #canvas {
+        width: 1080px;
+        height: 1080px;
+        --dim: rgba(23, 22, 21, 0.58);
+        --empty: rgba(23, 22, 21, 0.08);
+      }
+      .stack {
+        position: absolute;
+        inset: 84px 80px 56px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .headline {
+        font-size: 76px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        text-align: center;
+        text-wrap: balance;
+      }
+      .charts {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 88px;
+      }
+      .month h2 {
+        font-size: 34px;
+        font-weight: 700;
+      }
+      .month .n {
+        margin: 2px 0 22px;
+        font-size: 92px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.04em;
+      }
+      .month .n small {
+        font-size: 34px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        color: var(--dim);
+      }
+      .month.now .n {
+        color: var(--m-paper-red);
+      }
+      .units {
+        display: grid;
+        grid-template-columns: repeat(10, 30px);
+        gap: 6px;
+      }
+      .units i {
+        width: 30px;
+        height: 30px;
+        border-radius: 6px;
+        background: var(--empty);
+      }
+      .units i.hit {
+        background: var(--m-paper-red);
+      }
+      .month:not(.now) .units i.hit {
+        background: var(--m-ink);
+      }
+      .foot {
+        align-self: stretch;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+      .source {
+        font-size: 24px;
+        color: var(--dim);
+      }
+      .logo {
+        height: 32px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas" class="soft-orange">
+      <div class="m-linegrid"></div>
+      <div class="stack">
+        <div class="headline" data-field="headline">AI agents started more than 40% of pull requests on GitHub</div>
+        <div class="charts">
+          <div class="month">
+            <h2 data-field="before">March</h2>
+            <div class="n">17%</div>
+            <div class="units" data-units="17"></div>
+          </div>
+          <div class="month now">
+            <h2 data-field="after">September</h2>
+            <div class="n"><small>more than </small>40%</div>
+            <div class="units" data-units="40"></div>
+          </div>
+        </div>
+        <div class="foot">
+          <div class="source" data-field="source">Source: GitHub Octoverse 2026</div>
+          <img class="logo" src="../_brand/logo-massive-positive.svg" alt="Massive" data-field-show="logo" />
+        </div>
+      </div>
+    </div>
+    <script>
+      for (const el of document.querySelectorAll("[data-units]")) {
+        const hits = Number(el.dataset.units);
+        for (let i = 0; i < 100; i++) {
+          const unit = document.createElement("i");
+          if (i < hits) unit.className = "hit";
+          el.append(unit);
+        }
+      }
+    </script>
+    <script src="../_lib/image-kit.js"></script>
+  </body>
+</html>

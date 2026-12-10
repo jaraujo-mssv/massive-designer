@@ -2,35 +2,29 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1080, height=1350" />
+    <meta name="viewport" content="width=1080, height=1080" />
     <title>Built to answer, built to be watched</title>
     <link rel="stylesheet" href="../_brand/massive.css" />
     <style>
-      /* The four figures of the post in two columns: three white cards that go down, one red tile that goes up. */
+      /* The four figures of the post in two equal columns: three cards that go down, one that goes up. Each card is
+         washed in its company's own logo as the Top List's modern tiles are (the logo square, as big as the card's
+         longer side plus four blurs, blurred, saturated and faded to 18%), with the logo itself beside the name. */
       #canvas {
         width: 1080px;
-        height: 1350px;
+        height: 1080px;
       }
       .stack {
         position: absolute;
-        inset: 84px 72px 64px;
+        inset: 60px 72px 44px;
         display: flex;
         flex-direction: column;
       }
-      .headline {
-        font-size: 76px;
-        font-weight: 900;
-        line-height: 1;
-        letter-spacing: -0.04em;
-        text-align: center;
-        text-wrap: balance;
-      }
       .cols {
         flex: 1;
-        margin: 48px 0 32px;
+        margin: 0 0 22px;
         min-height: 0;
         display: grid;
-        grid-template-columns: 1fr 400px;
+        grid-template-columns: 1fr 1fr;
         gap: 28px;
       }
       .col {
@@ -39,74 +33,119 @@
         flex-direction: column;
       }
       h2 {
-        font-size: 38px;
+        font-size: 34px;
         font-weight: 700;
         letter-spacing: -0.02em;
-        margin-bottom: 20px;
+        margin-bottom: 16px;
       }
       .cards {
         flex: 1;
         display: grid;
-        grid-template-rows: 1.2fr 1fr 1fr;
+        grid-template-rows: repeat(3, 1fr);
         min-height: 0;
-        gap: 20px;
+        gap: 14px;
       }
-      .card {
+      .card,
+      .tile {
+        position: relative;
+        overflow: hidden;
         display: flex;
         flex-direction: column;
         justify-content: center;
-        padding: 22px 32px;
+        padding: 18px 30px;
         background: #ffffff;
         border: 2px solid var(--m-ink);
         border-radius: 24px;
       }
+      .card > :not(.wash),
+      .tile > :not(.wash) {
+        position: relative;
+      }
+      .wash {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        aspect-ratio: 1;
+        transform: translate(-50%, -50%);
+        object-fit: cover;
+        filter: blur(var(--blur)) saturate(1.4);
+        opacity: 0.18;
+        pointer-events: none;
+      }
+      /* Blur as the tiles size it, 18% of the shorter side (24 to 80 px); the square overhangs by twice the blur. */
+      .card .wash {
+        --blur: 50px;
+        width: calc(100% + 200px);
+      }
+      .tile .wash {
+        --blur: 80px;
+        height: calc(100% + 320px);
+      }
+      .who {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .who img {
+        width: 38px;
+        height: 38px;
+        border-radius: 9px;
+        flex-shrink: 0;
+      }
       .card b {
-        font-size: 88px;
+        font-size: 66px;
         font-weight: 900;
         line-height: 0.95;
         letter-spacing: -0.045em;
       }
+      .card .who {
+        margin: 8px 0 6px;
+      }
       .card strong {
-        margin-top: 12px;
-        font-size: 32px;
+        font-size: 30px;
         font-weight: 700;
         letter-spacing: -0.01em;
       }
       .card span {
-        font-size: 27px;
-        line-height: 1.22;
+        font-size: 22px;
+        line-height: 1.2;
         color: rgba(23, 22, 21, 0.7);
         text-wrap: balance;
       }
       .tile {
         flex: 1;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        padding: 32px;
-        background: var(--m-paper-red);
-        color: #ffffff;
-        border-radius: 24px;
+        padding: 36px;
       }
       .tile b {
-        font-size: 138px;
+        font-size: 124px;
         font-weight: 900;
+        color: var(--m-paper-red);
         line-height: 0.9;
         letter-spacing: -0.055em;
       }
+      .tile .who {
+        margin-top: 24px;
+        gap: 14px;
+      }
+      .tile .who img {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+      }
       .tile strong {
-        margin-top: 26px;
-        font-size: 44px;
+        font-size: 42px;
         font-weight: 800;
         letter-spacing: -0.02em;
       }
       .tile span {
-        margin-top: 8px;
-        font-size: 33px;
+        margin-top: 10px;
+        font-size: 30px;
         line-height: 1.22;
+        color: rgba(23, 22, 21, 0.7);
+        text-wrap: balance;
       }
       .source {
-        font-size: 25px;
+        font-size: 23px;
         text-align: center;
         color: rgba(23, 22, 21, 0.62);
       }
@@ -120,19 +159,18 @@
   <body>
     <div id="canvas" class="soft-orange">
       <div class="stack">
-        <div class="headline" data-field="headline">An answer is the easiest thing online to summarize</div>
         <div class="cols">
           <div class="col">
             <h2 data-field="left">Built to answer</h2>
             <div class="cards">
-              <div class="card"><b>−99%</b><strong>Stack Overflow</strong><span>new questions a month: over 200,000 at the peak, under 1,500 this summer</span></div>
-              <div class="card"><b>−50%</b><strong>Chegg</strong><span>homework-help revenue, last quarter</span></div>
-              <div class="card"><b>−8%</b><strong>Wikipedia</strong><span>human pageviews, in a year</span></div>
+              <div class="card"><img class="wash" src="assets/logo-stackoverflow.png" alt="" /><b>−99%</b><div class="who"><img src="assets/logo-stackoverflow.png" alt="" /><strong>Stack Overflow</strong></div><span>new questions a month: over 200,000 at the peak, under 1,500 this summer</span></div>
+              <div class="card"><img class="wash" src="assets/logo-chegg.png" alt="" /><b>−50%</b><div class="who"><img src="assets/logo-chegg.png" alt="" /><strong>Chegg</strong></div><span>homework-help revenue, last quarter</span></div>
+              <div class="card"><img class="wash" src="assets/logo-wikipedia.png" alt="" /><b>−8%</b><div class="who"><img src="assets/logo-wikipedia.png" alt="" /><strong>Wikipedia</strong></div><span>human pageviews, in a year</span></div>
             </div>
           </div>
           <div class="col">
             <h2 data-field="right">Built to be watched</h2>
-            <div class="tile"><b>15.8%</b><strong>YouTube</strong><span>of all US TV viewing in August, a record</span></div>
+            <div class="tile"><img class="wash" src="assets/logo-youtube.png" alt="" /><b>15.8%</b><div class="who"><img src="assets/logo-youtube.png" alt="" /><strong>YouTube</strong></div><span>of all US TV viewing in August, a record</span></div>
           </div>
         </div>
         <div class="source" data-field="source">Sources: Stack Exchange, Chegg, Wikimedia, Nielsen</div>

@@ -1,7 +1,7 @@
 {
   "id": "content-rowing-cox",
   "title": "The cox isn’t rowing",
-  "description": "A photo, 3:4: a rowing eight pulling hard at dawn, seen from behind the cox, the only one not rowing.",
+  "description": "A photo, square: a rowing eight pulling hard at dawn, seen from behind the cox, the only one not rowing.",
   "group": "massive",
   "category": "content",
   "template": null,
@@ -18,7 +18,7 @@
   ],
   "source": "Generated 2026-12-03 with ElevenLabs (gpt-image-2.6-sunburst, 3:4, 2K, high), flow USm5APIRjTs78kTEWtSn, from the brief (assets/prompt.txt).",
   "width": 1080,
-  "height": 1440,
+  "height": 1080,
   "fields": [
     {
       "id": "image",
@@ -36,6 +36,17 @@
         }
       ],
       "hint": "Pick a take, or upload another 3:4 image."
+    },
+    {
+      "id": "focus",
+      "label": "Crop",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 44,
+      "hint": "Which part of the 3:4 take the square shows: 0 the top, 100 the bottom."
     }
   ]
 }

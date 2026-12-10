@@ -2,15 +2,16 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1080, height=1440" />
+    <meta name="viewport" content="width=1080, height=1080" />
     <title>Velvet rope: members only</title>
     <link rel="stylesheet" href="../_brand/massive.css" />
     <style>
       /* A finished AI image, not a layout: the takes of one prompt (assets/prompt.txt), full bleed. The image field
-         picks one. */
+         picks one. Square since 2026-12-08 (LinkedIn crops anything taller): the 3:4 take is cropped from 15% of its
+         height, which keeps the envelope, the rope and the sign. */
       #canvas {
         width: 1080px;
-        height: 1440px;
+        height: 1080px;
         background: #1a0708;
       }
       #canvas img {
@@ -19,6 +20,7 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
+        object-position: 50% 60%;
       }
     </style>
   </head>

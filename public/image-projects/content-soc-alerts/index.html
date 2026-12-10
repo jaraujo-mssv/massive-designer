@@ -2,31 +2,32 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1080, height=1350" />
+    <meta name="viewport" content="width=1080, height=1080" />
     <title>Most alerts didn’t need a closer look</title>
     <link rel="stylesheet" href="../_brand/massive.css" />
     <style>
-      /* One square per alert, so the share is counted rather than read off a scale. A range is drawn as a range: the low end filled, up to the high end outlined. */
+      /* One square per alert, so the share is counted rather than read off a scale. A range is drawn as a range: the low end filled, up to the high end outlined.
+         Square since 2026-12-08 (LinkedIn crops anything taller): the same chart, its rows of alerts a little shorter. */
       #canvas {
         width: 1080px;
-        height: 1350px;
+        height: 1080px;
       }
       .stack {
         position: absolute;
-        inset: 88px 80px 64px;
+        inset: 66px 80px 50px;
         display: flex;
         flex-direction: column;
       }
       .headline {
-        font-size: 88px;
+        font-size: 80px;
         font-weight: 900;
         line-height: 1;
         letter-spacing: -0.035em;
         text-wrap: balance;
       }
       .note {
-        margin-top: 22px;
-        font-size: 32px;
+        margin-top: 18px;
+        font-size: 30px;
         font-weight: 400;
         line-height: 1.3;
         color: var(--m-cream-mid);
@@ -36,7 +37,7 @@
         display: flex;
         flex-direction: column;
         justify-content: center;
-        gap: 52px;
+        gap: 40px;
       }
       .shift {
         display: grid;
@@ -49,7 +50,7 @@
       }
       .shift .n {
         margin-top: 4px;
-        font-size: 84px;
+        font-size: 78px;
         font-weight: 900;
         line-height: 1;
         letter-spacing: -0.04em;
@@ -86,12 +87,12 @@
       .units {
         display: grid;
         grid-template-columns: repeat(10, 50px);
-        gap: 10px;
+        gap: 8px 10px;
         justify-content: end;
       }
       .units i {
         width: 50px;
-        height: 36px;
+        height: 29px;
         border-radius: 7px;
         background: rgba(250, 244, 236, 0.2);
       }

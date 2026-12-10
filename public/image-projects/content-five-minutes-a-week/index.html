@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1080" />
+    <title>Five minutes a week</title>
+    <link rel="stylesheet" href="../_brand/massive.css" />
+    <style>
+      /* A work week, nine to six, drawn to scale, and the one interruption the post keeps: about 5 minutes a week, a
+         sliver of one hour. The week is otherwise empty: nothing in it is invented. Paper-red is the one accent. */
+      #canvas {
+        width: 1080px;
+        height: 1080px;
+        --line: rgba(23, 22, 21, 0.14);
+        --hair: rgba(23, 22, 21, 0.07);
+        --dim: rgba(23, 22, 21, 0.58);
+        --hour: 64px;
+      }
+      .stack {
+        position: absolute;
+        inset: 80px 80px 56px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 44px;
+      }
+      .headline {
+        font-size: 64px;
+        font-weight: 900;
+        line-height: 1.02;
+        letter-spacing: -0.035em;
+        text-align: center;
+        text-wrap: balance;
+      }
+      .week {
+        position: relative;
+        align-self: stretch;
+        display: grid;
+        grid-template-columns: 64px repeat(5, 1fr);
+        background: #ffffff;
+        border: 2px solid var(--m-ink);
+        border-radius: 20px;
+        padding: 18px 24px 22px 12px;
+      }
+      .day {
+        height: 44px;
+        font-size: 26px;
+        font-weight: 700;
+        text-align: center;
+      }
+      .hours {
+        display: grid;
+        grid-template-rows: repeat(9, var(--hour));
+        font-size: 22px;
+        color: var(--dim);
+        text-align: right;
+        padding-right: 12px;
+      }
+      .hours span {
+        transform: translateY(-0.6em);
+      }
+      .col {
+        position: relative;
+        display: grid;
+        grid-template-rows: repeat(9, var(--hour));
+        border-left: 1px solid var(--line);
+      }
+      .col i {
+        border-top: 1px solid var(--hair);
+      }
+      .col i:first-child {
+        border-top-color: var(--line);
+      }
+      /* 5 minutes of a 64px hour. */
+      .sliver {
+        position: absolute;
+        left: 6px;
+        right: 6px;
+        top: calc(var(--hour) * 2);
+        height: calc(var(--hour) * 5 / 60);
+        min-height: 5px;
+        border-radius: 3px;
+        background: var(--m-paper-red);
+      }
+      /* Pinned to the sliver: its leader starts where the sliver ends and runs level with the label's first line. */
+      .callout {
+        position: absolute;
+        z-index: 2;
+        left: calc(100% - 6px);
+        top: calc(var(--hour) * 2 + var(--hour) * 5 / 120 - 21px);
+        display: flex;
+        align-items: flex-start;
+      }
+      .callout::before {
+        content: "";
+        width: 150px;
+        height: 2px;
+        margin-top: 20px;
+        background: var(--m-paper-red);
+      }
+      .callout div {
+        padding: 0 14px 2px;
+        background: #ffffff;
+      }
+      .callout b {
+        display: block;
+        font-size: 34px;
+        line-height: 42px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+        color: var(--m-paper-red);
+      }
+      .callout span {
+        display: block;
+        margin-top: 2px;
+        font-size: 26px;
+        line-height: 1.2;
+        white-space: nowrap;
+        color: var(--dim);
+      }
+      .logo {
+        height: 32px;
+        margin-top: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas" class="soft-orange">
+      <div class="m-linegrid"></div>
+      <div class="stack">
+        <div class="headline" data-field="headline">Saying “no” is one of the most helpful things an engineer can do for a hypergrowth startup</div>
+        <div class="week">
+          <div></div>
+          <div class="day">Mon</div>
+          <div class="day">Tue</div>
+          <div class="day">Wed</div>
+          <div class="day">Thu</div>
+          <div class="day">Fri</div>
+          <div class="hours"><span>9</span><span>10</span><span>11</span><span>12</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+          <div class="col"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><div class="sliver"></div>
+            <div class="callout">
+              <div>
+                <b data-field="label">About 5 minutes a week</b>
+                <span data-field="note">The interruption I’d rather keep</span>
+              </div>
+            </div>
+          </div>
+          <div class="col"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="col"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="col"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="col"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <img class="logo" src="../_brand/logo-massive-positive.svg" alt="Massive" data-field-show="logo" />
+      </div>
+    </div>
+    <script src="../_lib/image-kit.js"></script>
+  </body>
+</html>

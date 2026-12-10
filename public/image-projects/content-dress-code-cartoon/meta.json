@@ -1,7 +1,7 @@
 {
   "id": "content-dress-code-cartoon",
   "title": "We barely have a dress code (cartoon)",
-  "description": "A New Yorker-style single-panel cartoon, 3:4: at a conference, five identical suits on one stand, two people in t-shirts on the other, and a visitor between them.",
+  "description": "A New Yorker-style single-panel cartoon, square: at a conference, five identical suits on one stand, two people in t-shirts on the other, and a visitor between them.",
   "group": "massive",
   "category": "content",
   "template": null,
@@ -18,7 +18,7 @@
   ],
   "source": "Drawings generated 2026-12-03 with ElevenLabs (gpt-image-2.6-sunburst, 1:1, 2K, high), flow USm5APIRjTs78kTEWtSn, whitened and trimmed, from the brief (assets/prompt.txt). Caption type: Libre Caslon Text Italic (SIL Open Font License, assets/OFL.txt), as content-scam-strong-word-cartoon.",
   "width": 1080,
-  "height": 1440,
+  "height": 1080,
   "fields": [
     {
       "id": "photo",

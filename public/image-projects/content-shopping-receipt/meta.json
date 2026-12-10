@@ -1,7 +1,7 @@
 {
   "id": "content-shopping-receipt",
-  "title": "They’re shopping instead (receipt)",
-  "description": "A till receipt, 4:5 light: “They’re shopping instead”, with the three acquisitions of the post (MongoDB–Firebolt, Cohere–Cubic, Amazon–Decart) as its items.",
+  "title": "In November alone (receipt)",
+  "description": "A till receipt, square light: “In November alone”, with the three acquisitions of the post (MongoDB–Firebolt, Cohere–cubic, Amazon–Decart) as its items, under the post’s line that North America’s tech companies are choosing to buy instead of build.",
   "group": "massive",
   "category": "content",
   "template": null,
@@ -14,22 +14,22 @@
     "big-tech",
     "receipt"
   ],
-  "source": "The post’s three deals, each read on the buyer’s or seller’s own page 2026-12-03: MongoDB–Firebolt (Nov 17, 2026), Cohere–cubic (Nov 13), Amazon–Decart optimisation technology and team (agreed, Nov 23). None of them states a price, so there are none.",
+  "source": "The post’s three deals, each read on the buyer’s or seller’s own page 2026-12-03: MongoDB–Firebolt (Nov 17, 2026), Cohere–cubic (Nov 13), Amazon–the technology behind Decart’s optimization stack, with its founders and team (agreed, Nov 23). None of them states a price, so there are none.",
   "width": 1080,
-  "height": 1350,
+  "height": 1080,
   "fields": [
     {
       "id": "headline",
       "label": "Headline",
       "type": "text",
-      "default": "North America’s biggest tech companies have stopped building.",
-      "hint": "Up to about 65 characters."
+      "default": "North America’s tech companies are choosing to buy instead of build.",
+      "hint": "A line from the post; up to about 70 characters."
     },
     {
       "id": "title",
       "label": "Receipt title",
       "type": "text",
-      "default": "They’re shopping instead",
+      "default": "In November alone",
       "hint": "Two to four words."
     },
     {

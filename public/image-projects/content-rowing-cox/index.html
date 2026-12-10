@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1080, height=1440" />
+    <meta name="viewport" content="width=1080, height=1080" />
     <title>The cox isn’t rowing</title>
     <link rel="stylesheet" href="../_brand/massive.css" />
     <style>
@@ -10,7 +10,7 @@
          picks one. */
       #canvas {
         width: 1080px;
-        height: 1440px;
+        height: 1080px;
         background: #3a3d3c;
       }
       #canvas img {
@@ -19,6 +19,8 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
+        /* The takes are 3:4: the square shows a band of each, moved up or down by the Crop field. */
+        object-position: 50% var(--focus, 50%);
       }
     </style>
   </head>
@@ -26,6 +28,11 @@
     <div id="canvas">
       <img data-field-src="image" src="assets/take-1.webp" alt="The cox isn’t rowing" />
     </div>
+    <script>
+      window.onFields = (values) => {
+        document.getElementById("canvas").style.setProperty("--focus", `${values.focus ?? 44}%`);
+      };
+    </script>
     <script src="../_lib/image-kit.js"></script>
   </body>
 </html>

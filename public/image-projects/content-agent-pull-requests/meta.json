@@ -1,0 +1,21 @@
+{
+  "id": "content-agent-pull-requests",
+  "title": "Agents start more than 40% of pull requests",
+  "description": "Square, light: GitHub's share of pull requests started by an AI agent, 17% in March against more than 40% in September 2026, one square per percent.",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": null,
+  "status": "draft",
+  "tags": ["content", "chart", "agents", "github", "gianni"],
+  "source": "GitHub Octoverse 2026 (blog.github.com, \"Octoverse: Commits, pushes, reach new highs in 2026 as developers build with agents\"): \"As of September, developers start more than 40% of pull requests with an agent. In March, it was 17%.\"",
+  "width": 1080,
+  "height": 1080,
+  "fields": [
+    { "id": "headline", "label": "Headline", "type": "text", "default": "AI agents started more than 40% of pull requests on GitHub", "hint": "Two or three lines." },
+    { "id": "before", "label": "First month", "type": "text", "default": "March" },
+    { "id": "after", "label": "Second month", "type": "text", "default": "September" },
+    { "id": "source", "label": "Source", "type": "text", "default": "Source: GitHub Octoverse 2026" },
+    { "id": "logo", "label": "Massive logo", "type": "toggle", "default": true }
+  ]
+}

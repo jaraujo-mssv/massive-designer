@@ -1,7 +1,7 @@
 {
   "id": "content-two-calendars",
   "title": "Who decides the workday",
-  "description": "Two week calendars side by side, 4:5 light: the last job, its days filled by alerts at any hour; and now, decided by me, with the extra mile in the evening.",
+  "description": "Two week calendars side by side, square light: the last job, its days filled by alerts at any hour; and now, decided by me, with the extra mile in the evening.",
   "group": "massive",
   "category": "content",
   "template": null,
@@ -16,7 +16,7 @@
   ],
   "source": "The brief (Dec 2026); the copy is the post’s own.",
   "width": 1080,
-  "height": 1350,
+  "height": 1080,
   "fields": [
     {
       "id": "headline",

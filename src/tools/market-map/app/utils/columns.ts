@@ -35,6 +35,8 @@ const MAX_SUBCOLS = 3;
 const MIN_ROWS_PER_SUBCOL = 4;
 /** Spare height goes between rows first, up to this many times the row gap, then between cards (up to 2× the gap). */
 const ROW_GAP_MAX = 3;
+/** Minimal's rows don't spread: they stay 1.6 names apart, and spare height goes between categories. */
+const MINIMAL_ROW_GAP_MAX = 1;
 const CARD_GAP_MAX = 2;
 /** Widths are measured once at 100px and scaled; this covers the rounding. */
 const WIDTH_SLACK = 1.02;
@@ -106,8 +108,8 @@ function metricsAt(f: number, look: ColumnLook): ColumnMetrics {
   }
   if (look === 'minimal') {
     // Text only: no logo, so the measuring gives names the column's full width.
-    // Rows are plain lines, a little more open than the pills; the gutter keeps
-    // columns apart without rules.
+    // Rows are plain lines, 1.6 names apart (MINIMAL_ROW_GAP_MAX); the gutter
+    // keeps columns apart without rules.
     const padding = clamp(f * 0.6, 10, 20);
     return {
       look,
@@ -123,7 +125,7 @@ function metricsAt(f: number, look: ColumnLook): ColumnMetrics {
       rowPadX: 0,
       rowPadY: f * 0.1,
       namePadX: 0,
-      rowGap: f * 0.3,
+      rowGap: f * 0.2,
       padding,
       insetX: 0,
       gutter: padding * 2,
@@ -466,7 +468,8 @@ function finalize(a: Attempt, box: Box, gap: number, readable: boolean, hidden: 
   let capped = cols.map((col) => {
     const colH = columnHeight(col.map((i) => cards[i].h), gap);
     const rowGaps = col.reduce((sum, i) => sum + cards[i].rowGaps, 0);
-    const extraRow = rowGaps > 0 ? Math.min((box.h - colH) / rowGaps, (ROW_GAP_MAX - 1) * m.rowGap) : 0;
+    const rowGapMax = m.look === 'minimal' ? MINIMAL_ROW_GAP_MAX : ROW_GAP_MAX;
+    const extraRow = rowGaps > 0 ? Math.min((box.h - colH) / rowGaps, (rowGapMax - 1) * m.rowGap) : 0;
     const spread = columnHeight(cardHeights(col, extraRow), gap);
     const extraCard = col.length > 1 ? Math.min(Math.max(0, box.h - spread) / (col.length - 1), (CARD_GAP_MAX - 1) * gap) : 0;
     return { col, rowGaps, extraRow, extraCard, h: spread + extraCard * (col.length - 1) };

@@ -80,12 +80,13 @@ export default function App() {
   const shownView: MapView = legacy || minimal ? "columns" : view;
   // Drawn faded on the empty canvas: a typical map, or a hundred companies for Minimal.
   const placeholder = useMemo(() => placeholderCategories(minimal), [minimal]);
-  // Minimal centres a big title, about two lines: twice the readable name size, and at most
-  // 2.8 times that or a tenth of the canvas height (as Top List's Classic), leaving the map its room.
+  // Minimal centres the title, about two lines: 1.5 to 2 times the readable name size (60px at
+  // 1080 wide), and at most a fifteenth of the canvas height, so a dense map keeps the room for
+  // its names (Horizontal stays at 1.5 times, 80px).
   const titleFit = useMemo(() => {
     if (!minimal) return undefined;
-    const min = minFont * 2;
-    return { min, max: Math.max(min, Math.min(minFont * 2.8, canvasH / 10)) };
+    const min = minFont * 1.5;
+    return { min, max: Math.max(min, Math.min(minFont * 2, canvasH / 15)) };
   }, [minimal, minFont, canvasH]);
   // A count picked for a bigger map still fits after categories are removed.
   const maxColumns = Math.max(1, Math.min(MAX_COLUMNS, categories.length));

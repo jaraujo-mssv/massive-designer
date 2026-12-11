@@ -12,6 +12,7 @@ import { ageLabel, authorOf, imageOf, queueGroups } from "./queue";
 const FILTERS = [
   { key: "author", label: "Author", of: (p: Post) => p.author },
   { key: "writer", label: "Writer", of: (p: Post) => p.sheet.name },
+  { key: "week", label: "Week", of: (p: Post) => p.week },
 ] as const;
 
 /** What the card leaves out, when it isn't the image the post goes out with. */
@@ -82,7 +83,7 @@ function QueueItem({
 /**
  * The ghostwriting queues as they'll look on LinkedIn: every post in the writers' sheets (the same data as Social
  * Posts, so dev server only), as a post in the light feed, in the order they go out. The filters are in the URL:
- * `author writer`.
+ * `author writer week`.
  */
 export default function App() {
   const [params, setParams] = useSearchParams();
@@ -122,7 +123,7 @@ export default function App() {
     <div className="space-y-6 p-4">
       <section className="space-y-2.5">
         {FILTERS.map((f) => {
-          const values = [...new Set(posts.map(f.of))].sort();
+          const values = [...new Set(posts.map(f.of))].sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
           return (
             <label key={f.key} className="block space-y-1">
               <span className="block text-xs text-text-dim">{f.label}</span>
@@ -134,7 +135,7 @@ export default function App() {
                 <option value="*">All</option>
                 {values.map((v) => (
                   <option key={v} value={v}>
-                    {v} ({posts.filter((p) => f.of(p) === v).length})
+                    {v || "Not set"} ({posts.filter((p) => f.of(p) === v).length})
                   </option>
                 ))}
               </select>

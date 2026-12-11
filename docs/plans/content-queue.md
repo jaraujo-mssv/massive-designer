@@ -15,7 +15,7 @@ three lines with "…more", the image and the action bar. Nobody has reacted yet
   1. Coming up, the soonest first.
   2. No date yet, the newest week first.
   3. Past, the latest first.
-- **Filters** in the sidebar: Author and Writer, kept in the URL (`author`, `writer`).
+- **Filters** in the sidebar: Author, Writer and Week, kept in the URL (`author`, `writer`, `week`).
 - **Above each card,** outside the mockup:
   - the date, the sheet and row, and where the image stands;
   - a note when the card isn't what went or will go out;

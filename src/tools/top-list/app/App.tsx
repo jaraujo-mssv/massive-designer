@@ -24,10 +24,11 @@ import { Label } from "@/shared/components/ui/label";
 import { Switch } from "@/shared/components/ui/switch";
 import { warmImageCache } from "@/shared/utils/imageDataUrl";
 import { ListEditor, ListEditTarget } from "./components/ListEditor";
-import { LegibilityReport, TileCanvas } from "./components/TileCanvas";
+import { LegibilityReport, TileCanvas, valueText } from "./components/TileCanvas";
 import { ThemePreview } from "./components/ThemePreview";
 import { DEFAULT_SIZE, EXAMPLES, PRESETS, SIZES, TopListSizeId } from "./constants";
 import { ListColumns, ONE_COLUMN_MAX, RankStyle } from "./utils/list";
+import { minimalListLayout } from "./utils/minimalList";
 import { Layout, ListItem, ListView, parseSheet } from "./utils/parseSheet";
 import { placeholderItems } from "./utils/placeholder";
 
@@ -93,16 +94,33 @@ export default function App() {
   const shownView: ListView = minimal ? "list" : view;
   // Drawn faded on the empty canvas: a top 10, or a hundred for Minimal's long rankings.
   const placeholder = useMemo(() => placeholderItems(minimal ? 100 : 10), [minimal]);
-  // Their title fills about two lines: always bigger than any name, value or rank in the
-  // list (twice the readable name size), and at most 2.8 times that (84px at 1080 wide)
-  // or a tenth of the canvas height, so Horizontal keeps its room for the list. Minimal's
-  // title is the image's one big element: up to 3.6 times (108px) or an eighth of the height.
+  // Their title fills about two lines. Classic's is always bigger than any name, value or rank
+  // in the list (twice the readable name size), and at most 2.8 times that (84px at 1080 wide)
+  // or a tenth of the canvas height, so Horizontal keeps its room for the list.
+  // Minimal's is 1.6 times the list's names: a long ranking gets the small title, 1.5 to 2 times
+  // readable (60px at 1080 wide) and at most a fifteenth of the height, as Market Map's, and
+  // leaves the room to its names; a short one, whose names stop at their cap, keeps a big title,
+  // up to 3.6 times (108px) or an eighth of the height. The names are taken as the list draws
+  // them under the small title on one line, the most they can be, so the title stays above them.
   const titleFit = useMemo(() => {
     if (!legacy && !minimal) return undefined;
-    const min = legible.primary * 2;
-    const max = minimal ? Math.min(legible.primary * 3.6, canvasH / 8) : Math.min(legible.primary * 2.8, canvasH / 10);
-    return { min, max: Math.max(min, max) };
-  }, [legacy, minimal, legible, canvasH]);
+    if (!minimal) {
+      const min = legible.primary * 2;
+      return { min, max: Math.max(min, Math.min(legible.primary * 2.8, canvasH / 10)) };
+    }
+    const min = legible.primary * 1.5;
+    const small = Math.max(min, Math.min(legible.primary * 2, canvasH / 15));
+    const big = Math.max(small, Math.min(legible.primary * 3.6, canvasH / 8));
+    // The list's box under the small title and its half-size subtitle, as CanvasFrame lays
+    // them out, with "Presented by" (50px tall) above.
+    const pad = preset.classicSitePadding;
+    const header = small * 1.1 * 1.5 + preset.headerBottomPadding + (showPresentedBy ? 50 + preset.headerBottomPadding : 0);
+    const box = { w: canvasW - pad * 2, h: canvasH - pad * 2 - header };
+    const listed = items.length > 0 ? items : placeholder;
+    const entries = listed.map((i) => ({ name: i.name, value: valueText(i, symbol), rank: i.rank }));
+    const names = minimalListLayout(entries, box, legible, minimalLogos)?.nameSize ?? 0;
+    return { min, max: Math.min(big, Math.max(small, names * 1.6)) };
+  }, [legacy, minimal, legible, canvasW, canvasH, preset, showPresentedBy, items, placeholder, symbol, minimalLogos]);
   const logoUrls = useMemo(() => items.map((i) => i.logoUrl), [items]);
   const logoSources = useMemo(() => ({ logoDevToken: logoDevTokenFrom(logoUrls) }), [logoUrls]);
   const lowResLogos = useLowResLogos(items, logoSources.logoDevToken);

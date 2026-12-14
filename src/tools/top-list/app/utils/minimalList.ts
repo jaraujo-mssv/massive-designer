@@ -24,8 +24,8 @@ export const MINIMAL_NUMBER_WEIGHT = 700;
 export const MINIMAL_VALUE_WEIGHT = 400;
 export const MINIMAL_LINE_HEIGHT = 1.2;
 
-/** A row's height, as a multiple of the name size: the reference list's spacing. */
-const PITCH = 1.6;
+/** A row's height, as a multiple of the name size. */
+const PITCH = 1.5;
 /** Between the number and the name, as a multiple of the name size. */
 const NUMBER_GAP = 0.45;
 /** The logo's side and the gap after it, when logos are shown, as multiples of the name size. */

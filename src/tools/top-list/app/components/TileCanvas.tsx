@@ -62,7 +62,7 @@ export interface LegibilityReport {
 }
 
 /** As TileCanvas renders it: as written when the sheet's text matters, else the Bento value, formatted. */
-function valueText(item: ListItem, symbol: string): string | null {
+export function valueText(item: ListItem, symbol: string): string | null {
   return item.valueLabel ?? (item.value !== undefined ? formatValue(item.value, symbol, item.approximate) : null);
 }
 

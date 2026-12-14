@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>Earn from your free users with the Massive SDK — Massive</title>
+<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="mockups.css">
+<style>
+  /* From massive-template.html: brand/BRAND.md's cream levels and one accent. No eyebrows. */
+  :root {
+    --text-mid: rgba(250, 244, 236, 0.75);
+    --text-dim: rgba(250, 244, 236, 0.55);
+  }
+  /* No drop shadows: PDF viewers draw a blurred box-shadow as a hard dark box around the mockup. The faint ring
+     left in its place keeps each mockup a picture with see-through corners in the PPTX. */
+  .shadow { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06); }
+  .m-vc .menu, .m-apps .menu { box-shadow: none; }
+  /* Big headings a step bolder than deck.css. */
+  h1, h2, .quote { font-weight: 800; }
+  /* The deck's own icons: Phosphor, fill weight, in the accent (the script's PH map), on their own, no box. */
+  i[data-ph] { display: inline-flex; font-size: 32px; color: var(--red-light); }
+  .icon, .icon.mid { width: auto; height: auto; border: 0; justify-content: flex-start; flex: none; }
+  .icon i[data-ph] svg { width: 44px; height: 44px; }
+  .icon.mid i[data-ph] svg { width: 56px; height: 56px; }
+  /* In the mockups, where the user acts is green: the app's own buttons are filled, and in Massive's consent the
+     button they press (or the box they tick) is ringed, so it stays the same as Decline. */
+  .m-vc .btn.go, .m-dlg .btn.go { background: #17864a; border-color: #17864a; color: #fff; }
+  .tap { outline: 3px solid #17864a; outline-offset: 3px; }
+  .m-inst .box.tap { outline-offset: 1px; } /* the installer leaves only 8px before its label */
+  .ticks.check li::before {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%23ff8163'%3E%3Cpath d='M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .card { padding: 48px 52px; }
+  .card h3 { font-size: 38px; }
+  .card p { font-size: 26px; line-height: 1.45; text-wrap: pretty; }
+  .lede, .card p, .cap p { text-wrap: pretty; }
+  .body.grid-3 { align-content: start; margin-top: 72px; }
+  .body.grid-3 .card h3 { margin-top: 12px; }
+  .col.ruled { border-top: 1px solid var(--border-hover); padding-top: 36px; }
+  .col.ruled .icon { margin-bottom: 24px; }
+  .col.ruled h3 + p { margin-top: 18px; }
+
+  /* Cover: copy on the left, the app and its consent dialog on the right */
+  .cover-sdk .copy { width: 860px; }
+  .cover-sdk h1 { font-size: 104px; }
+  .cover-sdk .lede { margin-top: 36px; font-size: 34px; }
+  /* `zoom` scales left and top too, so they're the slide position divided by the zoom */
+  .cover-sdk .hero-win { position: absolute; left: 667px; top: 100px; zoom: 1.5; }   /* slide 1000, 150 */
+  .cover-sdk .hero-dlg { position: absolute; left: 874px; top: 385px; zoom: 1.35; }  /* slide 1180, 520 */
+
+  /* Numbered steps: a red disc with the number, then the text */
+  .n.m-badge {
+    width: 40px; height: 40px; border-radius: 50%; background: var(--red); color: var(--text);
+    font-size: 21px; font-weight: 700; line-height: 40px; text-align: center; flex: none;
+    box-shadow: 0 0 0 1px var(--red); /* no blur, which PDFs draw as a box; it keeps the PPTX picture's corners see-through */
+  }
+
+  /* A flow, three screens left to right with a caption under each */
+  .strip { margin-top: 44px; display: grid; grid-template-columns: 1fr 44px 1fr 44px 1fr; align-items: start; }
+  .strip .arrow { height: 480px; display: flex; align-items: center; justify-content: center; color: var(--text-dim); }
+  .strip .arrow i { font-size: 34px !important; }
+  .panel .stage { position: relative; height: 480px; display: flex; align-items: center; justify-content: center; }
+  .panel .stage > .m-vc, .panel .stage > .m-dlg { zoom: 1.2; }
+  .panel .stage > .m-toast { position: absolute; right: -6px; bottom: 6px; zoom: 1.12; }
+  .panel .cap { margin-top: 26px; display: flex; gap: 18px; align-items: flex-start; }
+  .panel .cap p { font-size: 25px; line-height: 1.4; color: var(--text); }
+
+  /* How it works: the consent deck's circuit, each node over its card */
+  .circuit { display: block; margin-top: 36px; }
+  .steps { margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 64px; }
+  .steps .card { padding: 40px 44px; gap: 16px; }
+
+  /* The three ways, at a glance: each moment's screen on top of its card */
+  .ways .card { gap: 22px; padding: 40px 44px 44px; }
+  .ways .mini { height: 190px; display: flex; align-items: center; justify-content: center; }
+  .ways .mini p { font-size: 12.5px; line-height: 1.5; color: var(--mute); } /* the mockup's own text, not .card p */
+  .ways .when { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+  .ways .when p { font-size: 25px; }
+  .ways .when strong { display: block; font-size: 18px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 2px; }
+
+  /* Upgrade variants: a small screen on top of each card */
+  .variants .card { padding: 40px 44px 44px; gap: 16px; }
+  .variants .mini { height: 220px; display: flex; align-items: center; justify-content: center; margin-bottom: 0; }
+  .variants .card h3 { font-size: 34px; }
+  .variants .card p { font-size: 24px; }
+  .variants .card p em { font-style: normal; color: var(--text); }
+
+  /* Close */
+  .close .close-text h1 { font-size: 120px; }
+  .close .close-text .meta { text-transform: none; letter-spacing: 0.02em; } /* joinmassive.com, in lowercase */
+  .close .card.link { padding: 28px 32px; }
+  .close .card.link p { font-size: 26px; }
+  .close .card.link strong { font-size: 28px; }
+</style>
+</head>
+<body data-layouts>
+
+<!-- ======================================================================
+     1 · Cover
+     ====================================================================== -->
+<section class="slide title-slide cover-sdk" data-sec="Cover" data-nofoot>
+  <img class="logo" src="_assets/logo.svg" alt="Massive">
+  <div class="copy">
+    <h1>Earn from your<br>free users,<br><span class="hl">with their consent.</span></h1>
+    <p class="lede">The Massive SDK, and three ways to add it to your app.</p>
+  </div>
+  <div></div>
+  <div class="m-vc shadow hero-win">
+    <div class="tb"><div class="appicon"><i class="m-ico" data-i="film"></i></div><span>Video Converter</span><i class="m-ico" data-i="minus"></i><i class="m-ico" data-i="x"></i></div>
+    <div class="bd">
+      <div class="ttl">Features</div>
+      <div class="feat"><div class="fi"><i class="m-ico" data-i="arrowLeftRight"></i></div><div class="nm"><b>Convert</b><small>Any video to MP4, MOV or GIF</small></div><span class="state"><i class="m-ico" data-i="check"></i>Included</span></div>
+      <div class="feat"><div class="fi"><i class="m-ico" data-i="shrink"></i></div><div class="nm"><b>Compress</b><small>Smaller files, same picture</small></div><span class="state"><i class="m-ico" data-i="check"></i>Included</span></div>
+      <div class="feat hot"><div class="fi"><i class="m-ico" data-i="layers"></i></div><div class="nm"><b>Batch Convert</b><small>A whole folder at once</small></div><span class="badge">New</span><div class="btn pri">Get</div></div>
+    </div>
+  </div>
+  <div class="m-dlg shadow hero-dlg">
+    <div class="hd"><div class="appicon"><i class="m-ico" data-i="film"></i></div><b>Turn on Batch Convert</b></div>
+    <div class="bd">
+      <p>Convert a whole folder at once, for free.</p>
+      <p class="consent">To enable free Batch Convert, please let Massive use a small amount of your device's free resources and IP address to download public web data. Your participation is optional, and you may opt out anytime. Pressing Accept indicates that you agree to Massive's license and privacy policy. You can opt out at any time after opting in.</p>
+      <div class="links"><span>Massive FAQ</span><span>Massive License</span><span>Massive Privacy Policy</span></div>
+    </div>
+    <div class="ft"><div class="btn">Decline</div><div class="btn">Accept</div></div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     2 · What the SDK is
+     ====================================================================== -->
+<section class="slide" data-sec="The SDK">
+  <h2>An SDK that pays you <span class="hl">for users who opt in.</span></h2>
+  <p class="lede">Massive uses a small amount of their device's free resources and IP address to download public web data. You earn for that user.</p>
+  <div class="body" style="gap:96px; margin-top:80px">
+    <div class="col ruled">
+      <div class="icon mid"><i data-ph="PuzzlePiece"></i></div>
+      <div class="colhead">For your app</div>
+      <h3>One SDK and one consent screen.</h3>
+      <p>Massive's text, in your app's own dialog, at a moment you choose.</p>
+    </div>
+    <div class="col ruled">
+      <div class="icon mid"><i data-ph="Gift"></i></div>
+      <div class="colhead">For your users</div>
+      <h3>Something they want, for free.</h3>
+      <p>A new feature, no limits, no ads, or a free way to keep the app.</p>
+    </div>
+    <div class="col ruled">
+      <div class="icon mid"><i data-ph="Coins"></i></div>
+      <div class="colhead">For you</div>
+      <h3>Revenue from free users.</h3>
+      <p>You're paid for the users who opt in.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     3 · How it works
+     ====================================================================== -->
+<section class="slide" data-sec="The SDK">
+  <h2>Three steps, <span class="hl">and the user takes the first.</span></h2>
+  <!-- The consent deck's circuit (consent-sourcing-v2, slide 2): user, Massive and you, each node over its card,
+       and the way back to the user above. The nodes are drawn 1.4× the original's size. -->
+  <svg class="circuit" viewBox="0 0 1664 300" width="1664" height="300" aria-hidden="true">
+    <defs>
+      <radialGradient id="sdkGlow"><stop offset="0" stop-color="#d74939" stop-opacity=".35"/><stop offset="1" stop-color="#d74939" stop-opacity="0"/></radialGradient>
+    </defs>
+    <path d="M256 170 H1408" stroke="rgba(255,129,99,.7)" stroke-width="5" stroke-dasharray="9 9"/>
+    <path d="M1408 117 Q832 -63 256 117" fill="none" stroke="rgba(250,244,236,.5)" stroke-width="5" stroke-dasharray="9 9"/>
+    <circle cx="515" cy="170" r="11" fill="#ff8163"/>
+    <circle cx="1137" cy="170" r="11" fill="#ff8163" opacity=".7"/>
+    <circle cx="544" cy="49.5" r="10" fill="#faf4ec"/>
+    <rect x="712" y="9" width="240" height="36" fill="#0a0a0f"/>
+    <text x="832" y="35" text-anchor="middle" font-family="Outfit" font-size="24" fill="rgba(250,244,236,.85)">The feature, free</text>
+    <!-- 1 · user -->
+    <g transform="translate(256,170) scale(1.4)">
+      <circle r="52" fill="url(#sdkGlow)" opacity=".6"/>
+      <circle r="38" fill="#0a0a0f" stroke="rgba(250,244,236,.3)" stroke-width="2.55"/>
+      <circle r="38" fill="none" stroke="#d74939" stroke-width="2.55" stroke-dasharray="180 400" transform="rotate(-120)"/>
+      <g data-ph="User" fill="#ff8163" transform="translate(-17,-17) scale(.1328125)"></g>
+      <rect x="-36" y="56" width="72" height="28" rx="14" fill="#ff8163"/><text y="75" text-anchor="middle" font-family="Outfit" font-size="14" font-weight="700" letter-spacing="1.2" fill="#0a0a0f">USER</text>
+    </g>
+    <!-- 2 · Massive -->
+    <g transform="translate(832,170) scale(1.4)">
+      <circle r="60" fill="url(#sdkGlow)" opacity=".8"/>
+      <circle r="46" fill="#0a0a0f" stroke="#d74939" stroke-width="3.15"/>
+      <g stroke="#d74939" stroke-width="2.1" opacity=".4" fill="none"><circle r="30"/><circle r="18"/></g>
+      <g fill="#ff8163"><circle cx="-16" cy="-8" r="3"/><circle cx="11" cy="14" r="3"/><circle cx="-18" cy="3" r="3"/><circle cx="24" cy="-18" r="3"/><circle cx="-20" cy="21" r="3"/><circle cx="29" cy="7" r="3"/><circle cx="4" cy="46" r="3"/><circle cx="-22" cy="-40" r="3"/><circle cx="25" cy="-39" r="3"/></g>
+      <circle r="4" fill="#faf4ec"/>
+      <rect x="-52" y="64" width="104" height="28" rx="14" fill="#ff8163"/><text y="83" text-anchor="middle" font-family="Outfit" font-size="14" font-weight="700" letter-spacing="1.2" fill="#0a0a0f">MASSIVE</text>
+    </g>
+    <!-- 3 · you -->
+    <g transform="translate(1408,170) scale(1.4)">
+      <circle r="52" fill="url(#sdkGlow)" opacity=".6"/>
+      <circle r="38" fill="#0a0a0f" stroke="rgba(250,244,236,.3)" stroke-width="2.55"/>
+      <circle r="38" fill="none" stroke="rgba(250,244,236,.8)" stroke-width="2.55" stroke-dasharray="180 400" transform="rotate(60)"/>
+      <g data-ph="Coins" fill="#ff8163" transform="translate(-17,-17) scale(.1328125)"></g>
+      <rect x="-28" y="56" width="56" height="28" rx="14" fill="#ff8163"/><text y="75" text-anchor="middle" font-family="Outfit" font-size="14" font-weight="700" letter-spacing="1.2" fill="#0a0a0f">YOU</text>
+    </g>
+  </svg>
+  <div class="steps">
+    <div class="card">
+      <h3>Your user says yes.</h3>
+      <p>In your app, on a screen that asks in plain words. The user can turn it off at any time, from a switch in your app's settings.</p>
+    </div>
+    <div class="card">
+      <h3>Massive uses a little.</h3>
+      <p>A small amount of the device's free resources and its IP address, to download public web data. Nothing runs before the user says yes.</p>
+    </div>
+    <div class="card">
+      <h3>You get paid.</h3>
+      <p>For the users who opt in. Most free users never buy. Now they can still pay their way, without a purchase or an ad.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     4 · Consent is non-negotiable
+     ====================================================================== -->
+<section class="slide" data-sec="Consent" style="justify-content:center">
+  <div class="quote">Consent is <span class="hl">non-negotiable.</span></div>
+  <p class="lede" style="margin-top:48px">Nothing from Massive runs until your user says yes. No consent, no SDK.</p>
+</section>
+
+<!-- ======================================================================
+     5 · Three ways
+     ====================================================================== -->
+<section class="slide ways" data-sec="Three ways">
+  <h2>Three ways <span class="hl">to ask.</span></h2>
+  <p class="lede">Each one asks at a moment when the user gets something back.</p>
+  <div class="body grid-3" style="display:grid; margin-top:56px">
+    <div class="card">
+      <div class="mini">
+        <div class="m-vc shadow" style="width:400px; zoom:1.08">
+          <div class="bd" style="padding-top:16px">
+            <div class="feat hot"><div class="fi"><i class="m-ico" data-i="layers"></i></div><div class="nm"><b>Batch Convert</b><small>A whole folder at once</small></div><span class="badge">New</span><div class="btn go">Get</div></div>
+          </div>
+        </div>
+      </div>
+      <h3>1 · Unlock a feature</h3>
+      <div class="when">
+        <p><strong>When</strong>A new feature arrives in your app.</p>
+        <p><strong>They get</strong>The feature, free.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="mini">
+        <div class="m-vc shadow" style="width:400px; zoom:1.08">
+          <div class="bd" style="padding-top:16px">
+            <div class="note"><i class="m-ico" data-i="info"></i><span>You've reached today's free limit.</span><div class="btn go">Lift the limit</div></div>
+          </div>
+        </div>
+      </div>
+      <h3>2 · Upgrade a feature</h3>
+      <div class="when">
+        <p><strong>When</strong>On a feature they already use.</p>
+        <p><strong>They get</strong>No limits, a Pro feature, or no ads.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="mini">
+        <div class="m-dlg shadow" style="width:400px; zoom:1.08">
+          <div class="hd"><div class="appicon"><i class="m-ico" data-i="film"></i></div><b>Keep Video Converter?</b></div>
+          <div class="bd"><p>Stay, and convert with no daily limit, for free.</p></div>
+          <div class="ft"><div class="btn">Uninstall</div><div class="btn tap">Keep</div></div>
+        </div>
+      </div>
+      <h3>3 · Recapture</h3>
+      <div class="when">
+        <p><strong>When</strong>They're about to leave: on uninstall, or when a trial ends.</p>
+        <p><strong>They get</strong>A free way to keep the app.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     6 · Unlock a feature
+     ====================================================================== -->
+<section class="slide" data-sec="Unlock a feature">
+  <h2>Unlock a feature.</h2>
+  <div class="strip">
+    <div class="panel">
+      <div class="stage">
+        <div class="m-vc shadow">
+          <div class="tb"><div class="appicon"><i class="m-ico" data-i="film"></i></div><span>Video Converter</span><i class="m-ico" data-i="minus"></i><i class="m-ico" data-i="x"></i></div>
+          <div class="bd">
+            <div class="ttl">Features</div>
+            <div class="feat"><div class="fi"><i class="m-ico" data-i="arrowLeftRight"></i></div><div class="nm"><b>Convert</b><small>Any video to MP4, MOV or GIF</small></div><span class="state"><i class="m-ico" data-i="check"></i>Included</span></div>
+            <div class="feat"><div class="fi"><i class="m-ico" data-i="shrink"></i></div><div class="nm"><b>Compress</b><small>Smaller files, same picture</small></div><span class="state"><i class="m-ico" data-i="check"></i>Included</span></div>
+            <div class="feat hot"><div class="fi"><i class="m-ico" data-i="layers"></i></div><div class="nm"><b>Batch Convert</b><small>A whole folder at once</small></div><span class="badge">New</span><div class="btn go">Get</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="cap"><span class="n m-badge">1</span><p>A new feature arrives, free. The user clicks Get.</p></div>
+    </div>
+    <div class="arrow"><i data-ph="ArrowRight"></i></div>
+    <div class="panel">
+      <div class="stage">
+        <div class="m-dlg shadow">
+          <div class="hd"><div class="appicon"><i class="m-ico" data-i="film"></i></div><b>Turn on Batch Convert</b></div>
+          <div class="bd">
+            <p>Convert a whole folder at once, for free.</p>
+            <p class="consent">To enable free Batch Convert, please let Massive use a small amount of your device's free resources and IP address to download public web data. Your participation is optional, and you may opt out anytime. Pressing Accept indicates that you agree to Massive's license and privacy policy. You can opt out at any time after opting in.</p>
+            <div class="links"><span>Massive FAQ</span><span>Massive License</span><span>Massive Privacy Policy</span></div>
+          </div>
+          <div class="ft"><div class="btn">Decline</div><div class="btn tap">Accept</div></div>
+        </div>
+      </div>
+      <div class="cap"><span class="n m-badge">2</span><p>Your app asks first, with Massive's text and two equal buttons.</p></div>
+    </div>
+    <div class="arrow"><i data-ph="ArrowRight"></i></div>
+    <div class="panel">
+      <div class="stage">
+        <div class="m-vc shadow">
+          <div class="tb"><div class="appicon"><i class="m-ico" data-i="film"></i></div><span>Video Converter</span><i class="m-ico" data-i="minus"></i><i class="m-ico" data-i="x"></i></div>
+          <div class="bd">
+            <div class="ttl">Features</div>
+            <div class="feat"><div class="fi"><i class="m-ico" data-i="arrowLeftRight"></i></div><div class="nm"><b>Convert</b><small>Any video to MP4, MOV or GIF</small></div><span class="state"><i class="m-ico" data-i="check"></i>Included</span></div>
+            <div class="feat"><div class="fi"><i class="m-ico" data-i="shrink"></i></div><div class="nm"><b>Compress</b><small>Smaller files, same picture</small></div><span class="state"><i class="m-ico" data-i="check"></i>Included</span></div>
+            <div class="feat hot"><div class="fi"><i class="m-ico" data-i="layers"></i></div><div class="nm"><b>Batch Convert</b><small>A whole folder at once</small></div><span class="state"><i class="m-ico" data-i="check"></i>On</span></div>
+          </div>
+        </div>
+        <div class="m-toast shadow">
+          <div class="src"><div class="appicon"><i class="m-ico" data-i="film"></i></div>Video Converter</div>
+          <b>Batch Convert is on</b>
+          <p>Turn it off anytime in Settings.</p>
+        </div>
+      </div>
+      <div class="cap"><span class="n m-badge">3</span><p>Accept turns it on. Decline leaves the app as it was.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     7 · Upgrade a feature
+     ====================================================================== -->
+<section class="slide" data-sec="Upgrade a feature">
+  <h2>Upgrade a feature.</h2>
+  <div class="strip">
+    <div class="panel">
+      <div class="stage">
+        <div class="m-vc shadow">
+          <div class="tb"><div class="appicon"><i class="m-ico" data-i="film"></i></div><span>Video Converter</span><i class="m-ico" data-i="minus"></i><i class="m-ico" data-i="x"></i></div>
+          <div class="bd">
+            <div class="ttl">Convert</div>
+            <div class="drop"><i class="m-ico" data-i="upload"></i>Drop videos here</div>
+            <div class="note" style="margin-top:10px"><i class="m-ico" data-i="info"></i><span>You've reached today's free limit.</span><div class="btn go">Lift the limit</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="cap"><span class="n m-badge">1</span><p>The user hits a limit, and is offered a way past it.</p></div>
+    </div>
+    <div class="arrow"><i data-ph="ArrowRight"></i></div>
+    <div class="panel">
+      <div class="stage">
+        <div class="m-dlg shadow">
+          <div class="hd"><div class="appicon"><i class="m-ico" data-i="film"></i></div><b>Lift the daily limit</b></div>
+          <div class="bd">
+            <p>Convert as many videos as you like, for free.</p>
+            <p class="consent">To lift the daily limit, please let Massive use a small amount of your device's free resources and IP address to download public web data. Your participation is optional, and you may opt out anytime. Pressing Accept indicates that you agree to Massive's license and privacy policy. You can opt out at any time after opting in.</p>
+            <div class="links"><span>Massive FAQ</span><span>Massive License</span><span>Massive Privacy Policy</span></div>
+          </div>
+          <div class="ft"><div class="btn">Decline</div><div class="btn tap">Accept</div></div>
+        </div>
+      </div>
+      <div class="cap"><span class="n m-badge">2</span><p>The same consent, with the reason in your words.</p></div>
+    </div>
+    <div class="arrow"><i data-ph="ArrowRight"></i></div>
+    <div class="panel">
+      <div class="stage">
+        <div class="m-vc shadow">
+          <div class="tb"><div class="appicon"><i class="m-ico" data-i="film"></i></div><span>Video Converter</span><i class="m-ico" data-i="minus"></i><i class="m-ico" data-i="x"></i></div>
+          <div class="bd">
+            <div class="ttl">Convert</div>
+            <div class="drop"><i class="m-ico" data-i="upload"></i>Drop videos here</div>
+            <div class="note" style="margin-top:10px"><i class="m-ico" data-i="check"></i><span>No daily limit. Convert as much as you like.</span></div>
+          </div>
+        </div>
+        <div class="m-toast shadow">
+          <div class="src"><div class="appicon"><i class="m-ico" data-i="film"></i></div>Video Converter</div>
+          <b>The daily limit is off</b>
+          <p>Turn this off anytime in Settings.</p>
+        </div>
+      </div>
+      <div class="cap"><span class="n m-badge">3</span><p>Accept lifts the limit. Decline keeps the free plan as it was.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     8 · Three things to upgrade
+     ====================================================================== -->
+<section class="slide variants" data-sec="Upgrade a feature">
+  <h2>Three things <span class="hl">to upgrade.</span></h2>
+  <div class="body grid-3" style="display:grid; margin-top:56px">
+    <div class="card">
+      <div class="mini">
+        <div class="m-vc shadow" style="width:400px; zoom:1.08">
+          <div class="bd" style="padding-top:16px">
+            <div class="note"><i class="m-ico" data-i="info"></i><span>You've reached today's free limit.</span><div class="btn go">Lift the limit</div></div>
+          </div>
+        </div>
+      </div>
+      <h3>No limits, or faster.</h3>
+      <p><em>“To lift the daily limit, …”</em> The feature they use every day, without the cap.</p>
+    </div>
+    <div class="card">
+      <div class="mini">
+        <div class="m-vc shadow" style="width:400px; zoom:1.08">
+          <div class="bd" style="padding-top:16px">
+            <div class="feat"><div class="fi"><i class="m-ico" data-i="monitor"></i></div><div class="nm"><b>4K export</b><small>Full-resolution video</small></div><span class="badge dark">Pro</span></div>
+            <div style="display:flex; gap:8px; margin-top:10px"><div class="btn" style="flex:1">Buy Pro</div><div class="btn go" style="flex:1">Get it free</div></div>
+          </div>
+        </div>
+      </div>
+      <h3>A paid feature opens up.</h3>
+      <p><em>“To unlock 4K export for free, …”</em> Buying Pro stays an option, beside it.</p>
+    </div>
+    <div class="card">
+      <div class="mini">
+        <div class="m-vc shadow" style="width:400px; zoom:1.08">
+          <div class="bd" style="padding-top:16px">
+            <div class="ad" style="margin-top:0">Advertisement</div>
+            <div style="display:flex; justify-content:flex-end; margin-top:10px"><div class="btn go">Remove ads</div></div>
+          </div>
+        </div>
+      </div>
+      <h3>The ads go away.</h3>
+      <p><em>“To remove ads and get free content, …”</em> Massive's standard opening line.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     9 · Recapture, on uninstall
+     ====================================================================== -->
+<section class="slide" data-sec="Recapture">
+  <h2>Recapture, <span class="hl">on uninstall.</span></h2>
+  <div class="strip">
+    <div class="panel">
+      <div class="stage">
+        <div class="m-vc sys shadow">
+          <div class="tb"><span>Settings</span><i class="m-ico" data-i="minus"></i><i class="m-ico" data-i="x"></i></div>
+          <div class="bd">
+            <div class="ttl">Installed apps</div>
+            <div class="find"><i class="m-ico" data-i="search"></i>video</div>
+            <div class="feat"><div class="fi" style="background:var(--accent); color:#fff"><i class="m-ico" data-i="film"></i></div><div class="nm"><b>Video Converter</b><small>2.4 · 128 MB</small></div><div class="dots"><i class="m-ico" data-i="more"></i></div></div>
+            <div class="menu"><div>Modify</div><div class="hot tap">Uninstall</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="cap"><span class="n m-badge">1</span><p>The user starts to uninstall your app.</p></div>
+    </div>
+    <div class="arrow"><i data-ph="ArrowRight"></i></div>
+    <div class="panel">
+      <div class="stage">
+        <div class="m-dlg shadow">
+          <div class="hd"><div class="appicon"><i class="m-ico" data-i="film"></i></div><b>Keep Video Converter?</b></div>
+          <div class="bd">
+            <p>Stay, and convert with no daily limit, for free.</p>
+            <p class="consent">To keep Video Converter free with no daily limit, please let Massive use a small amount of your device's free resources and IP address to download public web data. Your participation is optional, and you may opt out anytime. Pressing Keep indicates that you agree to Massive's license and privacy policy. You can opt out at any time after opting in.</p>
+            <div class="links"><span>Massive FAQ</span><span>Massive License</span><span>Massive Privacy Policy</span></div>
+          </div>
+          <div class="ft"><div class="btn">Uninstall</div><div class="btn tap">Keep</div></div>
+        </div>
+      </div>
+      <div class="cap"><span class="n m-badge">2</span><p>One last offer. Uninstall and Keep are the same size.</p></div>
+    </div>
+    <div class="arrow"><i data-ph="ArrowRight"></i></div>
+    <div class="panel">
+      <div class="stage">
+        <div class="m-vc shadow">
+          <div class="tb"><div class="appicon"><i class="m-ico" data-i="film"></i></div><span>Video Converter</span><i class="m-ico" data-i="minus"></i><i class="m-ico" data-i="x"></i></div>
+          <div class="bd">
+            <div class="ttl">Convert</div>
+            <div class="drop"><i class="m-ico" data-i="upload"></i>Drop videos here</div>
+            <div class="note" style="margin-top:10px"><i class="m-ico" data-i="check"></i><span>No daily limit. Convert as much as you like.</span></div>
+          </div>
+        </div>
+        <div class="m-toast shadow">
+          <div class="src"><div class="appicon"><i class="m-ico" data-i="film"></i></div>Video Converter</div>
+          <b>Thanks for staying</b>
+          <p>The daily limit is off. Turn this off anytime in Settings.</p>
+        </div>
+      </div>
+      <div class="cap"><span class="n m-badge">3</span><p>Keep cancels the uninstall. Uninstall goes ahead as normal.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     10 · Recapture, when a trial ends
+     ====================================================================== -->
+<section class="slide" data-sec="Recapture">
+  <h2>Recapture, <span class="hl">when a trial ends.</span></h2>
+  <div class="strip">
+    <div class="panel">
+      <div class="stage">
+        <div class="m-vc shadow">
+          <div class="tb"><div class="appicon"><i class="m-ico" data-i="film"></i></div><span>Video Converter</span><i class="m-ico" data-i="minus"></i><i class="m-ico" data-i="x"></i></div>
+          <div class="end">
+            <b>Your Pro trial has ended</b>
+            <small>Choose how to keep going.</small>
+            <div class="opts">
+              <div class="opt"><b>Pro</b><small>Every feature, with no limits.</small><div class="btn">Buy Pro</div></div>
+              <div class="opt hot"><b>Free</b><small>The free features, at no cost.</small><div class="btn go">Continue free</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cap"><span class="n m-badge">1</span><p>The trial ends. Buy Pro and Continue free sit side by side.</p></div>
+    </div>
+    <div class="arrow"><i data-ph="ArrowRight"></i></div>
+    <div class="panel">
+      <div class="stage">
+        <div class="m-dlg shadow">
+          <div class="hd"><div class="appicon"><i class="m-ico" data-i="film"></i></div><b>Continue free</b></div>
+          <div class="bd">
+            <p>Keep using Video Converter's free features.</p>
+            <p class="consent">To keep using Video Converter free, please let Massive use a small amount of your device's free resources and IP address to download public web data. Your participation is optional, and you may opt out anytime. Pressing Accept indicates that you agree to Massive's license and privacy policy. You can opt out at any time after opting in.</p>
+            <div class="links"><span>Massive FAQ</span><span>Massive License</span><span>Massive Privacy Policy</span></div>
+          </div>
+          <div class="ft"><div class="btn">Decline</div><div class="btn tap">Accept</div></div>
+        </div>
+      </div>
+      <div class="cap"><span class="n m-badge">2</span><p>Continue free asks for consent. Buy Pro goes to your store, as before.</p></div>
+    </div>
+    <div class="arrow"><i data-ph="ArrowRight"></i></div>
+    <div class="panel">
+      <div class="stage">
+        <div class="m-vc shadow">
+          <div class="tb"><div class="appicon"><i class="m-ico" data-i="film"></i></div><span>Video Converter</span><i class="m-ico" data-i="minus"></i><i class="m-ico" data-i="x"></i></div>
+          <div class="bd">
+            <div class="ttl">Convert</div>
+            <div class="drop"><i class="m-ico" data-i="upload"></i>Drop videos here</div>
+            <div class="feat" style="margin-top:10px"><div class="fi"><i class="m-ico" data-i="shrink"></i></div><div class="nm"><b>Compress</b><small>Smaller files, same picture</small></div><span class="state"><i class="m-ico" data-i="check"></i>Included</span></div>
+          </div>
+        </div>
+        <div class="m-toast shadow">
+          <div class="src"><div class="appicon"><i class="m-ico" data-i="film"></i></div>Video Converter</div>
+          <b>Welcome to Video Converter Free</b>
+          <p>Turn this off anytime in Settings.</p>
+        </div>
+      </div>
+      <div class="cap"><span class="n m-badge">3</span><p>Accept keeps them in the app. Massive never sits inside the checkout.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     11 · Clear opt-in
+     ====================================================================== -->
+<section class="slide split" data-sec="Consent">
+  <div class="text">
+    <h2>Clear opt-in.</h2>
+    <p class="lede">The request gets its own screen at install. It names the network operator and says what is used: idle bandwidth and the IP address.</p>
+    <div class="spot">
+      <ul class="ticks check">
+        <li>Its own screen, not a clause</li>
+        <li>An empty box. Accept stays disabled until you tick it</li>
+        <li>Plain language, with links to the license and privacy policy</li>
+        <li>Decline gets equal weight</li>
+      </ul>
+    </div>
+  </div>
+  <div class="visual">
+    <div class="frame" style="left:0; top:170px">
+      <div class="m-inst shadow" style="zoom:1.02">
+        <div class="tb"><span>Setup</span><i class="m-ico" data-i="x"></i></div>
+        <div class="hd"><div><b>Terms of Service</b><small>Please review and accept the terms to continue installing.</small></div><div class="app"><i class="m-ico" data-i="film"></i></div></div>
+        <div class="bd">
+          <div class="banner"></div>
+          <div class="copy">To remove ads and get free content, please let Massive use a small amount of your device's free resources and IP address to download public web data. Your participation is optional, and you may opt out anytime. Pressing Accept indicates that you agree to the license and privacy policy. You can opt out at any time after opting in.</div>
+          <div class="agree"><div class="box tap"></div>I agree and want to continue</div>
+          <div class="links">Learn more:<div><span>FAQ</span><span>License</span><span>Privacy Policy</span></div></div>
+        </div>
+        <div class="ft"><div class="ver">Video Converter 1.0.4</div><div class="btn off">Next &gt;</div><div class="btn">Cancel</div></div>
+      </div>
+      <div class="callout" style="left:0; top:420px">Empty until you tick it. Next stays disabled.</div>
+    </div>
+    <div class="frame" style="right:0; top:0">
+      <div class="m-phone install shadow" style="zoom:.84">
+        <div class="wm serif">Outcast</div>
+        <div class="tagline">Weather, honestly.</div>
+        <div class="h serif">Before we start</div>
+        <div class="p">To use Outcast, please let Massive use a small amount of your device's free resources and IP address to download public web data from the internet. This powers our community weather network.</div>
+        <div class="bul">
+          <div>A small amount of your unused bandwidth is shared via the Massive network</div>
+          <div>Your IP address may be used to access public websites</div>
+          <div>No personal information is collected except your IP address</div>
+          <div>You may opt out anytime from Settings</div>
+        </div>
+        <div class="legal">Pressing <b>Accept</b> indicates that you agree to <u>Massive's license</u> and <u>privacy policy</u>. See <u>Massive's FAQ</u> for details.</div>
+        <div class="actions">
+          <div class="chk"><i class="tap"></i>I agree and want to continue</div>
+          <div class="btns"><div class="sec">Decline</div><div class="pri">Accept</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     12 · Pause anytime
+     ====================================================================== -->
+<section class="slide split" data-sec="Consent">
+  <div class="text">
+    <h2>Pause at any time.</h2>
+    <p class="lede">A switch in the app's own settings. Not an email to support, not a page on a website.</p>
+    <div class="spot">
+      <ul class="ticks check">
+        <li>One tap, effective immediately</li>
+        <li>The app says plainly what changes when it's off</li>
+        <li>No re-enrollment on the next update</li>
+      </ul>
+    </div>
+  </div>
+  <div class="visual">
+    <div class="frame" style="left:0; top:64px">
+      <div class="m-win shadow" style="zoom:.8">
+        <div class="tb"><div class="appicon"><i class="m-ico" data-i="film"></i></div><span>Video Converter</span><div class="ctl"><i class="m-ico" data-i="minus"></i></div><div class="ctl"><i class="m-ico" data-i="x"></i></div></div>
+        <div class="cmd">
+          <div class="c"><i class="m-ico" data-i="plus"></i>Add video</div><div class="c"><i class="m-ico" data-i="trash"></i>Remove</div><div class="sep"></div>
+          <div class="c primary"><i class="m-ico" data-i="play"></i>Convert</div><div class="c"><i class="m-ico" data-i="square"></i>Stop</div><div class="c"><i class="m-ico" data-i="pause"></i>Pause</div><div class="sep"></div>
+          <div class="c"><i class="m-ico" data-i="wrench"></i>Tools</div><div class="c active"><i class="m-ico" data-i="settings"></i>Settings</div>
+        </div>
+        <div class="content">
+          <div class="pane"><b>Bandwidth exchange</b>
+            <p>Video Converter is free because it shares a portion of your idle bandwidth. Sharing is what pays for it, so it only runs while the exchange is on.</p>
+            <div class="set"><div><div class="t">Share idle bandwidth</div><div class="s">Off. Converting is unavailable.</div></div><div class="m-toggle tap"></div></div>
+            <div class="set" style="margin-top:18px"><div><div class="t">Exchange status</div><div class="s">Live, this is the engine's actual state.</div></div><div class="pill"><i></i>Paused</div></div>
+          </div>
+          <div class="pane"><b>Queue</b>
+            <p>What happens to jobs already in the list.</p>
+            <div class="job"><div class="ji"><i class="m-ico" data-i="film"></i></div><div><div class="t">day-break-s01e01.avi</div><div class="s">Paused with the exchange</div></div><div class="m-toggle"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="callout" style="right:0; top:-44px">Off. Sharing stops now.</div>
+    </div>
+    <div class="frame" style="right:0; bottom:40px">
+      <div class="m-phone settings shadow" style="zoom:.95">
+        <div class="title serif">Settings</div>
+        <div style="margin-top:22px">
+          <div class="lbl">Network</div>
+          <div class="grp">
+            <div class="srow">
+              <div class="tile" style="background:var(--tintIcon)"><i data-i="wifi" style="color:#4e6b52"></i></div>
+              <div class="txt"><div>Pause contribution</div><small>Temporarily stop sharing bandwidth</small></div>
+              <div class="oc-switch on tap"></div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:28px">
+          <div class="lbl">Display</div>
+          <div class="grp">
+            <div class="srow"><div class="tile" style="background:rgba(196,148,58,.18)"><i data-i="sun" style="color:#c4943a"></i></div><div class="txt"><div>Temperature</div></div><div class="val">°C</div></div>
+            <div class="div"></div>
+            <div class="srow"><div class="tile" style="background:rgba(196,148,58,.18)"><i data-i="wind" style="color:#c4943a"></i></div><div class="txt"><div>Wind speed</div></div><div class="val">m/s</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     13 · Uninstall anytime
+     ====================================================================== -->
+<section class="slide split" data-sec="Consent">
+  <div class="text">
+    <h2>Uninstall at any time, <span class="hl">with nothing left behind.</span></h2>
+    <p class="lede">Removing the app removes the SDK with it. No separate uninstaller, no service left running, nothing that comes back on reboot.</p>
+    <div class="spot">
+      <ul class="ticks check">
+        <li>Uninstalled from the normal system list</li>
+        <li>No leftover service or scheduled task</li>
+        <li>The device leaves the network the moment it's gone</li>
+      </ul>
+    </div>
+  </div>
+  <div class="visual">
+    <div class="frame" style="left:0; top:40px">
+      <div class="m-apps shadow" style="zoom:.74">
+        <div class="top"><i class="m-ico" data-i="arrowLeft"></i><div class="find"><i class="m-ico" data-i="search"></i>Find a setting</div><div class="grow"></div><span class="ctl"><i class="m-ico" data-i="minus"></i></span><span class="ctl"><i class="m-ico" data-i="x"></i></span></div>
+        <div class="main">
+          <div class="crumb"><span class="dim">Apps</span><i class="m-ico" data-i="chevronRight"></i><span>Installed apps</span></div>
+          <div class="search"><i class="m-ico" data-i="search"></i>video converter</div>
+          <div class="count">1 app found</div>
+          <div class="app">
+            <div class="ai"><i class="m-ico" data-i="film"></i></div>
+            <div class="nm"><div>Video Converter 1.0.4</div><small>1.0.4 &nbsp;|&nbsp; 8/19/2026</small></div>
+            <div class="sz">128 MB</div>
+            <div class="dots"><i class="m-ico" data-i="more"></i></div>
+            <div class="menu"><div>Modify</div><div>Advanced options</div><div class="hot">Uninstall</div></div>
+          </div>
+          <div class="rel" style="margin-top:120px">Related settings</div>
+        </div>
+      </div>
+      <span class="tag" style="position:absolute; left:0; top:-48px">Before</span>
+    </div>
+    <div class="frame" style="right:0; bottom:40px">
+      <div class="m-apps shadow" style="zoom:.74">
+        <div class="top"><i class="m-ico" data-i="arrowLeft"></i><div class="find"><i class="m-ico" data-i="search"></i>Find a setting</div><div class="grow"></div><span class="ctl"><i class="m-ico" data-i="minus"></i></span><span class="ctl"><i class="m-ico" data-i="x"></i></span></div>
+        <div class="main">
+          <div class="crumb"><span class="dim">Apps</span><i class="m-ico" data-i="chevronRight"></i><span>Installed apps</span></div>
+          <div class="search"><i class="m-ico" data-i="search"></i>video converter</div>
+          <div class="count">0 apps found</div>
+          <div class="empty">We couldn't find anything to show here.</div>
+        </div>
+      </div>
+      <div class="callout" style="right:24px; top:-22px">0 apps found. Nothing left running.</div>
+      <span class="tag" style="position:absolute; left:0; top:-48px">After</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     14 · Close
+     ====================================================================== -->
+<section class="slide close" data-sec="Close" data-nofoot>
+  <div class="close-text">
+    <img class="logo" src="_assets/logo.svg" alt="Massive">
+    <div>
+      <h1>Let's get<br>you set up.</h1>
+    </div>
+    <div class="meta">joinmassive.com</div>
+  </div>
+  <div class="close-links">
+    <div class="card link"><div class="icon"><i data-ph="Globe"></i></div><div><div class="k">Website</div><p><strong>joinmassive.com</strong></p></div></div>
+    <div class="card link"><div class="icon"><i data-ph="CheckSquare"></i></div><div><div class="k">Massive's consent standard</div><p><strong>joinmassive.com/consent</strong></p></div></div>
+    <div class="card link"><div class="icon"><i data-ph="FileText"></i></div><div><div class="k">FAQ</div><p><strong>joinmassive.com/faq</strong></p></div></div>
+  </div>
+</section>
+
+<script>
+  // Lucide-style line icons, stamped into every <i data-i="…">.
+  const P = {
+    x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    minus: '<path d="M5 12h14"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    film: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/>',
+    arrowLeftRight: '<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
+    shrink: '<polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" x2="21" y1="10" y2="3"/><line x1="3" x2="10" y1="21" y2="14"/>',
+    layers: '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+    upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+    info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+    monitor: '<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>',
+    search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+    more: '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+    power: '<path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/>',
+    plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+    trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+    play: '<polygon points="6 3 20 12 6 21 6 3"/>',
+    square: '<rect width="18" height="18" x="3" y="3" rx="2"/>',
+    pause: '<rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/>',
+    wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+    settings: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+    wifi: '<path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+    wind: '<path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>',
+    arrowLeft: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+    chevronRight: '<path d="m9 18 6-6-6-6"/>',
+  };
+  document.querySelectorAll('[data-i]').forEach((el) => {
+    const inMockup = el.closest('.m-ico');
+    const w = inMockup ? '100%' : '1em';
+    el.innerHTML = `<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[el.dataset.i] || ''}</svg>`;
+    if (!inMockup) { el.style.display = 'inline-flex'; el.style.fontSize = el.style.fontSize || '28px'; }
+  });
+
+  // Phosphor icons (phosphoricons.com), fill weight, for the deck's own icons: <i data-ph="Name"></i>.
+  // The mockups keep their Lucide line icons above, as the apps draw them.
+  const PH = {
+    ArrowRight: '<path d="M221.66,133.66l-72,72A8,8,0,0,1,136,200V136H40a8,8,0,0,1,0-16h96V56a8,8,0,0,1,13.66-5.66l72,72A8,8,0,0,1,221.66,133.66Z"/>',
+    Globe: '<path d="M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm78.36,64H170.71a135.28,135.28,0,0,0-22.3-45.6A88.29,88.29,0,0,1,206.37,88ZM216,128a87.61,87.61,0,0,1-3.33,24H174.16a157.44,157.44,0,0,0,0-48h38.51A87.61,87.61,0,0,1,216,128ZM128,43a115.27,115.27,0,0,1,26,45H102A115.11,115.11,0,0,1,128,43ZM102,168H154a115.11,115.11,0,0,1-26,45A115.27,115.27,0,0,1,102,168Zm-3.9-16a140.84,140.84,0,0,1,0-48h59.88a140.84,140.84,0,0,1,0,48Zm50.35,61.6a135.28,135.28,0,0,0,22.3-45.6h35.66A88.29,88.29,0,0,1,148.41,213.6Z"/>',
+    CheckSquare: '<path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm-34.34,77.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/>',
+    FileText: '<path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,176H96a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Zm0-32H96a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Zm-8-56V44l44,44Z"/>',
+    PuzzlePiece: '<path d="M165.78,224H208a16,16,0,0,0,16-16V170.35A8,8,0,0,0,212.94,163a23.37,23.37,0,0,1-8.94,1.77c-13.23,0-24-11.1-24-24.73s10.77-24.73,24-24.73a23.37,23.37,0,0,1,8.94,1.77A8,8,0,0,0,224,109.65V72a16,16,0,0,0-16-16H171.78a35.36,35.36,0,0,0,.22-4,36,36,0,0,0-72,0,35.36,35.36,0,0,0,.22,4H64A16,16,0,0,0,48,72v32.22a35.36,35.36,0,0,0-4-.22,36,36,0,0,0,0,72,35.36,35.36,0,0,0,4-.22V208a16,16,0,0,0,16,16h42.22"/>',
+    Gift: '<path d="M216,72H180.92c.39-.33.79-.65,1.17-1A29.53,29.53,0,0,0,192,49.57,32.62,32.62,0,0,0,158.44,16,29.53,29.53,0,0,0,137,25.91a54.94,54.94,0,0,0-9,14.48,54.94,54.94,0,0,0-9-14.48A29.53,29.53,0,0,0,97.56,16,32.62,32.62,0,0,0,64,49.57,29.53,29.53,0,0,0,73.91,71c.38.33.78.65,1.17,1H40A16,16,0,0,0,24,88v32a16,16,0,0,0,16,16v64a16,16,0,0,0,16,16h60a4,4,0,0,0,4-4V120H40V88h80v32h16V88h80v32H136v92a4,4,0,0,0,4,4h60a16,16,0,0,0,16-16V136a16,16,0,0,0,16-16V88A16,16,0,0,0,216,72ZM84.51,59a13.69,13.69,0,0,1-4.5-10A16.62,16.62,0,0,1,96.59,32h.49a13.69,13.69,0,0,1,10,4.5c8.39,9.48,11.35,25.2,12.39,34.92C109.71,70.39,94,67.43,84.51,59Zm87,0c-9.49,8.4-25.24,11.36-35,12.4C137.7,60.89,141,45.5,149,36.51a13.69,13.69,0,0,1,10-4.5h.49A16.62,16.62,0,0,1,176,49.08,13.69,13.69,0,0,1,171.49,59Z"/>',
+    Coins: '<path d="M184,89.57V84c0-25.08-37.83-44-88-44S8,58.92,8,84v40c0,20.89,26.25,37.49,64,42.46V172c0,25.08,37.83,44,88,44s88-18.92,88-44V132C248,111.3,222.58,94.68,184,89.57ZM56,146.87C36.41,141.4,24,132.39,24,124V109.93c8.16,5.78,19.09,10.44,32,13.57Zm80-23.37c12.91-3.13,23.84-7.79,32-13.57V124c0,8.39-12.41,17.4-32,22.87Zm-16,71.37C100.41,189.4,88,180.39,88,172v-4.17c2.63.1,5.29.17,8,.17,3.88,0,7.67-.13,11.39-.35A121.92,121.92,0,0,0,120,171.41Zm0-44.62A163,163,0,0,1,96,152a163,163,0,0,1-24-1.75V126.46A183.74,183.74,0,0,0,96,128a183.74,183.74,0,0,0,24-1.54Zm64,48a165.45,165.45,0,0,1-48,0V174.4a179.48,179.48,0,0,0,24,1.6,183.74,183.74,0,0,0,24-1.54ZM232,172c0,8.39-12.41,17.4-32,22.87V171.5c12.91-3.13,23.84-7.79,32-13.57Z"/>',
+    User: '<path d="M230.93,220a8,8,0,0,1-6.93,4H32a8,8,0,0,1-6.92-12c15.23-26.33,38.7-45.21,66.09-54.16a72,72,0,1,1,73.66,0c27.39,8.95,50.86,27.83,66.09,54.16A8,8,0,0,1,230.93,220Z"/>',
+  };
+  document.querySelectorAll('[data-ph]').forEach((el) => {
+    const paths = PH[el.dataset.ph] || '';
+    // In the circuit's SVG the paths go straight into the <g>, which places, scales and colours them.
+    el.innerHTML = el instanceof SVGElement ? paths : `<svg viewBox="0 0 256 256" width="1em" height="1em" fill="currentColor">${paths}</svg>`;
+  });
+
+  // Footer: logo, section, page number. The number isn't zero-padded, so it
+  // matches PowerPoint's own slide number, which the PPTX uses (data-layouts).
+  const slides = [...document.querySelectorAll('.slide:not([data-hidden])')];
+  slides.forEach((s, i) => {
+    if (s.hasAttribute('data-nofoot')) return;
+    const f = document.createElement('div');
+    f.className = 'foot';
+    f.innerHTML = `<img src="_assets/logo.svg" alt=""><span class="sec"></span><span class="num">${i + 1}</span>`;
+    s.appendChild(f);
+  });
+</script>
+</body>
+</html>

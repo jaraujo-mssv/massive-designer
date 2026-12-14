@@ -279,3 +279,103 @@
 .m-chart .y span { position: absolute; right: 0; transform: translateY(-50%); }
 .m-chart svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .m-chart .x { display: flex; justify-content: space-between; padding-left: 72px; margin-top: 14px; font-family: var(--font-mono); font-size: 14px; color: var(--text-dim); }
+
+/* ---------- 8. Video Converter, light (the SDK deck's example app) ----------
+   A made-up Windows 11 app in the light theme: its window, dialogs,
+   notifications and Windows' Installed apps. Drawn at Windows' own pixels;
+   scale on the slide with `zoom`. Steel blue, like the other host apps. */
+.m-vc, .m-dlg, .m-toast, .m-pins {
+  --bg: #f3f3f3; --panel: #fff; --line: #e3e3e3; --fg: #1b1b1b; --mute: #5d5d5d; --dim: #8b8b8b;
+  --accent: #5A6B87; --accentText: #48587a; --tint: rgba(90, 107, 135, .13); --link: #2a52a8;
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--fg);
+}
+.m-vc p, .m-dlg p, .m-toast p { font-size: 12.5px; line-height: 1.5; color: var(--mute); }
+.m-vc .appicon, .m-dlg .appicon, .m-toast .appicon {
+  width: 16px; height: 16px; border-radius: 4px; background: var(--accent); color: #fff;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.m-vc .appicon .m-ico, .m-dlg .appicon .m-ico, .m-toast .appicon .m-ico { width: 10px; height: 10px; }
+.m-vc .btn, .m-dlg .btn {
+  min-width: 76px; padding: 6px 14px; font-size: 12.5px; line-height: 1.3; text-align: center; white-space: nowrap;
+  border-radius: 4px; background: var(--panel); border: 1px solid #d1d1d1; color: var(--fg);
+}
+.m-vc .btn.pri { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* The window */
+.m-vc { width: 420px; background: var(--bg); border: 1px solid #d6d6d6; border-radius: 8px; overflow: hidden; }
+.m-vc .tb { height: 32px; display: flex; align-items: center; gap: 9px; padding: 0 2px 0 12px; font-size: 12px; color: var(--mute); }
+.m-vc .tb span { flex: 1; }
+.m-vc .tb > .m-ico { width: 34px; height: 11px; color: var(--mute); }
+.m-vc .bd { padding: 4px 16px 16px; }
+.m-vc .ttl { font-size: 20px; font-weight: 600; margin: 2px 0 12px; }
+.m-vc .lbl { font-size: 12px; font-weight: 600; margin: 14px 0 7px; }
+.m-vc .feat { display: flex; align-items: center; gap: 12px; padding: 11px 13px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+.m-vc .feat + .feat { margin-top: 4px; }
+.m-vc .feat.hot { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.m-vc .fi { width: 32px; height: 32px; border-radius: 6px; background: var(--tint); color: var(--accentText); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.m-vc .fi .m-ico { width: 17px; height: 17px; }
+.m-vc .nm { flex: 1; min-width: 0; }
+.m-vc .nm b { display: block; font-size: 13.5px; font-weight: 600; }
+.m-vc .nm small { display: block; font-size: 12px; color: var(--mute); margin-top: 2px; }
+.m-vc .badge { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 4px; background: var(--tint); color: var(--accentText); }
+.m-vc .badge.dark { background: #2b2b2b; color: #fff; }
+.m-vc .state { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--accentText); }
+.m-vc .state .m-ico { width: 14px; height: 14px; }
+.m-vc .sw { width: 40px; height: 20px; border-radius: 10px; border: 1px solid #8a8a8a; background: var(--panel); position: relative; flex-shrink: 0; }
+.m-vc .sw::after { content: ''; position: absolute; top: 4px; left: 4px; width: 10px; height: 10px; border-radius: 50%; background: #5d5d5d; }
+.m-vc .sw.on { background: var(--accent); border-color: var(--accent); }
+.m-vc .sw.on::after { left: 24px; background: #fff; }
+.m-vc .note { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 6px; background: var(--tint); border: 1px solid rgba(90, 107, 135, .22); font-size: 12.5px; }
+.m-vc .note > .m-ico { width: 16px; height: 16px; color: var(--accentText); }
+.m-vc .note span { flex: 1; }
+.m-vc .ad { margin-top: 10px; height: 64px; border-radius: 6px; border: 1px dashed #c4c4c4; background: repeating-linear-gradient(135deg, #ececec 0 8px, #f5f5f5 8px 16px); display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--dim); }
+.m-vc .drop { height: 96px; border-radius: 6px; border: 1px dashed #c4c4c4; background: var(--panel); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 12.5px; color: var(--mute); }
+.m-vc .drop .m-ico { width: 22px; height: 22px; color: var(--dim); }
+
+/* Trial ended: the app's own two ways forward */
+.m-vc .end { padding: 18px 16px 18px; text-align: center; }
+.m-vc .end b { display: block; font-size: 17px; font-weight: 600; }
+.m-vc .end > small { display: block; margin-top: 4px; font-size: 12.5px; color: var(--mute); }
+.m-vc .opts { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: left; }
+.m-vc .opt { padding: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; display: flex; flex-direction: column; gap: 4px; }
+.m-vc .opt b { font-size: 13.5px; }
+.m-vc .opt small { font-size: 12px; color: var(--mute); line-height: 1.45; margin-bottom: 10px; }
+.m-vc .opt .btn { margin-top: auto; }
+.m-vc .opt.hot { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+
+/* Windows Settings > Installed apps, light */
+.m-vc.sys .find { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 4px; background: var(--panel); border: 1px solid var(--line); font-size: 12.5px; color: var(--mute); margin-bottom: 10px; }
+.m-vc.sys .find .m-ico { width: 13px; height: 13px; }
+.m-vc.sys .feat { position: relative; }
+.m-vc .dots { width: 28px; height: 28px; border-radius: 4px; display: flex; align-items: center; justify-content: center; background: #ececec; }
+.m-vc .dots .m-ico { width: 16px; height: 16px; }
+.m-vc .menu { margin: 4px 0 0 auto; width: 160px; border-radius: 7px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 10px 24px rgba(0, 0, 0, .14); padding: 4px; }
+.m-vc .menu div { padding: 8px 12px; font-size: 12.5px; border-radius: 4px; }
+.m-vc .menu .hot { background: #ededed; }
+
+/* A dialog: the app's own, with Massive's consent and two equal buttons */
+.m-dlg { width: 420px; background: var(--panel); border: 1px solid #d6d6d6; border-radius: 8px; }
+.m-dlg .hd { display: flex; align-items: center; gap: 9px; padding: 18px 22px 0; }
+.m-dlg .hd b { font-size: 17px; font-weight: 600; }
+.m-dlg .bd { padding: 10px 22px 18px; }
+.m-dlg .bd > p + p { margin-top: 10px; }
+.m-dlg .consent { font-size: 12px; line-height: 1.55; color: #3d3d3d; }
+.m-dlg .links { display: flex; gap: 16px; margin-top: 10px; font-size: 12px; color: var(--link); }
+.m-dlg .ft { display: flex; gap: 8px; padding: 16px 22px; background: var(--bg); border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; }
+.m-dlg .ft .btn { flex: 1; }
+
+/* A Windows notification */
+.m-toast { width: 330px; padding: 12px 14px 14px; background: #fbfbfb; border: 1px solid #dcdcdc; border-radius: 8px; }
+.m-toast .src { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--mute); }
+.m-toast b { display: block; margin-top: 9px; font-size: 13.5px; font-weight: 600; }
+.m-toast p { margin-top: 2px; }
+
+/* A mockup with numbered pins beside it, exported as one picture */
+.m-pins { position: relative; padding-left: 40px; }
+.m-pins .at { position: relative; }
+.m-pins .pin {
+  position: absolute; left: -62px; top: -1px; width: 24px; height: 24px; border-radius: 50%;
+  background: #d74939; color: #fff; font-family: 'Outfit', system-ui, sans-serif; font-size: 13px; font-weight: 700;
+  line-height: 24px; text-align: center; font-style: normal;
+}

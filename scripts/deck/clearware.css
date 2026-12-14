@@ -1,0 +1,287 @@
+/* ==========================================================================
+   Clearware Deck System — the look of clearware.co, on 1920×1080 slides.
+   Values read off the live site (December 2026): slate ground, ruled grid,
+   Albert Sans 800 headlines, Karla text, steel accents, Instrument Serif
+   italic for the odd word, square buttons, small 12px-radius panels.
+   One change: the site sets its labels in Geist Mono; here they're Karla,
+   uppercase and tracked, since this repo keeps mono for code (CLAUDE.md rule 4).
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Albert+Sans:wght@700;800&family=Karla:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap');
+
+:root {
+  --bg: #11171c;
+  --bg-2: #151c22;
+  --panel: #1a232a;
+  --fg: #f6f8f9;
+  --fg-soft: #b6c2ca;
+  --fg-muted: #8c9aa4;
+  --fg-dim: #7d8c96;
+  --rule: rgba(246, 248, 249, 0.08);
+  --rule-2: rgba(246, 248, 249, 0.14);
+  /* The four dots of the mark */
+  --sun: #e8a34b;
+  --steel: #7fb2cc;
+  --ember: #de6e4b;
+  --slate: #9bbfce;
+  /* One colour per app */
+  --sparktray: #5246ff;
+  --biztray: #eb5943;
+  --phototray: #1ab1b5;
+  --datatray: #1ebc3e;
+  --clicktray: #9563ff;
+  --cardtray: #1f7a4d;
+  --adbolish: #d83a3a;
+  --outcast: #e8a34b;
+  --display: 'Albert Sans', system-ui, sans-serif;
+  --text: 'Karla', system-ui, sans-serif;
+  --serif: 'Instrument Serif', Georgia, serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+@page { size: 1920px 1080px; margin: 0; }
+
+html, body {
+  font-family: var(--text);
+  color: var(--fg);
+  background: #0b0f12;
+  -webkit-font-smoothing: antialiased;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ---------- Slide: the site's ruled frame ----------
+   Hairlines at the frame's sides (x 96 and 1824), under the section strip
+   (y 80) and over the footer (y 1000), drawn as background so the PPTX keeps
+   them in the backdrop. */
+.slide {
+  --mark: var(--steel);
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  margin: 0 auto 40px;
+  padding: 148px 160px 140px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--rule), var(--rule)),
+    linear-gradient(var(--rule), var(--rule)),
+    linear-gradient(var(--rule), var(--rule)),
+    linear-gradient(var(--rule), var(--rule));
+  background-size: 1px 100%, 1px 100%, 100% 1px, 100% 1px;
+  background-position: 96px 0, 1823px 0, 0 80px, 0 999px;
+  background-repeat: no-repeat;
+  break-after: page;
+}
+.slide.alt { background-color: var(--bg-2); }
+.slide:last-of-type { break-after: auto; }
+.slide[data-hidden] { display: none; }
+
+@media print {
+  html, body { background: var(--bg); }
+  .slide { margin: 0; }
+}
+
+/* The section strip ("■ 02 / Who Clearware is") and the footer, stamped by the deck's script */
+.label, .bar, .foot, .num, .pill, .cta {
+  font-family: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.bar {
+  position: absolute;
+  left: 128px;
+  right: 128px;
+  top: 0;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--fg-muted);
+}
+.bar .sec { display: flex; align-items: center; gap: 14px; }
+.bar .sq { width: 11px; height: 11px; border-radius: 2px; background: var(--mark); flex: none; }
+.bar b { color: var(--fg); font-weight: 700; }
+.bar img { height: 60px; width: auto; display: block; }
+.foot {
+  position: absolute;
+  left: 128px;
+  right: 128px;
+  bottom: 0;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--fg-dim);
+}
+.foot img { height: 60px; width: auto; display: block; }
+
+/* ---------- Type ---------- */
+h1, h2, h3 { font-family: var(--display); color: var(--fg); text-wrap: balance; }
+h1 { font-size: 112px; line-height: 1.03; font-weight: 800; letter-spacing: -0.03em; }
+h2 { font-size: 72px; line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; max-width: 1400px; }
+h3 { font-size: 32px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; }
+.steel { color: var(--steel); }
+.serif { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; font-size: 1.06em; }
+p, li { font-size: 26px; line-height: 1.6; color: var(--fg-soft); text-wrap: pretty; }
+p b, li b { color: var(--fg); font-weight: 700; }
+.lede { margin-top: 24px; font-size: 30px; line-height: 1.6; color: var(--fg-muted); max-width: 1180px; }
+.note { font-size: 20px; color: var(--fg-dim); }
+.label { color: var(--fg-muted); }
+.num { color: var(--steel); }
+
+/* ---------- Panels, pills, buttons ---------- */
+.card {
+  background: var(--panel);
+  border: 1px solid var(--rule-2);
+  border-radius: 16px;
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.card.flat { border-color: transparent; }
+.card p { font-size: 24px; line-height: 1.62; }
+.card .num { margin-bottom: 4px; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  align-self: flex-start;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-2);
+  background: var(--panel);
+  color: var(--fg-muted);
+  white-space: nowrap;
+}
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--sun); flex: none; display: inline-block; }
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  align-self: flex-start;
+  padding: 22px 34px;
+  background: var(--fg);
+  color: var(--bg);
+  white-space: nowrap;
+}
+.cta.ghost { background: transparent; color: var(--fg); border: 1.5px solid var(--fg); padding: 20px 32px; }
+
+/* ---------- Layout ---------- */
+.grid-2, .grid-3, .grid-4 { display: grid; gap: 20px; align-content: start; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.slide.split { flex-direction: row; gap: 96px; }
+.split .text { flex-shrink: 0; display: flex; flex-direction: column; }
+.split .visual { flex: 1; min-width: 0; position: relative; display: flex; align-items: center; justify-content: center; }
+/* A column split by a hairline, as the site's "Who Clearware is" */
+.vrule { border-left: 1px solid var(--rule-2); padding-left: 64px; }
+
+/* Lists with hairlines between rows */
+.ruled { list-style: none; display: flex; flex-direction: column; }
+.ruled li { padding: 20px 0; border-top: 1px solid var(--rule-2); color: var(--fg-soft); }
+.ruled li:first-child { border-top: 0; padding-top: 0; }
+.ruled.checks li { font-weight: 700; }
+.ruled .ck { margin-right: 14px; color: var(--fg); font-weight: 700; }
+.ruled .no { margin-right: 16px; color: var(--fg-dim); font-weight: 700; }
+
+/* Numbered rows, as the site's utility lists */
+.rows { display: flex; flex-direction: column; border-top: 1px solid var(--rule-2); }
+.row { display: grid; grid-template-columns: 76px 1fr; gap: 12px; padding: 24px 0; border-bottom: 1px solid var(--rule-2); align-items: baseline; }
+.row .num { font-size: 20px; }
+.row h3 { font-size: 30px; }
+.row p { font-size: 24px; margin-top: 6px; }
+
+/* The app grid from the home page: hairline cells */
+.apps { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule-2); border-left: 1px solid var(--rule-2); }
+.apps .cell { position: relative; padding: 30px 32px 26px; border-right: 1px solid var(--rule-2); border-bottom: 1px solid var(--rule-2); display: flex; flex-direction: column; }
+.apps .cell > .num { position: absolute; top: 26px; right: 30px; color: var(--fg-dim); font-size: 17px; }
+.apps .ico { width: 80px; height: 80px; margin-bottom: 18px; display: block; }
+.apps h3 { font-size: 30px; }
+.apps p { margin-top: 6px; font-size: 21px; line-height: 1.45; color: var(--fg-muted); min-height: 61px; }
+.apps .meta { margin-top: 18px; display: flex; justify-content: space-between; color: var(--fg-dim); font-size: 15px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+
+/* ---------- Cover and close: the home page's hero ---------- */
+.slide.center { justify-content: center; padding-top: 80px; padding-bottom: 80px; }
+.hero { background-image: none; align-items: center; text-align: center; padding-top: 0; padding-bottom: 0; justify-content: center; }
+.hero .orbit { position: absolute; left: 50%; top: 50%; width: 1000px; height: 1000px; margin: -500px 0 0 -500px; }
+/* Flat captures of the site's hero cards (no shadows: PDF viewers flatten blurred shadows into boxes) */
+.hero .flier { position: absolute; width: 263px; height: auto; margin: 33px 0 0 33px; }
+.hero .stack { position: relative; display: flex; flex-direction: column; align-items: center; }
+.hero .pill, .hero .cta { align-self: center; }
+
+/* ---------- The bundle offer screen: a partner's installer, light Windows 11 ---------- */
+.m-offer {
+  width: 560px;
+  background: #fff;
+  color: #1b1b1b;
+  border: 1px solid #d6d6d6;
+  border-radius: 8px;
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.m-offer .tb { height: 32px; display: flex; align-items: center; padding: 0 4px 0 12px; font-size: 12px; color: #5d5d5d; border-bottom: 1px solid #e3e3e3; }
+.m-offer .tb span { flex: 1; }
+.m-offer .tb .m-ico { width: 30px; height: 11px; }
+.m-offer .bd { padding: 18px 22px 16px; }
+.m-offer .app { display: flex; align-items: center; gap: 12px; }
+.m-offer .app img { width: 44px; height: 44px; display: block; }
+.m-offer .app b { display: block; font-size: 18px; font-weight: 600; }
+.m-offer .app small { display: block; font-size: 12px; color: #5d5d5d; margin-top: 2px; }
+.m-offer p, .m-offer li { font-size: 12px; line-height: 1.5; color: #3d3d3d; }
+.m-offer .desc { margin-top: 12px; font-size: 13px; color: #1b1b1b; }
+.m-offer ul { margin-top: 6px; padding-left: 18px; }
+.m-offer .terms { margin-top: 12px; font-size: 11.5px; }
+.m-offer .links { display: flex; gap: 16px; margin-top: 6px; font-size: 11.5px; color: #2a52a8; }
+.m-offer .rule { border-top: 1px solid #e6e6e6; margin: 14px 0 12px; }
+.m-offer .consent { font-size: 11.5px; }
+.m-offer .ft { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 22px; background: #f3f3f3; border-top: 1px solid #e3e3e3; border-radius: 0 0 8px 8px; }
+.m-offer .btn { width: 112px; padding: 6px 0; text-align: center; font-size: 12.5px; background: #fff; border: 1px solid #d1d1d1; border-radius: 4px; }
+.m-pins .pin { font-family: var(--text); background: var(--steel); color: #11171c; }
+
+/* ---------- Clearware's own screens, in the site's colours ----------
+   The app window as the site draws it: slate panel, hairline border, radius 12,
+   three dots in the title bar, square buttons. Named m- so the PPTX keeps each
+   one whole, as a picture. Own variable names, so .m-pins can't recolour them. */
+.m-cw {
+  --w-bg: #11171c; --w-panel: #1a232a; --w-raise: #222d35;
+  --w-line: rgba(246, 248, 249, 0.14); --w-faint: rgba(246, 248, 249, 0.08);
+  --w-fg: #f6f8f9; --w-soft: #b6c2ca; --w-mute: #8c9aa4;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--w-panel);
+  border: 1px solid var(--w-line);
+  border-radius: 12px;
+  overflow: hidden;
+  font-family: var(--text);
+  color: var(--w-fg);
+  text-align: left;
+}
+.m-cw .tb { height: 42px; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid var(--w-faint); font-size: 14px; font-weight: 600; color: var(--w-mute); }
+.m-cw .tb .dots { display: flex; gap: 7px; margin-right: 6px; }
+.m-cw .tb .dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(246, 248, 249, 0.16); }
+.m-cw .tb img { width: 20px; height: 20px; display: block; }
+.m-cw .bd { flex: 1; padding: 18px 20px; display: flex; flex-direction: column; }
+.m-cw .t { display: block; font-family: var(--display); font-size: 18px; font-weight: 700; color: var(--w-fg); }
+.m-cw p { font-size: 13.5px; line-height: 1.5; color: var(--w-soft); }
+.m-cw li { font-size: 14px; line-height: 1.4; color: var(--w-mute); list-style: none; }
+.m-cw .agree { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--w-fg); }
+.m-cw .box { width: 16px; height: 16px; border: 1.5px solid var(--w-mute); border-radius: 3px; flex: none; }
+.m-cw .ft { flex: none; display: flex; justify-content: flex-end; gap: 10px; padding: 12px 20px; border-top: 1px solid var(--w-faint); }
+.m-cw .btn { min-width: 92px; padding: 8px 16px; text-align: center; font-size: 14px; font-weight: 600; border: 1px solid var(--w-line); color: var(--w-fg); }
+.m-cw .btn.pri { background: var(--w-fg); border-color: var(--w-fg); color: var(--w-bg); }
+.m-cw .btn.off { border-color: var(--w-faint); color: var(--w-mute); }
+/* A switch, on, in the app's own colour */
+.m-cw .sw { width: 42px; height: 24px; border-radius: 12px; background: var(--datatray); position: relative; flex: none; }
+.m-cw .sw::after { content: ''; position: absolute; top: 4px; left: 22px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+/* The pointer, white with a dark edge, as Windows draws it */
+.m-cw .cur, .m-pins .cur { position: absolute; z-index: 3; display: block; }

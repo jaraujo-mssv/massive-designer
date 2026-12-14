@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>Clearware affiliate program</title>
+<link rel="stylesheet" href="mockups.css">
+<link rel="stylesheet" href="clearware.css">
+<!--
+  Look and copy: clearware.co and clearware.co/affiliates, word for word where
+  it can be (logo, app icons and hero cards are captures of the live site, in
+  _assets/clearware-affiliates/). The consent flow (slide 3) is Massive's, drawn
+  as Clearware screens (.m-cw in clearware.css). The bundle offer screen
+  (slide 7) is the guideline as given for DataTray. Clearware's copy rules: no
+  em-dashes, no invented numbers, and the consent text isn't reworded.
+  Each slide's data-sec names its section: the strip at the top numbers the
+  sections (01, 02…) and the slides within them (01.1, 01.2…).
+-->
+<style>
+  /* Cover and close */
+  .hero .lockup { width: 760px; height: auto; display: block; margin-top: 40px; }
+  .hero h1 { margin-top: 44px; font-size: 76px; line-height: 1.06; }
+  .hero .lede { margin: 26px auto 0; max-width: 900px; }
+  .close .cta { margin-top: 52px; }
+  .close h1 { margin-top: 36px; font-size: 128px; }
+  .close .reach { margin-top: 30px; color: var(--fg-muted); text-transform: none; letter-spacing: 0.02em; font-size: 22px; font-weight: 500; }
+
+  /* About: who Clearware is, and the apps */
+  .about .intro { margin-top: 28px; font-size: 24px; line-height: 1.62; color: var(--fg); }
+  .about .ruled { margin-top: 36px; }
+  .about .ruled li { font-size: 22px; padding: 16px 0; }
+  .about .ruled li:first-child { padding-top: 0; }
+  .about .visual > .label { margin-bottom: 18px; }
+  .apps.two { grid-template-columns: repeat(2, 1fr); }
+  .apps.two .cell { flex-direction: row; align-items: flex-start; gap: 20px; padding: 22px 24px; }
+  .apps.two .cell > .num { top: 20px; right: 22px; font-size: 15px; }
+  .apps.two .ico { width: 64px; height: 64px; margin: 0; flex: none; }
+  .apps.two .tx { flex: 1; min-width: 0; align-self: stretch; display: flex; flex-direction: column; }
+  .apps.two h3 { font-size: 26px; }
+  .apps.two p { margin-top: 4px; font-size: 19px; line-height: 1.42; min-height: 0; }
+  .apps.two .meta { margin-top: auto; padding-top: 12px; font-size: 14px; }
+
+  /* How the exchange works, and the consent flow under it */
+  .exch .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+  .with { display: flex; align-items: center; gap: 18px; padding-bottom: 14px; }
+  .with img { height: 40px; width: auto; display: block; }
+  .exch .cols { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .exch .cols p { font-size: 22px; line-height: 1.6; }
+  .exch .cols p + p { margin-top: 12px; }
+  .flow3 { margin-top: 40px; display: grid; grid-template-columns: 1fr 36px 1fr 36px 1fr; column-gap: 14px; row-gap: 20px; }
+  .flow3 > .to { align-self: center; text-align: center; font-size: 28px; color: var(--fg-dim); }
+  .flow3 .c1 { grid-column: 1; } .flow3 .c2 { grid-column: 3; } .flow3 .c3 { grid-column: 5; }
+  .flow3 .cap .num { font-size: 16px; }
+  .flow3 .cap h3 { margin-top: 6px; font-size: 26px; }
+  .flow3 .cap p { margin-top: 4px; font-size: 20px; line-height: 1.5; }
+  /* 01 Setup */
+  .m-cw.setup p { margin-top: 8px; }
+  .m-cw.setup .agree { margin-top: 14px; }
+  /* 02 Settings */
+  .m-cw.prefs .in { flex: 1; display: flex; }
+  .m-cw.prefs .nav { width: 128px; flex: none; padding: 16px 10px; border-right: 1px solid var(--w-faint); display: flex; flex-direction: column; gap: 4px; }
+  .m-cw.prefs .nav li { padding: 7px 10px; border-radius: 6px; }
+  .m-cw.prefs .nav li.on { background: var(--w-raise); color: var(--w-fg); font-weight: 600; }
+  .m-cw.prefs p { margin-top: 6px; }
+  .m-cw.prefs .row { margin-top: 20px; display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px solid var(--w-line); border-radius: 8px; background: var(--w-bg); }
+  .m-cw.prefs .row > div { flex: 1; }
+  .m-cw.prefs .row b { display: block; font-size: 15px; font-weight: 600; }
+  .m-cw.prefs .row small { display: block; margin-top: 2px; font-size: 13px; color: var(--w-mute); }
+  /* 03 Installed apps */
+  .m-cw.sys .find { margin-top: 12px; display: flex; align-items: center; gap: 9px; padding: 8px 12px; border: 1px solid var(--w-line); border-radius: 6px; background: var(--w-bg); font-size: 14px; color: var(--w-soft); }
+  .m-cw.sys .find svg { width: 14px; height: 14px; color: var(--w-mute); }
+  .m-cw.sys .app { margin-top: 10px; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--w-line); border-radius: 6px; background: var(--w-raise); }
+  .m-cw.sys .app img { width: 32px; height: 32px; display: block; }
+  .m-cw.sys .app div { flex: 1; }
+  .m-cw.sys .app b { display: block; font-size: 15px; font-weight: 600; }
+  .m-cw.sys .app small { display: block; font-size: 12.5px; color: var(--w-mute); }
+  .m-cw.sys .app .more { font-size: 18px; letter-spacing: 1px; color: var(--w-mute); }
+  .m-cw.sys .menu { margin: 6px 0 0 auto; width: 160px; padding: 5px; border: 1px solid var(--w-line); border-radius: 8px; background: var(--w-bg); }
+  .m-cw.sys .menu div { padding: 8px 12px; font-size: 14px; border-radius: 5px; color: var(--w-mute); }
+  .m-cw.sys .menu .hot { background: var(--w-raise); color: var(--w-fg); font-weight: 600; outline: 1.5px solid var(--steel); outline-offset: -1.5px; }
+
+  /* Two ways: an illustration over each card */
+  .ways .card { padding: 30px 34px 34px; }
+  .ways .m-cw { height: 280px; margin-bottom: 16px; background: var(--bg); }
+  /* Direct download: a browser on the app's page, your code on the link */
+  .m-cw.web .url { flex: 1; height: 28px; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-radius: 6px; background: var(--w-panel); color: var(--w-soft); font-weight: 500; }
+  .m-cw.web .url em { font-style: normal; padding: 3px 10px; border-radius: 999px; background: rgba(127, 178, 204, 0.16); color: var(--steel); font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  .m-cw.web .page { flex: 1; display: flex; align-items: center; gap: 22px; padding: 0 36px; }
+  .m-cw.web .page > img { width: 88px; height: 88px; display: block; }
+  .m-cw.web .page b { display: block; font-family: var(--display); font-size: 32px; font-weight: 800; letter-spacing: -0.02em; }
+  .m-cw.web .page span { display: block; margin-top: 4px; font-size: 17px; color: var(--w-soft); }
+  .m-cw.web .dl { margin-left: auto; position: relative; padding: 15px 28px; background: var(--w-fg); color: var(--w-bg); font-size: 16px; font-weight: 700; }
+  .m-cw.web .cur { right: 10px; bottom: -14px; width: 20px; height: 28px; }
+  /* Bundling: your installer, on its offer step */
+  .m-cw.bundle .in { flex: 1; display: flex; }
+  .m-cw.bundle .steps { width: 170px; flex: none; padding: 20px 18px; border-right: 1px solid var(--w-faint); display: flex; flex-direction: column; gap: 12px; }
+  .m-cw.bundle .steps li { display: flex; align-items: center; gap: 10px; }
+  .m-cw.bundle .steps li i { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--w-line); flex: none; font-style: normal; font-size: 11px; line-height: 15px; text-align: center; color: var(--steel); }
+  .m-cw.bundle .steps li.done i { border-color: var(--steel); }
+  .m-cw.bundle .steps li.now { color: var(--w-fg); font-weight: 700; }
+  .m-cw.bundle .steps li.now i { background: var(--steel); border-color: var(--steel); }
+  .m-cw.bundle .offer { flex: 1; padding: 20px 24px; display: flex; flex-direction: column; }
+  .m-cw.bundle .app { display: flex; align-items: center; gap: 12px; }
+  .m-cw.bundle .app img { width: 40px; height: 40px; display: block; }
+  .m-cw.bundle .app b { display: block; font-size: 17px; font-weight: 700; }
+  .m-cw.bundle .app small { display: block; font-size: 13px; color: var(--w-mute); }
+  .m-cw.bundle .lines { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .m-cw.bundle .lines i { height: 7px; border-radius: 4px; background: rgba(246, 248, 249, 0.12); }
+  .m-cw.bundle .btns { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* Way 1: the site's own Setup dialog, numbered in the order the user goes */
+  .way1 .lede { font-size: 26px; }
+  .way1 .text h3 { margin-top: 40px; font-size: 32px; }
+  .way1 .acts { margin-top: 22px; }
+  .way1 .m-pins { zoom: 1.4; padding: 12px 14px 12px 50px; }
+  .way1 .m-inst { height: auto; overflow: visible; border-radius: 6px; }
+  .way1 .m-inst .tb { border-radius: 6px 6px 0 0; }
+  .way1 .hi { outline: 1.5px solid var(--steel); outline-offset: 4px; border-radius: 2px; }
+  .way1 .agree.hi { align-self: flex-start; }
+  .way1 .cur { left: 6px; top: 6px; width: 19px; height: 27px; }
+
+  /* Way 2: where the consent sits */
+  .lanes { width: 100%; display: flex; flex-direction: column; gap: 34px; }
+  .lane .label { margin-bottom: 14px; color: var(--fg-dim); font-size: 16px; }
+  .lane .flow { display: flex; align-items: center; gap: 12px; }
+  .lane .box { flex: 1; min-height: 92px; padding: 20px 22px; border-radius: 12px; border: 1px solid var(--rule-2); background: var(--panel); font-size: 23px; line-height: 1.3; color: var(--fg); display: flex; flex-direction: column; justify-content: center; }
+  .lane .box.lit { border: 2px solid var(--steel); padding: 19px 21px; }
+  .lane .box small { display: block; margin-top: 6px; font-size: 15px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--steel); }
+  .lane .to { flex: none; color: var(--fg-dim); font-size: 26px; }
+  .key { margin-top: 40px; }
+  .key h3 { font-size: 34px; }
+
+  /* Numbered steps beside a screen */
+  .acts { list-style: none; margin-top: 36px; display: flex; flex-direction: column; gap: 18px; }
+  .acts li { display: flex; gap: 18px; align-items: flex-start; font-size: 24px; line-height: 1.42; color: var(--fg-soft); }
+  .acts .n { width: 36px; height: 36px; border-radius: 50%; background: var(--steel); color: var(--bg); font-size: 18px; font-weight: 700; line-height: 36px; text-align: center; flex: none; }
+
+  /* Portal */
+  .portal { width: 100%; border-radius: 14px; border: 1px solid var(--rule-2); display: block; }
+  .facts { margin-top: 40px; display: flex; flex-direction: column; gap: 26px; }
+  .facts h3 { font-size: 27px; }
+  .facts p { margin-top: 6px; font-size: 22px; line-height: 1.55; }
+</style>
+</head>
+<body>
+
+<!-- ======================================================================
+     1 · Cover: the home page's hero
+     ====================================================================== -->
+<section class="slide hero" data-sec="Cover" data-nofoot>
+  <svg class="orbit" viewBox="0 0 1000 1000" aria-hidden="true">
+    <circle cx="500" cy="500" r="470" fill="none" stroke="rgba(246,248,249,0.08)" stroke-width="1.5"/>
+    <circle cx="500" cy="500" r="430" fill="none" stroke="rgba(127,178,204,0.45)" stroke-width="2" stroke-dasharray="1 11" stroke-linecap="round" transform="rotate(-20 500 500)"/>
+  </svg>
+  <img class="flier" src="_assets/clearware-affiliates/card-sparktray.png" alt="" style="left:40px; top:60px">
+  <img class="flier" src="_assets/clearware-affiliates/card-phototray.png" alt="" style="left:120px; top:400px">
+  <img class="flier" src="_assets/clearware-affiliates/card-clicktray.png" alt="" style="left:40px; top:770px">
+  <img class="flier" src="_assets/clearware-affiliates/card-adbolish.png" alt="" style="left:520px; top:-80px">
+  <img class="flier" src="_assets/clearware-affiliates/card-biztray.png" alt="" style="left:1540px; top:70px">
+  <img class="flier" src="_assets/clearware-affiliates/card-datatray.png" alt="" style="left:1590px; top:410px">
+  <img class="flier" src="_assets/clearware-affiliates/card-cardtray.png" alt="" style="left:1500px; top:780px">
+  <img class="flier" src="_assets/clearware-affiliates/card-outcast.png" alt="" style="left:1080px; top:890px">
+  <div class="stack">
+    <span class="pill"><i class="dot"></i>Affiliate program</span>
+    <img class="lockup" src="_assets/clearware-affiliates/lockup.png" alt="Clearware">
+    <h1>Send people to software<br>that's <span class="steel">actually free.</span></h1>
+  </div>
+</section>
+
+<!-- ======================================================================
+     2 · Who Clearware is, and what you'll be promoting
+     ====================================================================== -->
+<section class="slide split about" data-sec="About Clearware" data-meta="42 utilities · 8 apps · $0" style="align-items:center">
+  <div class="text" style="width:660px">
+    <h2>Who Clearware is</h2>
+    <p class="intro">Clearware, LLC builds free tools for everyday jobs: downloading and converting video, turning documents into PDFs, fixing up photos, cleaning spreadsheets. Each one is quiet, does one job well, and is done in a minute. We started Clearware because good tools had become hard to find under the paywalls and the ads.</p>
+    <ul class="ruled checks">
+      <li>Free utilities for Windows and Android · Apple coming soon</li>
+      <li><span class="ck">✓</span>No watermarks or limitations</li>
+      <li><span class="ck">✓</span>No account needed</li>
+      <li><span class="ck">✓</span>No credit card</li>
+    </ul>
+  </div>
+  <div class="visual" style="flex-direction:column; align-items:stretch">
+    <span class="label">What you'll be promoting</span>
+    <div class="apps two">
+      <div class="cell"><span class="num">01</span><img class="ico" src="_assets/clearware-affiliates/icon-sparktray.png" alt=""><div class="tx"><h3>SparkTray</h3><p>Download, extract, cut out and transcribe.</p><div class="meta"><span>5 utilities</span><span>Windows</span></div></div></div>
+      <div class="cell"><span class="num">02</span><img class="ico" src="_assets/clearware-affiliates/icon-biztray.png" alt=""><div class="tx"><h3>BizTray</h3><p>Every PDF chore, done on your machine.</p><div class="meta"><span>7 utilities</span><span>Windows</span></div></div></div>
+      <div class="cell"><span class="num">03</span><img class="ico" src="_assets/clearware-affiliates/icon-phototray.png" alt=""><div class="tx"><h3>PhotoTray</h3><p>The photos Windows won't open, fixed.</p><div class="meta"><span>6 utilities</span><span>Windows</span></div></div></div>
+      <div class="cell"><span class="num">04</span><img class="ico" src="_assets/clearware-affiliates/icon-datatray.png" alt=""><div class="tx"><h3>DataTray</h3><p>For the files that break Excel.</p><div class="meta"><span>5 utilities</span><span>Windows</span></div></div></div>
+      <div class="cell"><span class="num">05</span><img class="ico" src="_assets/clearware-affiliates/icon-clicktray.png" alt=""><div class="tx"><h3>ClickTray</h3><p>Clicks, keys and macros on autopilot.</p><div class="meta"><span>4 utilities</span><span>Windows</span></div></div></div>
+      <div class="cell"><span class="num">06</span><img class="ico" src="_assets/clearware-affiliates/icon-cardtray.png" alt=""><div class="tx"><h3>CardTray</h3><p>300+ solo card games, zero ads.</p><div class="meta"><span>300+ games</span><span>Windows</span></div></div></div>
+      <div class="cell"><span class="num">07</span><img class="ico" src="_assets/clearware-affiliates/icon-adbolish.png" alt=""><div class="tx"><h3>AdBolish</h3><p>Ads blocked in every app, PC-wide.</p><div class="meta"><span>8 utilities</span><span>Windows</span></div></div></div>
+      <div class="cell"><span class="num">08</span><img class="ico" src="_assets/clearware-affiliates/icon-outcast.png" alt=""><div class="tx"><h3>Outcast</h3><p>Weather, honestly.</p><div class="meta"><span>1 app</span><span>Android</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     3 · How the exchange works: Massive's consent flow, as Clearware screens
+     ====================================================================== -->
+<section class="slide alt exch" data-sec="How the apps stay free" data-meta="The consent flow">
+  <div class="head">
+    <h2>How the exchange works</h2>
+    <div class="with"><span class="label">In partnership with</span><img src="_assets/logo.svg" alt="Massive"></div>
+  </div>
+  <div class="cols">
+    <p>We partner with <b>Massive</b>. People using our apps are asked, clearly, whether they want to <b>opt in</b> to share a small slice of their device’s idle internet bandwidth with Massive’s network. That consent is what pays for the apps.</p>
+    <div>
+      <p>What they get back is the whole tool: <b>no watermarks or limitations, no account needed, no credit card.</b></p>
+      <p><b>We don't sell user data, because we don't collect it.</b> There is no end-user sign-up and no account, so there is no profile to sell. The people you send us stay anonymous.</p>
+    </div>
+  </div>
+  <div class="flow3">
+    <div class="m-cw setup">
+      <div class="tb"><span class="dots"><i></i><i></i><i></i></span><img src="_assets/clearware-affiliates/icon-datatray.png" alt=""><span>DataTray Setup</span></div>
+      <div class="bd">
+        <b class="t">Terms of Service</b>
+        <p>To remove ads and get free content, please let Massive use a small amount of your device's free resources and IP address to download public web data. Your participation is optional, and you may opt out anytime. Pressing Accept indicates that you agree to the license and privacy policy. You can opt out at any time after opting in.</p>
+        <div class="agree"><i class="box"></i>I agree and want to continue</div>
+      </div>
+      <div class="ft"><span class="btn off">Next &gt;</span><span class="btn">Cancel</span></div>
+    </div>
+    <div class="to">→</div>
+    <div class="m-cw prefs">
+      <div class="tb"><span class="dots"><i></i><i></i><i></i></span><img src="_assets/clearware-affiliates/icon-datatray.png" alt=""><span>DataTray · Settings</span></div>
+      <div class="in">
+        <ul class="nav"><li>General</li><li>Files</li><li class="on">Bandwidth</li><li>About</li></ul>
+        <div class="bd">
+          <b class="t">Bandwidth exchange</b>
+          <p>Sharing a little idle bandwidth with Massive is what keeps DataTray free.</p>
+          <div class="row"><div><b>Share idle bandwidth</b><small>On. Turn it off at any time.</small></div><i class="sw"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="to">→</div>
+    <div class="m-cw sys">
+      <div class="tb"><span class="dots"><i></i><i></i><i></i></span><span>Settings</span></div>
+      <div class="bd">
+        <b class="t">Installed apps</b>
+        <div class="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>datatray</div>
+        <div class="app"><img src="_assets/clearware-affiliates/icon-datatray.png" alt=""><div><b>DataTray</b><small>Clearware, LLC</small></div><span class="more">···</span></div>
+        <div class="menu"><div>Modify</div><div class="hot">Uninstall</div></div>
+      </div>
+    </div>
+    <div class="cap c1"><span class="num">01</span><h3>Asked at install</h3><p>On its own screen, before anything is running. Nothing is pre-ticked.</p></div>
+    <div class="cap c2"><span class="num">02</span><h3>Off at any time</h3><p>Sharing has an on/off switch in the app's own settings.</p></div>
+    <div class="cap c3"><span class="num">03</span><h3>Gone on uninstall</h3><p>Uninstalling the app removes it completely.</p></div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     4 · Two ways to drive installs
+     ====================================================================== -->
+<section class="slide ways" data-sec="Two ways" data-meta="Paid only for results">
+  <h2>Two ways to drive installs</h2>
+  <p class="lede" style="margin-top:14px">One way to track them, and you are paid only for results.</p>
+  <div class="grid-2" style="margin-top:40px">
+    <div class="card">
+      <div class="m-cw web">
+        <div class="tb"><span class="dots"><i></i><i></i><i></i></span><div class="url"><span>datatray.io</span><em>+ Your tracking code</em></div></div>
+        <div class="page">
+          <img src="_assets/clearware-affiliates/icon-datatray.png" alt="">
+          <div><b>DataTray</b><span>For the files that break Excel.</span></div>
+          <div class="dl">Download<svg class="cur" viewBox="0 0 17 24" aria-hidden="true"><path d="M1.5 1.5v18.2l4.6-4.5 3.1 7.1 3-1.3-3.1-7h6.4z" fill="#fff" stroke="#11171c" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+        </div>
+      </div>
+      <span class="num">01 · Direct download</span>
+      <h3>Send people to the app</h3>
+      <p>Link to any app's page or straight to its download with your tracking code on the URL. The visitor downloads from us, and the install is credited to you.</p>
+    </div>
+    <div class="card">
+      <div class="m-cw bundle">
+        <div class="tb"><span class="dots"><i></i><i></i><i></i></span><span>Your App Setup</span></div>
+        <div class="in">
+          <ol class="steps">
+            <li class="done"><i>✓</i>Welcome</li>
+            <li class="done"><i>✓</i>License</li>
+            <li class="now"><i></i>Offer</li>
+            <li><i></i>Install</li>
+            <li><i></i>Finish</li>
+          </ol>
+          <div class="offer">
+            <div class="app"><img src="_assets/clearware-affiliates/icon-datatray.png" alt=""><div><b>DataTray</b><small>Free · Clearware, LLC</small></div></div>
+            <div class="lines"><i></i><i></i><i></i><i style="width:58%"></i></div>
+            <div class="btns"><span class="btn">Decline</span><span class="btn">Accept</span></div>
+          </div>
+        </div>
+      </div>
+      <span class="num">02 · Bundling</span>
+      <h3>Offer it inside your own install</h3>
+      <p>Include a Clearware app as an offer in your own installer or download flow, carrying your code. The bundled install is credited to you, and your offer screen carries the consent.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     5 · Way 1: send people to the app (our installer asks)
+     ====================================================================== -->
+<section class="slide split way1" data-sec="Direct download" data-meta="Our installer asks" style="align-items:center">
+  <div class="text" style="width:700px">
+    <h2>Send people to the app</h2>
+    <p class="lede">Link to any app's page or straight to its download with your tracking code on the URL. The visitor downloads from us, and the install is credited to you.</p>
+    <h3>Consent is crucial</h3>
+    <ol class="acts">
+      <li><span class="n m-badge">1</span><span><b>Read the request.</b> It appears at install, on its own screen, before anything is running.</span></li>
+      <li><span class="n m-badge">2</span><span><b>Tick the box.</b> Nothing is pre-ticked: the user ticks it themselves.</span></li>
+      <li><span class="n m-badge">3</span><span><b>Click Next.</b> Setup will not continue until the box is ticked.</span></li>
+    </ol>
+  </div>
+  <div class="visual">
+    <div class="m-pins">
+      <div class="m-inst">
+        <div class="tb"><span>Setup</span><i class="m-ico" data-i="x"></i></div>
+        <div class="hd"><div><b>Terms of Service</b><small>Please review and accept the terms to continue installing.</small></div></div>
+        <div class="bd">
+          <div class="copy at hi"><i class="pin">1</i>To remove ads and get free content, please let Massive use a small amount of your device's free resources and IP address to download public web data. Your participation is optional, and you may opt out anytime. Pressing Accept indicates that you agree to the license and privacy policy. You can opt out at any time after opting in.</div>
+          <div class="agree at hi"><i class="pin" style="top:-5px">2</i><div class="box"></div>I agree and want to continue<svg class="cur" viewBox="0 0 17 24" aria-hidden="true"><path d="M1.5 1.5v18.2l4.6-4.5 3.1 7.1 3-1.3-3.1-7h6.4z" fill="#fff" stroke="#11171c" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+          <div class="links">Learn more:<div><span>FAQ</span><span>License</span><span>Privacy Policy</span></div></div>
+        </div>
+        <div class="ft"><div class="ver">Clearware</div><div class="btn off at hi"><i class="pin" style="left:-38px; top:1px">3</i>Next &gt;</div><div class="btn">Cancel</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     6 · Way 2: bundling
+     ====================================================================== -->
+<section class="slide split" data-sec="Bundling" data-meta="Your offer screen asks">
+  <div class="text" style="width:700px">
+    <h2>Offer it inside your own install</h2>
+    <div class="rows" style="margin-top:44px">
+      <div class="row"><span class="num">01</span><div><h3>Your installer shows the offer</h3><p>A Clearware app, on a screen of its own in your installer or download flow.</p></div></div>
+      <div class="row"><span class="num">02</span><div><h3>The user decides</h3><p>Accept installs the app. Decline doesn't.</p></div></div>
+      <div class="row"><span class="num">03</span><div><h3>The install is yours</h3><p>The bundled install carries your code, and is credited to you.</p></div></div>
+    </div>
+  </div>
+  <div class="visual" style="flex-direction:column; align-items:stretch">
+    <div class="lanes">
+      <div class="lane">
+        <div class="label">01 · Direct download</div>
+        <div class="flow">
+          <div class="box">Your link</div>
+          <div class="to">→</div>
+          <div class="box">Our installer<small>Asks for consent</small></div>
+          <div class="to">→</div>
+          <div class="box">The app</div>
+        </div>
+      </div>
+      <div class="lane">
+        <div class="label">02 · Bundling</div>
+        <div class="flow">
+          <div class="box">Your installer</div>
+          <div class="to">→</div>
+          <div class="box lit">Your offer screen<small>Asks for consent</small></div>
+          <div class="to">→</div>
+          <div class="box">The app</div>
+        </div>
+      </div>
+    </div>
+    <div class="card key">
+      <h3>Your user never sees our installer.</h3>
+      <p>So the offer screen has to ask instead: the app's terms and Massive's consent, in full, before anything installs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     7 · The offer screen
+     ====================================================================== -->
+<section class="slide split" data-sec="Bundling" data-meta="DataTray, as an example">
+  <div class="text" style="width:680px">
+    <h2>The offer screen</h2>
+    <p class="lede" style="font-size:27px">When you bundle, this screen is the consent. Use the text and links word for word.</p>
+    <ol class="acts">
+      <li><span class="n m-badge">1</span><span>The app, its publisher and its price.</span></li>
+      <li><span class="n m-badge">2</span><span>What it does, in a line and three points.</span></li>
+      <li><span class="n m-badge">3</span><span>Its license and privacy policy, that it will be installed, and how to remove it.</span></li>
+      <li><span class="n m-badge">4</span><span>Massive's consent, word for word.</span></li>
+      <li><span class="n m-badge">5</span><span>Massive's FAQ, License and Privacy Policy.</span></li>
+      <li><span class="n m-badge">6</span><span>Decline and Accept at equal weight. Neither is <span style="white-space:nowrap">pre-selected</span> or the default.</span></li>
+    </ol>
+  </div>
+  <div class="visual">
+    <div class="m-pins" style="zoom:1.38">
+      <div class="m-offer">
+        <div class="tb"><span>Your App Setup</span><i class="m-ico" data-i="x"></i></div>
+        <div class="bd">
+          <div class="app at"><i class="pin" style="top:10px">1</i><img src="_assets/clearware-affiliates/icon-datatray.png" alt=""><div><b>DataTray</b><small>Free · Clearware, LLC</small></div></div>
+          <div class="at"><i class="pin" style="top:12px">2</i>
+            <p class="desc">Open, convert, clean and compare CSV, Excel, Parquet and JSON files of any size, on your own PC.</p>
+            <ul>
+              <li>Explore data files of any size</li>
+              <li>Convert between CSV, Excel, Parquet and JSON</li>
+              <li>Clean, de-duplicate, merge and compare files</li>
+            </ul>
+          </div>
+          <div class="at"><i class="pin" style="top:12px">3</i>
+            <p class="terms">By proceeding, you agree to the DataTray License Agreement and Privacy Policy, and DataTray will be installed. You can uninstall it at any time from Settings &gt; Apps.</p>
+            <div class="links"><span>DataTray License Agreement</span><span>Privacy Policy</span></div>
+          </div>
+          <div class="rule"></div>
+          <p class="consent at"><i class="pin">4</i>To remove ads and get free content, please let Massive use a small amount of your device’s free resources and IP address to download public web data. Your participation is optional, and you may opt out anytime. By proceeding, you agree to Massive’s license and privacy policy. You can opt out at any time after opting in.</p>
+          <div class="links at"><i class="pin" style="top:-4px">5</i><span>Massive FAQ</span><span>Massive License</span><span>Massive Privacy Policy</span></div>
+        </div>
+        <div class="ft at"><i class="pin" style="left:-40px; top:17px">6</i><div class="btn">Decline</div><div class="btn">Accept</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     8 · Just as clear with you
+     ====================================================================== -->
+<section class="slide center" data-sec="For affiliates">
+  <h2>Just as clear with you</h2>
+  <p class="lede">The same openness we give users, we give our affiliates. You should never have to wonder what your traffic did.</p>
+  <div class="grid-3" style="margin-top:52px">
+    <div class="card">
+      <h3>We track everything, and show you</h3>
+      <p>Every click, download, and install you drive is tracked, and every number we see, you see too. No black box, no guessing at your payout.</p>
+    </div>
+    <div class="card">
+      <h3>A portal built for affiliates</h3>
+      <p>Your own dashboard shows what is happening in real time, so you can see what is working and optimize your efforts.</p>
+    </div>
+    <div class="card">
+      <h3>We provide all the creative</h3>
+      <p>Banners, logos, screenshots, fact sheets, copy, and more, ready to use from day one. Spend your time promoting, not producing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     9 · The affiliate portal
+     ====================================================================== -->
+<section class="slide split alt" data-sec="For affiliates" data-meta="Affiliate portal">
+  <div class="text" style="width:620px">
+    <span class="label num" style="margin-bottom:22px">Affiliate portal</span>
+    <h2 style="font-size:64px">Your metrics, every step of the way</h2>
+    <p class="lede" style="font-size:26px">Every affiliate gets a login to the same numbers we look at.</p>
+    <div class="facts">
+      <div><h3>The full funnel</h3><p>Clicks, downloads, installs, and first opens, per app, with the drop-off at every step.</p></div>
+      <div><h3>By code and by campaign</h3><p>Direct downloads and bundled installs side by side, split by tracking code, with utm_ data ready to export.</p></div>
+      <div><h3>By device, in real time</h3><p>See where your traffic lands and what converts, and shift your effort to what works.</p></div>
+    </div>
+  </div>
+  <div class="visual">
+    <img class="portal" src="_assets/clearware-affiliates/full-funnel.png" alt="The affiliate portal: clicks, downloads, installs and first opens for ClickTray, DataTray and PhotoTray, with each stage broken down by device">
+  </div>
+</section>
+
+<!-- ======================================================================
+     10 · Close
+     ====================================================================== -->
+<section class="slide hero close" data-sec="Close" data-nofoot>
+  <svg class="orbit" viewBox="0 0 1000 1000" aria-hidden="true">
+    <circle cx="500" cy="500" r="470" fill="none" stroke="rgba(246,248,249,0.08)" stroke-width="1.5"/>
+    <circle cx="500" cy="500" r="430" fill="none" stroke="rgba(127,178,204,0.45)" stroke-width="2" stroke-dasharray="1 11" stroke-linecap="round" transform="rotate(25 500 500)"/>
+  </svg>
+  <img class="flier" src="_assets/clearware-affiliates/card-datatray.png" alt="" style="left:50px; top:80px">
+  <img class="flier" src="_assets/clearware-affiliates/card-outcast.png" alt="" style="left:100px; top:420px">
+  <img class="flier" src="_assets/clearware-affiliates/card-biztray.png" alt="" style="left:30px; top:770px">
+  <img class="flier" src="_assets/clearware-affiliates/card-clicktray.png" alt="" style="left:1060px; top:-80px">
+  <img class="flier" src="_assets/clearware-affiliates/card-sparktray.png" alt="" style="left:1550px; top:60px">
+  <img class="flier" src="_assets/clearware-affiliates/card-adbolish.png" alt="" style="left:1600px; top:410px">
+  <img class="flier" src="_assets/clearware-affiliates/card-phototray.png" alt="" style="left:1510px; top:770px">
+  <img class="flier" src="_assets/clearware-affiliates/card-cardtray.png" alt="" style="left:520px; top:890px">
+  <div class="stack">
+    <img src="_assets/clearware-affiliates/mark.svg" alt="Clearware" style="width:120px; height:120px; display:block">
+    <h1>Get in early.</h1>
+    <p class="lede">Clearware is new, and the partners who join now grow with it.</p>
+    <span class="cta">Become an affiliate →</span>
+    <p class="reach label">api.clearware.co/affiliates · hello@clearware.co · clearware.co</p>
+  </div>
+</section>
+
+<script>
+  // Icons for the mockups' title bars.
+  const P = { x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>' };
+  document.querySelectorAll('[data-i]').forEach((el) => {
+    el.innerHTML = `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[el.dataset.i] || ''}</svg>`;
+  });
+
+  // The site's section strip on top ("■ 01.2 / About Clearware … meta") and the footer
+  // (logo, page number). Sections are numbered in order of data-sec; slides within them .1, .2…
+  const slides = [...document.querySelectorAll('.slide:not([data-hidden])')];
+  let sec = 0, sub = 0, last = null;
+  slides.forEach((s, i) => {
+    if (s.hasAttribute('data-nofoot')) return;
+    const name = s.dataset.sec;
+    if (name !== last) { sec++; sub = 0; last = name; }
+    sub++;
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    bar.innerHTML = `<span class="sec"><i class="sq"></i><b>${String(sec).padStart(2, '0')}.${sub}</b><span>/ ${name}</span></span><span>${s.dataset.meta || 'Clearware affiliate program'}</span>`;
+    s.appendChild(bar);
+    const f = document.createElement('div');
+    f.className = 'foot';
+    f.innerHTML = `<img src="_assets/clearware-affiliates/logo-nav.png" alt="Clearware"><span>${String(i + 1).padStart(2, '0')}</span>`;
+    s.appendChild(f);
+  });
+</script>
+</body>
+</html>

@@ -101,6 +101,12 @@ export function socialPostsPlugin(root: string) {
         rows: typeof rows === 'string' ? [] : rows,
       }
     })
+    // A first name alone ("Ana") is the author whose full name starts with it, if only one does, so their posts stay together.
+    const names = [...new Set(writers.flatMap((w) => w.rows.map((r) => r.author)))]
+    for (const r of writers.flatMap((w) => w.rows)) {
+      const full = r.author.includes(' ') ? [] : names.filter((n) => n.startsWith(`${r.author} `))
+      if (full.length === 1) r.author = full[0]
+    }
     const files = Object.values(plan).flatMap((p) => (p.file && imageFile(p.file) ? [p.file] : []))
     const authors = Object.fromEntries(
       Object.entries(readJson<Record<string, AuthorProfile>>(path.join(root, 'authors.json'), {})).map(([k, a]) => [

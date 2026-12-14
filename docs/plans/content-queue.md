@@ -6,8 +6,8 @@ and the nav calls it Content Queue.
 ## What it's for
 
 Social Posts says where each ghostwritten post's image stands. This page shows the same posts as they'll look once
-they're out: each one as a post in LinkedIn's light feed, with the author's photo, name and headline, the text cut at
-three lines with "…more", the image and the action bar. Nobody has reacted yet, so there's no counts row.
+they're out: each one as a post in LinkedIn's light feed, with the author's photo, name and headline, the whole text
+(as the feed shows it once "…more" is opened), the image and the action bar. Nobody has reacted yet, so there's no counts row.
 
 ## Using it
 
@@ -20,7 +20,6 @@ three lines with "…more", the image and the action bar. Nobody has reacted yet
   - the date, the sheet and row, and where the image stands;
   - a note when the card isn't what went or will go out;
   - links to the post in Social Posts and, once it's live, on LinkedIn.
-- **"…more"** opens a post's full text, as in the feed.
 
 ## The image
 

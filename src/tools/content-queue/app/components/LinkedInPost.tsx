@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useState } from "react";
 import {
   ChatText,
   DotsThree,
@@ -35,40 +35,11 @@ function Commentary({ text }: { text: string }) {
   );
 }
 
-/** Three lines, then "…more", as the feed shows a post until it's opened. */
-function ClampedText({ text }: { text: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState(false);
-  const [overflows, setOverflows] = useState(false);
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el || open) return;
-    const measure = () => setOverflows(el.scrollHeight > el.clientHeight + 1);
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [text, open]);
-
+/** The whole post, as the feed shows it once "…more" is opened: the queue is for reading them. */
+function PostText({ text }: { text: string }) {
   return (
-    <div className="relative px-4 pt-2" style={{ fontSize: 14, lineHeight: "20px", color: TEXT }}>
-      <div
-        ref={ref}
-        className="whitespace-pre-wrap break-words"
-        // Cut at three lines without the browser's own ellipsis: "…more" stands in for it.
-        style={open ? undefined : { maxHeight: 60, overflow: "hidden" }}
-      >
-        <Commentary text={text} />
-      </div>
-      {overflows && !open && (
-        <button
-          onClick={() => setOpen(true)}
-          className="absolute bottom-0 right-4 bg-white pl-1 hover:underline"
-          style={{ color: DIM, fontSize: 14, lineHeight: "20px" }}
-        >
-          …more
-        </button>
-      )}
+    <div className="whitespace-pre-wrap break-words px-4 pt-2" style={{ fontSize: 14, lineHeight: "20px", color: TEXT }}>
+      <Commentary text={text} />
     </div>
   );
 }
@@ -172,7 +143,7 @@ export function LinkedInPost({
         </span>
       </div>
 
-      <ClampedText text={text} />
+      <PostText text={text} />
       {image ? <PostImage key={image} src={image} onError={onImageError} /> : <div className="h-2" />}
 
       <div className="mx-4 flex items-center justify-between py-1" style={{ borderTop: `1px solid ${RULE}`, marginTop: 4 }}>

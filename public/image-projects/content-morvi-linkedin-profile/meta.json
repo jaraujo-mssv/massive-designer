@@ -1,0 +1,83 @@
+{
+  "id": "content-morvi-linkedin-profile",
+  "title": "Morvi's profile: Account Executive at Massive",
+  "description": "Morvi Chaturvedi's LinkedIn profile as one floating window on a plain soft-orange ground, set in Inter like LinkedIn's own type: her photo, name and headline, then Experience with Account Executive at Massive, Oct 2026 to the present.",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": null,
+  "status": "draft",
+  "tags": [
+    "content",
+    "linkedin",
+    "profile",
+    "hiring",
+    "morvi-chaturvedi"
+  ],
+  "source": "A screenshot of her LinkedIn profile, sent by the user on 2026-12-11: the headline, the Experience entry and the photo (her full-size LinkedIn photo, sent 2026-12-11). The other photo option is the real one she gave for the team shoot.",
+  "width": 1920,
+  "height": 1080,
+  "fields": [
+    {
+      "id": "photo",
+      "label": "Photo",
+      "type": "image",
+      "default": "assets/avatar-linkedin.jpg",
+      "options": [
+        {
+          "value": "assets/avatar-linkedin.jpg",
+          "label": "Her LinkedIn photo"
+        },
+        {
+          "value": "assets/avatar-studio.jpg",
+          "label": "Her team-shoot reference"
+        }
+      ],
+      "hint": "Square; shown in a circle."
+    },
+    {
+      "id": "name",
+      "label": "Name",
+      "type": "text",
+      "default": "Morvi Chaturvedi"
+    },
+    {
+      "id": "headline",
+      "label": "Headline",
+      "type": "text",
+      "default": "Account Executive @ Massive",
+      "hint": "As on the profile; break the line where it reads best."
+    },
+    {
+      "id": "struck",
+      "label": "Crossed-out role",
+      "type": "text",
+      "default": "Fast-talker",
+      "hint": "Struck through beside her title; empty hides it. Ideas from the post: Fast-talker, Events Manager, Talks too fast, Speaker (2× speed), Chief Overthinker."
+    },
+    {
+      "id": "role",
+      "label": "Role",
+      "type": "text",
+      "default": "Account Executive"
+    },
+    {
+      "id": "company",
+      "label": "Company",
+      "type": "text",
+      "default": "Massive"
+    },
+    {
+      "id": "dates",
+      "label": "Dates",
+      "type": "text",
+      "default": "Oct 2026 - Present · 3 mos"
+    },
+    {
+      "id": "badge",
+      "label": "Badge",
+      "type": "text",
+      "default": "Present"
+    }
+  ]
+}

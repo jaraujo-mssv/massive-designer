@@ -1,0 +1,72 @@
+{
+  "id": "content-noori-word-of-mouth",
+  "title": "Noori Candles: India to Sri Lanka to Dubai",
+  "description": "Morvi's first word-of-mouth orders for Noori Candles on a plain map, horizontal: India, then Sri Lanka, then Dubai, the route in the dusty rose of her candle labels, one of her own candle photos at the start, and the post's first line on its own card. Generic on purpose: no Massive look or logo.",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": null,
+  "status": "draft",
+  "tags": [
+    "content",
+    "linkedin",
+    "map",
+    "noori-candles",
+    "morvi-chaturvedi"
+  ],
+  "source": "Morvi's post (week of Dec 14): a friend's recommendation brought an order from Sri Lanka, which brought one from Dubai. The photo is hers (Desktop/Morvi - LI Photos, 08: the lit aubade with rose quartz).",
+  "width": 1920,
+  "height": 1080,
+  "fields": [
+    {
+      "id": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "There’s no such thing\nas a small customer",
+      "hint": "The post's first line, two short lines; empty hides it."
+    },
+    {
+      "id": "photo",
+      "label": "Photo",
+      "type": "image",
+      "default": "assets/candle-aubade.jpg",
+      "hint": "Square; one of her candles."
+    },
+    {
+      "id": "place1",
+      "label": "Stop 1",
+      "type": "text",
+      "default": "India"
+    },
+    {
+      "id": "line1",
+      "label": "Stop 1 line",
+      "type": "text",
+      "default": "At 20, selling\nmy own candles"
+    },
+    {
+      "id": "place2",
+      "label": "Stop 2",
+      "type": "text",
+      "default": "Sri Lanka"
+    },
+    {
+      "id": "line2",
+      "label": "Stop 2 line",
+      "type": "text",
+      "default": "My first order by\nword of mouth"
+    },
+    {
+      "id": "place3",
+      "label": "Stop 3",
+      "type": "text",
+      "default": "Dubai"
+    },
+    {
+      "id": "line3",
+      "label": "Stop 3 line",
+      "type": "text",
+      "default": "She told someone,\nwho wrote to me next"
+    }
+  ]
+}

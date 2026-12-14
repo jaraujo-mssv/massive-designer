@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Morvi's profile: Account Executive at Massive</title>
+    <link rel="stylesheet" href="../_brand/massive.css" />
+    <style>
+      /* Morvi's LinkedIn profile as one floating window, from the user's screenshot (2026-12-11): the top card (photo,
+         name, headline) on white, then the Experience card on the profile's grey page, with the Massive mark in its
+         dark tile and the "Present" pill. Horizontal, on the plain soft-orange ground (no grid), plain window chrome.
+         Inter (SIL OFL, from assets/) stands in for LinkedIn's system type, in LinkedIn's weights and greys. */
+      @font-face {
+        font-family: "Inter UI";
+        src: url("assets/inter.woff2") format("woff2");
+        font-weight: 400 700;
+      }
+      #canvas {
+        width: 1920px;
+        height: 1080px;
+        font-family: "Inter UI", sans-serif;
+        --ink: rgba(0, 0, 0, 0.9);
+        --dim: rgba(0, 0, 0, 0.6);
+        --line: rgba(0, 0, 0, 0.12);
+        --hair: rgba(0, 0, 0, 0.08);
+        --chrome: #f7f6f5;
+        --page: #f4f2ee;
+        color: var(--ink);
+      }
+      .stage {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+      }
+      .window {
+        width: 1600px;
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow:
+          0 44px 100px rgba(23, 22, 21, 0.16),
+          0 10px 28px rgba(23, 22, 21, 0.08);
+      }
+      .titlebar {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        height: 64px;
+        padding: 0 30px;
+        background: var(--chrome);
+        border-bottom: 1px solid var(--hair);
+      }
+      .titlebar b {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: rgba(23, 22, 21, 0.14);
+      }
+
+      /* The top card. */
+      .top {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        padding: 48px 64px 52px;
+        border-bottom: 1px solid var(--hair);
+      }
+      .avatar {
+        flex-shrink: 0;
+        width: 168px;
+        height: 168px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      .name {
+        font-size: 68px;
+        font-weight: 600;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+      }
+      .headline {
+        margin-top: 10px;
+        font-size: 38px;
+        font-weight: 400;
+        line-height: 1.4;
+        white-space: pre-line;
+      }
+
+      /* The Experience card. */
+      .page {
+        padding: 48px 56px 56px;
+        background: var(--page);
+      }
+      .card {
+        padding: 48px 60px 56px;
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+      }
+      .card h2 {
+        font-size: 56px;
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+      }
+      .job {
+        display: flex;
+        align-items: flex-start;
+        gap: 36px;
+        margin-top: 40px;
+      }
+      .tile {
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        width: 144px;
+        height: 144px;
+        border-radius: 16px;
+        background: radial-gradient(circle at 50% 62%, #3a1a17 0%, #120d10 62%, #0a0a0f 100%);
+      }
+      .tile img {
+        width: 84px;
+      }
+      .what {
+        flex: 1;
+        min-width: 0;
+      }
+      /* The title line: the real title, then the crossed-out one beside it, struck in the brand red; empty hides it.
+         The strike is drawn a touch above a line-through's height, which would hide a hyphen ("Fast-talker"). */
+      .title {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        column-gap: 28px;
+      }
+      .struck {
+        position: relative;
+        font-size: 48px;
+        font-weight: 600;
+        line-height: 1.2;
+        color: rgba(0, 0, 0, 0.38);
+      }
+      .struck::after {
+        content: "";
+        position: absolute;
+        left: -6px;
+        right: -6px;
+        top: 0.55em;
+        height: 5px;
+        border-radius: 3px;
+        background: var(--m-paper-red);
+      }
+      .struck:empty {
+        display: none;
+      }
+      .role {
+        font-size: 48px;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+      .company {
+        margin-top: 6px;
+        font-size: 40px;
+        line-height: 1.3;
+      }
+      .dates {
+        margin-top: 4px;
+        font-size: 38px;
+        line-height: 1.3;
+        color: var(--dim);
+      }
+      .pill {
+        flex-shrink: 0;
+        padding: 8px 22px;
+        border-radius: 12px;
+        background: #ddf2f5;
+        color: #1f4045;
+        font-size: 34px;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas" class="soft-orange">
+      <div class="stage">
+        <div class="window">
+          <div class="titlebar"><b></b><b></b><b></b></div>
+          <div class="top">
+            <img class="avatar" src="assets/avatar-linkedin.jpg" alt="" data-field-src="photo" />
+            <div>
+              <div class="name" data-field="name">Morvi Chaturvedi</div>
+              <div class="headline" data-field="headline">Account Executive @ Massive</div>
+            </div>
+          </div>
+          <div class="page">
+            <div class="card">
+              <h2>Experience</h2>
+              <div class="job">
+                <div class="tile"><img src="../_brand/icon-massive.svg" alt="" /></div>
+                <div class="what">
+                  <div class="title">
+                    <div class="role" data-field="role">Account Executive</div>
+                    <div class="struck" data-field="struck">Fast-talker</div>
+                  </div>
+                  <div class="company" data-field="company">Massive</div>
+                  <div class="dates" data-field="dates">Oct 2026 - Present · 3 mos</div>
+                </div>
+                <div class="pill" data-field="badge">Present</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="../_lib/image-kit.js"></script>
+  </body>
+</html>

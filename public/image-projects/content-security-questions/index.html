@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1200, height=1052" />
+    <title>Security questions, honest answers not included</title>
+    <link rel="stylesheet" href="../_brand/massive.css" />
+    <style>
+      /* A Windows 10 account dialog, drawn at the reference screenshot's own pixel sizes (600×526) and zoomed 2×.
+         Selawik is Microsoft's open-source stand-in for Segoe UI; the light heading uses its variable build. */
+      @font-face { font-family: "Selawik"; src: url("assets/selawik-400.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Selawik"; src: url("assets/selawik-600.woff2") format("woff2"); font-weight: 600; }
+      @font-face { font-family: "Selawik Light"; src: url("assets/selawik-variable.ttf") format("truetype"); font-weight: 300; }
+
+      #canvas {
+        width: 1200px;
+        height: 1052px;
+        background: #fff;
+        overflow: hidden;
+      }
+      .win {
+        zoom: 2;
+        position: absolute;
+        inset: 0 auto auto 0;
+        width: 600px;
+        height: 526px;
+        box-sizing: border-box;
+        border: 1px solid #4ca1e1;
+        border-top: 0;
+        background: #fff;
+        font-family: "Selawik", sans-serif;
+        color: #000;
+        -webkit-font-smoothing: antialiased;
+      }
+      .bar {
+        position: absolute;
+        left: -1px;
+        right: -1px;
+        top: 0;
+        height: 36px;
+        background: #0078d7;
+        box-shadow: inset 0 1px 0 #1988d8;
+      }
+      .bar .title {
+        position: absolute;
+        left: 14px;
+        top: 9px;
+        font-size: 13.5px;
+        line-height: 18px;
+        color: #fff;
+      }
+      .bar svg { position: absolute; left: 567px; top: 13px; }
+
+      h1 {
+        position: absolute;
+        left: 41px;
+        top: 52px;
+        margin: 0;
+        font-family: "Selawik Light", "Selawik", sans-serif;
+        font-variation-settings: "wght" 300;
+        font-weight: 300;
+        font-size: 27px;
+        line-height: 36px;
+        letter-spacing: 0;
+      }
+      .sub {
+        position: absolute;
+        left: 41px;
+        top: 118px;
+        font-size: 16.5px;
+        font-weight: 600;
+        line-height: 20px;
+      }
+      .box {
+        position: absolute;
+        left: 42px;
+        width: 435px;
+        height: 36px;
+        box-sizing: border-box;
+        border: 2px solid #8e8e8e;
+        background: #fff;
+        padding: 0 42px 0 8px;
+        font-size: 17px;
+        line-height: 32px;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+      .box.q { color: #666; }
+      .box.q span { display: block; overflow: hidden; }
+      .box.a { color: #000; padding-left: 11px; }
+      .box.a:empty::before { content: "Your answer"; color: #666; }
+      .box svg { position: absolute; right: 11px; top: 14px; }
+      .btn {
+        position: absolute;
+        top: 467px;
+        width: 136px;
+        height: 36px;
+        font-size: 17px;
+        line-height: 34px;
+        text-align: center;
+      }
+      .btn.finish { left: 248px; background: #0078d7; color: #fff; }
+      .btn.cancel { left: 398px; background: #cccccc; color: #000; }
+    </style>
+  </head>
+  <body>
+    <div id="canvas">
+      <div class="win">
+        <div class="bar">
+          <div class="title" data-field="window">Account settings</div>
+          <svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="#fff" stroke-width="1"><path d="M.5.5l10 10M10.5.5l-10 10"/></svg>
+        </div>
+        <h1 data-field="heading">Update your security questions</h1>
+        <div class="sub" data-field="intro">In case you forget your password</div>
+
+        <div class="box q" style="top: 154px"><span data-field="q1">What was your first pet’s name?</span><svg width="12" height="7" viewBox="0 0 12 7" fill="none" stroke="#6a6a6a" stroke-width="1"><path d="M.5.5l5.5 5.5 5.5-5.5"/></svg></div>
+        <div class="box a" style="top: 204px" data-field="a1">Purple lasagna Tuesday</div>
+        <div class="box q" style="top: 254px"><span data-field="q2">What was your childhood nickname?</span><svg width="12" height="7" viewBox="0 0 12 7" fill="none" stroke="#6a6a6a" stroke-width="1"><path d="M.5.5l5.5 5.5 5.5-5.5"/></svg></div>
+        <div class="box a" style="top: 304px" data-field="a2">Seventeen blue umbrellas</div>
+        <div class="box q" style="top: 354px"><span data-field="q3">What’s the name of the city where your parents met?</span><svg width="12" height="7" viewBox="0 0 12 7" fill="none" stroke="#6a6a6a" stroke-width="1"><path d="M.5.5l5.5 5.5 5.5-5.5"/></svg></div>
+        <div class="box a" style="top: 404px" data-field="a3">My toaster hums jazz</div>
+
+        <div class="btn finish">Finish</div>
+        <div class="btn cancel">Cancel</div>
+      </div>
+    </div>
+    <script src="../_lib/image-kit.js"></script>
+  </body>
+</html>

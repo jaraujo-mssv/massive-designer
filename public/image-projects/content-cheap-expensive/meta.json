@@ -1,0 +1,70 @@
+{
+  "id": "content-cheap-expensive",
+  "title": "Cheap = expensive",
+  "description": "Why the cheap vendor costs more: five cheap requests (two failed, two bot pages, one usable) add up to more than one pricier request that works. Dollar signs only, no real prices.",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": null,
+  "status": "draft",
+  "tags": [
+    "content",
+    "linkedin",
+    "web-data",
+    "pricing",
+    "jason-gellman"
+  ],
+  "source": "Gellman's post (week of Dec 14): \"Cheap is expensive, as the old saying goes\", and his note on the image: retries and bot pages are what make the cheaper vendor cost more. The number of tries and the dollar signs are an illustration, not measured figures.",
+  "width": 1080,
+  "height": 1080,
+  "fields": [
+    {
+      "id": "cheap",
+      "label": "First card",
+      "type": "text",
+      "default": "Cheap data",
+      "hint": "Two or three words."
+    },
+    {
+      "id": "pricey",
+      "label": "Second card",
+      "type": "text",
+      "default": "“Expensive” data",
+      "hint": "Two or three words."
+    },
+    {
+      "id": "per",
+      "label": "Price unit",
+      "type": "text",
+      "default": "per request"
+    },
+    {
+      "id": "failed",
+      "label": "Failed try",
+      "type": "text",
+      "default": "Failed",
+      "hint": "One or two words."
+    },
+    {
+      "id": "bot",
+      "label": "Blocked try",
+      "type": "text",
+      "default": "Bot page",
+      "hint": "One or two words."
+    },
+    {
+      "id": "ok",
+      "label": "Good try",
+      "type": "text",
+      "default": "Usable",
+      "hint": "One or two words."
+    },
+    {
+      "id": "total",
+      "label": "Total line",
+      "type": "text",
+      "default": "Cost of one usable page",
+      "hint": "Up to about 28 characters."
+    }
+  ]
+}

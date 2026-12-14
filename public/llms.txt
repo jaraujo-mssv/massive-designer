@@ -427,6 +427,7 @@ Finished designs, which can also be re-rendered with changes. Each link lists th
 
 - $21.4 billion and 5 minutes (`content-split-numbers`, 1440×1080): https://massive-designer.up.railway.app/api/images?id=content-split-numbers
 - 195+ countries (`milestone-195-countries`, 1080×1350): https://massive-designer.up.railway.app/api/images?id=milestone-195-countries
+- A 6-month project, rewritten in 3 days (`content-six-months-three-days`, 1920×1080): https://massive-designer.up.railway.app/api/images?id=content-six-months-three-days
 - Accept or decline (cartoon) (`content-msa-mugging-cartoon`, 1080×1440): https://massive-designer.up.railway.app/api/images?id=content-msa-mugging-cartoon
 - Adding machine and a notched shield (`content-adding-machine-shield`, 1080×1440): https://massive-designer.up.railway.app/api/images?id=content-adding-machine-shield
 - Agent memory: new repos a month (`content-agent-memory-growth`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-agent-memory-growth
@@ -438,6 +439,7 @@ Finished designs, which can also be re-rendered with changes. Each link lists th
 - AIDHD: a definition (AI) (`content-aidhd-definition-ai`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-aidhd-definition-ai
 - API in a few lines (`product-code-snippet`, 1920×1080): https://massive-designer.up.railway.app/api/images?id=product-code-snippet
 - Ask before doing: agent approval (`content-ask-before-doing`, 1080×1350): https://massive-designer.up.railway.app/api/images?id=content-ask-before-doing
+- Before and after: the leaky boat and the new one (`content-rewrite-boat-cartoon`, 1376×768): https://massive-designer.up.railway.app/api/images?id=content-rewrite-boat-cartoon
 - Black October: 3x and 5x (`content-black-october`, 1080×1350): https://massive-designer.up.railway.app/api/images?id=content-black-october
 - Blog: Hotel Prices Without a Browser (`blog-radisson-hotel-prices`, 1376×768): https://massive-designer.up.railway.app/api/images?id=blog-radisson-hotel-prices
 - Brunch: the croissant (café angle) (`events-brunch-cafe-croissant`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=events-brunch-cafe-croissant
@@ -451,6 +453,7 @@ Finished designs, which can also be re-rendered with changes. Each link lists th
 - Brunch: the tray (café angle) (`events-brunch-cafe-tray`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=events-brunch-cafe-tray
 - Built to answer, built to be watched (`content-answers-vs-media`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-answers-vs-media
 - Chalkboard menu: wings with blue cheese sauce (`content-wings-chalkboard`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-wings-chalkboard
+- Cheap = expensive (`content-cheap-expensive`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-cheap-expensive
 - Claude took 14 minutes to read a website (`content-claude-14-minutes`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-claude-14-minutes
 - Code reviews per week (`code-reviews-weekly-square`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=code-reviews-weekly-square
 - Code reviews: the last 15 months (`code-reviews-recent-square`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=code-reviews-recent-square
@@ -458,6 +461,7 @@ Finished designs, which can also be re-rendered with changes. Each link lists th
 - Company card: Centered (`company-card-centered`, 1920×1080): https://massive-designer.up.railway.app/api/images?id=company-card-centered
 - Cumulative code reviews: humans and the review bot (`code-reviews-cumulative-square`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=code-reviews-cumulative-square
 - Designed to be deleted (`content-designed-to-be-deleted`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-designed-to-be-deleted
+- Don't repeat yourself: Wikipedia popup (`content-wikipedia-dry-popup`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-wikipedia-dry-popup
 - Everything I know about Irish food (`content-irish-food-map`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-irish-food-map
 - Everything I know about Irish food (AI) (`content-irish-food-map-ai`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-irish-food-map-ai
 - Feature spotlight: Residential proxies (`product-residential-proxies`, 1080×1350): https://massive-designer.up.railway.app/api/images?id=product-residential-proxies
@@ -504,13 +508,16 @@ Finished designs, which can also be re-rendered with changes. Each link lists th
 - Love Letter, May 2000 (`content-love-letter-2000`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-love-letter-2000
 - Massive avatar (`avatar-massive`, 400×400): https://massive-designer.up.railway.app/api/images?id=avatar-massive
 - Merch: the T-shirts, worn (`merch-tees-worn`, 1200×630): https://massive-designer.up.railway.app/api/images?id=merch-tees-worn
+- Morvi's profile: Account Executive at Massive (`content-morvi-linkedin-profile`, 1920×1080): https://massive-designer.up.railway.app/api/images?id=content-morvi-linkedin-profile
 - Most alerts didn’t need a closer look (`content-soc-alerts`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-soc-alerts
 - No brand loyalty: AI coding tools (`content-coding-tools-switch`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-coding-tools-switch
+- Noori Candles: India to Sri Lanka to Dubai (`content-noori-word-of-mouth`, 1920×1080): https://massive-designer.up.railway.app/api/images?id=content-noori-word-of-mouth
 - One repo that connects to all my other repos (`content-hub-repo`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-hub-repo
 - Open Graph image: three windows (`og-image-three`, 1200×630): https://massive-designer.up.railway.app/api/images?id=og-image-three
 - Pull requests merged per week (`code-reviews-prs-merged-square`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=code-reviews-prs-merged-square
 - Scam is a strong word (cartoon) (`content-scam-strong-word-cartoon`, 1080×1440): https://massive-designer.up.railway.app/api/images?id=content-scam-strong-word-cartoon
 - Scrum, with robots (cartoon) (`content-scrum-robots-cartoon`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-scrum-robots-cartoon
+- Security questions, honest answers not included (`content-security-questions`, 1200×1052): https://massive-designer.up.railway.app/api/images?id=content-security-questions
 - Sent back to a building (`content-sent-back-to-a-building`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-sent-back-to-a-building
 - Smartphones and decision thoughtfulness (`content-smartphone-thoughtfulness`, 1440×1080): https://massive-designer.up.railway.app/api/images?id=content-smartphone-thoughtfulness
 - Spreadsheet turning to dust (meme) (`content-spreadsheet-dust-meme`, 1080×1440): https://massive-designer.up.railway.app/api/images?id=content-spreadsheet-dust-meme
@@ -540,3 +547,4 @@ Finished designs, which can also be re-rendered with changes. Each link lists th
 - Who decides the workday (`content-two-calendars`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-two-calendars
 - Why AEO is the new SEO (`content-aeo-still`, 1080×1350): https://massive-designer.up.railway.app/api/images?id=content-aeo-still
 - X header (`banner-x`, 1500×500): https://massive-designer.up.railway.app/api/images?id=banner-x
+- Your codebase and the function nobody understands (`content-ai-code-dependency`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-ai-code-dependency

@@ -1,0 +1,39 @@
+{
+  "id": "content-ai-code-dependency",
+  "title": "Your codebase and the function nobody understands",
+  "description": "Gianni's post on \"bespoke technical debt\" as xkcd's Dependency: the whole codebase standing on one clean function AI wrote that nobody on the team understands.",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": null,
+  "status": "draft",
+  "tags": [
+    "content",
+    "linkedin",
+    "meme",
+    "xkcd",
+    "ai",
+    "technical-debt",
+    "gianni-massi"
+  ],
+  "source": "xkcd 2347, Dependency, by Randall Munroe (xkcd.com/2347, CC BY-NC 2.5), sent by the user on 2026-12-11, with its two captions and frame erased and rewritten from Gianni's post (week of Dec 14). Lettering: xkcd Script (github.com/ipython/xkcd-font, CC BY-NC 3.0).",
+  "width": 1080,
+  "height": 1080,
+  "fields": [
+    {
+      "id": "top",
+      "label": "Over the brace",
+      "type": "text",
+      "default": "Your entire\ncodebase",
+      "hint": "What the whole tower is; one or two short lines, shown in capitals."
+    },
+    {
+      "id": "note",
+      "label": "Note",
+      "type": "text",
+      "default": "A clean function\nAI wrote three\nmonths ago that\nnobody on the\nteam actually\nunderstands",
+      "hint": "The one small block holding it all up; six lines of up to 16 characters, so it ends where the arrow starts."
+    }
+  ],
+  "scale": 1
+}

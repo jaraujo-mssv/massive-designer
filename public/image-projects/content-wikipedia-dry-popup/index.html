@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1080" />
+    <title>Don't repeat yourself: Wikipedia popup</title>
+    <link rel="stylesheet" href="../_brand/massive.css" />
+    <style>
+      /* A Wikipedia article as a popup window on a desktop: only the logo, the title and the first paragraph, in
+         Wikipedia's own colours. Gelasio and Arimo (both OFL) stand in for Georgia and Arial, with the same letter
+         widths, so it renders the same everywhere. */
+      @font-face {
+        font-family: "Arimo";
+        font-weight: 400 700;
+        src: url("assets/arimo.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Gelasio";
+        font-weight: 400;
+        src: url("assets/gelasio.woff2") format("woff2");
+      }
+      #canvas {
+        width: 1080px;
+        height: 1080px;
+        background: #4b2a6b;
+      }
+      .wallpaper {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .popup {
+        position: absolute;
+        left: 70px;
+        right: 70px;
+        top: 50%;
+        transform: translateY(-50%);
+        overflow: hidden;
+        background: #ffffff;
+        border-radius: 26px;
+        box-shadow:
+          0 0 0 1px rgba(18, 12, 44, 0.22),
+          0 18px 40px rgba(18, 12, 44, 0.28),
+          0 50px 110px rgba(18, 12, 44, 0.5);
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        height: 66px;
+        padding: 0 28px;
+        background: #f3f3f5;
+        border-bottom: 1px solid #dcdce0;
+      }
+      .bar i {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+      }
+      .page {
+        padding: 44px 56px 58px;
+        color: #202122;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .logo .globe {
+        height: 92px;
+      }
+      .logo .wordmark {
+        height: 42px;
+      }
+      .title {
+        margin-top: 34px;
+        padding-bottom: 18px;
+        border-bottom: 2px solid #a2a9b1;
+        font-family: Gelasio, Georgia, serif;
+        font-size: 70px;
+        line-height: 1.15;
+        color: #101418;
+      }
+      .text {
+        margin-top: 30px;
+        font-family: Arimo, Arial, sans-serif;
+        font-size: 37px;
+        line-height: 1.55;
+      }
+      .text a {
+        color: #3366cc;
+      }
+      .text b {
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas">
+      <img class="wallpaper" src="assets/wallpaper.webp" alt="" />
+      <div class="popup">
+        <div class="bar">
+          <i style="background: #ff5f57"></i>
+          <i style="background: #febc2e"></i>
+          <i style="background: #28c840"></i>
+        </div>
+        <div class="page">
+          <div class="logo">
+            <img class="globe" src="assets/wikipedia-globe.svg" alt="" />
+            <img class="wordmark" src="assets/wikipedia-wordmark.svg" alt="Wikipedia" />
+          </div>
+          <div class="title" data-field="title">Don't repeat yourself</div>
+          <div class="text" id="text"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      // The paragraph's links and bold come from marks in the field: [link] and **bold**.
+      window.onFields = ({ text }) => {
+        const el = document.getElementById("text");
+        el.replaceChildren(
+          ...String(text ?? "")
+            .split(/(\[[^\]]+\]|\*\*.+?\*\*)/)
+            .map((part) => {
+              const mark = part.match(/^\[(.+)\]$/) ? "a" : part.match(/^\*\*(.+)\*\*$/) ? "b" : null;
+              if (!mark) return document.createTextNode(part);
+              const node = document.createElement(mark);
+              node.textContent = mark === "a" ? part.slice(1, -1) : part.slice(2, -2);
+              return node;
+            }),
+        );
+        // A longer paragraph gets smaller type, so the window stays on the desktop.
+        const popup = document.querySelector(".popup");
+        for (let size = 37; size >= 22; size--) {
+          el.style.fontSize = `${size}px`;
+          if (popup.offsetHeight <= 940) break;
+        }
+      };
+    </script>
+    <script src="../_lib/image-kit.js"></script>
+  </body>
+</html>

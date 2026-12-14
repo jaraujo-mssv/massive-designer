@@ -1477,6 +1477,51 @@
       "thumb": "/image-projects/content-ai-answers/thumb.jpg"
     },
     {
+      "id": "content-ai-code-dependency",
+      "title": "Your codebase and the function nobody understands",
+      "description": "Gianni's post on \"bespoke technical debt\" as xkcd's Dependency: the whole codebase standing on one clean function AI wrote that nobody on the team understands.",
+      "group": "massive",
+      "category": "content",
+      "template": null,
+      "series": null,
+      "status": "draft",
+      "tags": [
+        "content",
+        "linkedin",
+        "meme",
+        "xkcd",
+        "ai",
+        "technical-debt",
+        "gianni-massi"
+      ],
+      "source": "xkcd 2347, Dependency, by Randall Munroe (xkcd.com/2347, CC BY-NC 2.5), sent by the user on 2026-12-11, with its two captions and frame erased and rewritten from Gianni's post (week of Dec 14). Lettering: xkcd Script (github.com/ipython/xkcd-font, CC BY-NC 3.0).",
+      "width": 1080,
+      "height": 1080,
+      "scale": 1,
+      "format": "square",
+      "formats": null,
+      "updated": "2026-12-11T19:49:29.017Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "top",
+          "label": "Over the brace",
+          "type": "text",
+          "default": "Your entire\ncodebase",
+          "hint": "What the whole tower is; one or two short lines, shown in capitals."
+        },
+        {
+          "id": "note",
+          "label": "Note",
+          "type": "text",
+          "default": "A clean function\nAI wrote three\nmonths ago that\nnobody on the\nteam actually\nunderstands",
+          "hint": "The one small block holding it all up; six lines of up to 16 characters, so it ends where the arrow starts."
+        }
+      ],
+      "path": "/image-projects/content-ai-code-dependency/index.html",
+      "thumb": "/image-projects/content-ai-code-dependency/thumb.jpg"
+    },
+    {
       "id": "content-ai-code-review",
       "title": "AI code: who will review it?",
       "description": "“AI is making code faster to produce. Who will review it?” on the light register, no logo, over a bright office photo (a laptop on a code-review page and a pull-request tile on the left), the question on the red brush stroke, then three findings from the Linux Foundation in white cards with red pills: 59%, 52% and 1 in 4.",
@@ -2195,6 +2240,83 @@
       ],
       "path": "/image-projects/content-blog-quote/index.html",
       "thumb": "/image-projects/content-blog-quote/thumb.jpg"
+    },
+    {
+      "id": "content-cheap-expensive",
+      "title": "Cheap = expensive",
+      "description": "Why the cheap vendor costs more: five cheap requests (two failed, two bot pages, one usable) add up to more than one pricier request that works. Dollar signs only, no real prices.",
+      "group": "massive",
+      "category": "content",
+      "template": null,
+      "series": null,
+      "status": "draft",
+      "tags": [
+        "content",
+        "linkedin",
+        "web-data",
+        "pricing",
+        "jason-gellman"
+      ],
+      "source": "Gellman's post (week of Dec 14): \"Cheap is expensive, as the old saying goes\", and his note on the image: retries and bot pages are what make the cheaper vendor cost more. The number of tries and the dollar signs are an illustration, not measured figures.",
+      "width": 1080,
+      "height": 1080,
+      "scale": 2,
+      "format": "square",
+      "formats": null,
+      "updated": "2026-12-14T12:43:32.600Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "cheap",
+          "label": "First card",
+          "type": "text",
+          "default": "Cheap data",
+          "hint": "Two or three words."
+        },
+        {
+          "id": "pricey",
+          "label": "Second card",
+          "type": "text",
+          "default": "“Expensive” data",
+          "hint": "Two or three words."
+        },
+        {
+          "id": "per",
+          "label": "Price unit",
+          "type": "text",
+          "default": "per request"
+        },
+        {
+          "id": "failed",
+          "label": "Failed try",
+          "type": "text",
+          "default": "Failed",
+          "hint": "One or two words."
+        },
+        {
+          "id": "bot",
+          "label": "Blocked try",
+          "type": "text",
+          "default": "Bot page",
+          "hint": "One or two words."
+        },
+        {
+          "id": "ok",
+          "label": "Good try",
+          "type": "text",
+          "default": "Usable",
+          "hint": "One or two words."
+        },
+        {
+          "id": "total",
+          "label": "Total line",
+          "type": "text",
+          "default": "Cost of one usable page",
+          "hint": "Up to about 28 characters."
+        }
+      ],
+      "path": "/image-projects/content-cheap-expensive/index.html",
+      "thumb": "/image-projects/content-cheap-expensive/thumb.jpg"
     },
     {
       "id": "content-claude-14-minutes",
@@ -3556,6 +3678,96 @@
       "thumb": "/image-projects/content-members-only-rope/thumb.jpg"
     },
     {
+      "id": "content-morvi-linkedin-profile",
+      "title": "Morvi's profile: Account Executive at Massive",
+      "description": "Morvi Chaturvedi's LinkedIn profile as one floating window on a plain soft-orange ground, set in Inter like LinkedIn's own type: her photo, name and headline, then Experience with Account Executive at Massive, Oct 2026 to the present.",
+      "group": "massive",
+      "category": "content",
+      "template": null,
+      "series": null,
+      "status": "draft",
+      "tags": [
+        "content",
+        "linkedin",
+        "profile",
+        "hiring",
+        "morvi-chaturvedi"
+      ],
+      "source": "A screenshot of her LinkedIn profile, sent by the user on 2026-12-11: the headline, the Experience entry and the photo (her full-size LinkedIn photo, sent 2026-12-11). The other photo option is the real one she gave for the team shoot.",
+      "width": 1920,
+      "height": 1080,
+      "scale": 2,
+      "format": "landscape",
+      "formats": null,
+      "updated": "2026-12-11T19:16:12.057Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "photo",
+          "label": "Photo",
+          "type": "image",
+          "default": "assets/avatar-linkedin.jpg",
+          "options": [
+            {
+              "value": "assets/avatar-linkedin.jpg",
+              "label": "Her LinkedIn photo"
+            },
+            {
+              "value": "assets/avatar-studio.jpg",
+              "label": "Her team-shoot reference"
+            }
+          ],
+          "hint": "Square; shown in a circle."
+        },
+        {
+          "id": "name",
+          "label": "Name",
+          "type": "text",
+          "default": "Morvi Chaturvedi"
+        },
+        {
+          "id": "headline",
+          "label": "Headline",
+          "type": "text",
+          "default": "Account Executive @ Massive",
+          "hint": "As on the profile; break the line where it reads best."
+        },
+        {
+          "id": "struck",
+          "label": "Crossed-out role",
+          "type": "text",
+          "default": "Fast-talker",
+          "hint": "Struck through beside her title; empty hides it. Ideas from the post: Fast-talker, Events Manager, Talks too fast, Speaker (2× speed), Chief Overthinker."
+        },
+        {
+          "id": "role",
+          "label": "Role",
+          "type": "text",
+          "default": "Account Executive"
+        },
+        {
+          "id": "company",
+          "label": "Company",
+          "type": "text",
+          "default": "Massive"
+        },
+        {
+          "id": "dates",
+          "label": "Dates",
+          "type": "text",
+          "default": "Oct 2026 - Present · 3 mos"
+        },
+        {
+          "id": "badge",
+          "label": "Badge",
+          "type": "text",
+          "default": "Present"
+        }
+      ],
+      "path": "/image-projects/content-morvi-linkedin-profile/index.html",
+      "thumb": "/image-projects/content-morvi-linkedin-profile/thumb.jpg"
+    },
+    {
       "id": "content-msa-mugging-cartoon",
       "title": "Accept or decline (cartoon)",
       "description": "A New Yorker-style single-panel cartoon, 3:4: a masked executive pushes a tower of paper across the table at two startup people with their hands up.",
@@ -3609,6 +3821,130 @@
       ],
       "path": "/image-projects/content-msa-mugging-cartoon/index.html",
       "thumb": "/image-projects/content-msa-mugging-cartoon/thumb.jpg"
+    },
+    {
+      "id": "content-noori-word-of-mouth",
+      "title": "Noori Candles: India to Sri Lanka to Dubai",
+      "description": "Morvi's first word-of-mouth orders for Noori Candles on a plain map, horizontal: India, then Sri Lanka, then Dubai, the route in the dusty rose of her candle labels, one of her own candle photos at the start, and the post's first line on its own card. Generic on purpose: no Massive look or logo.",
+      "group": "massive",
+      "category": "content",
+      "template": null,
+      "series": null,
+      "status": "draft",
+      "tags": [
+        "content",
+        "linkedin",
+        "map",
+        "noori-candles",
+        "morvi-chaturvedi"
+      ],
+      "source": "Morvi's post (week of Dec 14): a friend's recommendation brought an order from Sri Lanka, which brought one from Dubai. The photo is hers (Desktop/Morvi - LI Photos, 08: the lit aubade with rose quartz).",
+      "width": 1920,
+      "height": 1080,
+      "scale": 2,
+      "format": "landscape",
+      "formats": null,
+      "updated": "2026-12-11T19:40:22.323Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "title",
+          "label": "Title",
+          "type": "text",
+          "default": "There’s no such thing\nas a small customer",
+          "hint": "The post's first line, two short lines; empty hides it."
+        },
+        {
+          "id": "photo",
+          "label": "Photo",
+          "type": "image",
+          "default": "assets/candle-aubade.jpg",
+          "hint": "Square; one of her candles."
+        },
+        {
+          "id": "place1",
+          "label": "Stop 1",
+          "type": "text",
+          "default": "India"
+        },
+        {
+          "id": "line1",
+          "label": "Stop 1 line",
+          "type": "text",
+          "default": "At 20, selling\nmy own candles"
+        },
+        {
+          "id": "place2",
+          "label": "Stop 2",
+          "type": "text",
+          "default": "Sri Lanka"
+        },
+        {
+          "id": "line2",
+          "label": "Stop 2 line",
+          "type": "text",
+          "default": "My first order by\nword of mouth"
+        },
+        {
+          "id": "place3",
+          "label": "Stop 3",
+          "type": "text",
+          "default": "Dubai"
+        },
+        {
+          "id": "line3",
+          "label": "Stop 3 line",
+          "type": "text",
+          "default": "She told someone,\nwho wrote to me next"
+        }
+      ],
+      "path": "/image-projects/content-noori-word-of-mouth/index.html",
+      "thumb": "/image-projects/content-noori-word-of-mouth/thumb.jpg"
+    },
+    {
+      "id": "content-rewrite-boat-cartoon",
+      "title": "Before and after: the leaky boat and the new one",
+      "description": "Gianni's post on rewriting a six-month project in three days, as a two-scene cartoon: before, bailing out a sleek modern speedboat that is cracked and sinking; after, eyes closed, tired but proud, leaning back in the plain wooden rowboat he built, with tools and empty coffee cups around.",
+      "group": "massive",
+      "category": "content",
+      "template": null,
+      "series": null,
+      "status": "draft",
+      "tags": [
+        "content",
+        "linkedin",
+        "cartoon",
+        "before-after",
+        "ai",
+        "rewrite",
+        "gianni-massi"
+      ],
+      "source": "Drawn with Gemini 3 Pro Image through ElevenLabs on 2026-12-11, from Gianni's studio portrait (content/team-shoot), for his post of the week of Dec 14. Labels: Libre Caslon Text Italic (OFL).",
+      "width": 1376,
+      "height": 768,
+      "scale": 2,
+      "format": "other",
+      "formats": null,
+      "updated": "2026-12-11T20:53:05.364Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "before",
+          "label": "Left label",
+          "type": "text",
+          "default": "Before",
+          "hint": "One short word over the old boat."
+        },
+        {
+          "id": "after",
+          "label": "Right label",
+          "type": "text",
+          "default": "After",
+          "hint": "One short word over the new boat."
+        }
+      ],
+      "path": "/image-projects/content-rewrite-boat-cartoon/index.html",
+      "thumb": "/image-projects/content-rewrite-boat-cartoon/thumb.jpg"
     },
     {
       "id": "content-rowing-cox",
@@ -3788,6 +4124,94 @@
       "thumb": "/image-projects/content-scrum-robots-cartoon/thumb.jpg"
     },
     {
+      "id": "content-security-questions",
+      "title": "Security questions, honest answers not included",
+      "description": "A Windows 10 style account dialog, \"Update your security questions\", its three answers filled in with random phrases that have nothing to do with the questions. No product name or logo.",
+      "group": "massive",
+      "category": "content",
+      "template": null,
+      "series": null,
+      "status": "draft",
+      "tags": [
+        "content",
+        "ken-bechtel",
+        "security",
+        "passwords",
+        "retro"
+      ],
+      "source": "Recreated from a screenshot of the Windows 10 security-questions dialog shared 2026-12-11, with its window title made generic. Selawik (OFL) stands in for Segoe UI.",
+      "width": 1200,
+      "height": 1052,
+      "scale": 2,
+      "format": "other",
+      "formats": null,
+      "updated": "2026-12-11T14:05:57.605Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "window",
+          "label": "Window title",
+          "type": "text",
+          "default": "Account settings",
+          "hint": "Keep it generic: no product name."
+        },
+        {
+          "id": "heading",
+          "label": "Heading",
+          "type": "text",
+          "default": "Update your security questions"
+        },
+        {
+          "id": "intro",
+          "label": "Intro",
+          "type": "text",
+          "default": "In case you forget your password"
+        },
+        {
+          "id": "q1",
+          "label": "Question 1",
+          "type": "text",
+          "default": "What was your first pet’s name?"
+        },
+        {
+          "id": "a1",
+          "label": "Answer 1",
+          "type": "text",
+          "default": "Purple lasagna Tuesday",
+          "hint": "A random phrase that has nothing to do with the question. Empty shows the grey “Your answer”."
+        },
+        {
+          "id": "q2",
+          "label": "Question 2",
+          "type": "text",
+          "default": "What was your childhood nickname?"
+        },
+        {
+          "id": "a2",
+          "label": "Answer 2",
+          "type": "text",
+          "default": "Seventeen blue umbrellas",
+          "hint": "A random phrase that has nothing to do with the question. Empty shows the grey “Your answer”."
+        },
+        {
+          "id": "q3",
+          "label": "Question 3",
+          "type": "text",
+          "default": "What’s the name of the city where your parents met?",
+          "hint": "Cut off at the box's edge, as the real one is."
+        },
+        {
+          "id": "a3",
+          "label": "Answer 3",
+          "type": "text",
+          "default": "My toaster hums jazz",
+          "hint": "A random phrase that has nothing to do with the question. Empty shows the grey “Your answer”."
+        }
+      ],
+      "path": "/image-projects/content-security-questions/index.html",
+      "thumb": "/image-projects/content-security-questions/thumb.jpg"
+    },
+    {
       "id": "content-sent-back-to-a-building",
       "title": "Sent back to a building",
       "description": "A New Yorker-style single-panel cartoon: a kid playing on a TV with an Amazon Fire Stick, whose thought bubble is a data center, and under it in Caslon italic: “It took 40 years to make computers smarter and mobile, now every bit of information gets sent back to a building.” The ground is the drawing's own paper. No logo by default.",
@@ -3887,6 +4311,102 @@
       ],
       "path": "/image-projects/content-shopping-receipt/index.html",
       "thumb": "/image-projects/content-shopping-receipt/thumb.jpg"
+    },
+    {
+      "id": "content-six-months-three-days",
+      "title": "A 6-month project, rewritten in 3 days",
+      "description": "Gianni's rewrite of a senior engineer's 6-month project in 3 days, by hand, with no AI: 182 days against 3, as a day grid, two bars or struck-through type.",
+      "group": "massive",
+      "category": "content",
+      "template": null,
+      "series": null,
+      "status": "draft",
+      "tags": [
+        "content",
+        "linkedin",
+        "engineering",
+        "rewrite",
+        "gianni-massi"
+      ],
+      "source": "Gianni's post (week of Dec 14): \"I rewrote a senior engineer's 6-month project in 3 days, with no AI to help.\" Six months drawn as 182 days (26 weeks).",
+      "width": 1920,
+      "height": 1080,
+      "scale": 2,
+      "format": "landscape",
+      "formats": null,
+      "updated": "2026-12-11T20:35:30.524Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "look",
+          "label": "Look",
+          "type": "select",
+          "default": "grid",
+          "options": [
+            {
+              "value": "grid",
+              "label": "Day grid"
+            },
+            {
+              "value": "bars",
+              "label": "Two bars"
+            },
+            {
+              "value": "strike",
+              "label": "Struck through"
+            }
+          ]
+        },
+        {
+          "id": "headline",
+          "label": "Headline",
+          "type": "text",
+          "default": "A 6-month project,\nrewritten in 3 days",
+          "hint": "Grid and bars looks; two lines."
+        },
+        {
+          "id": "long",
+          "label": "Long span",
+          "type": "text",
+          "default": "6 months"
+        },
+        {
+          "id": "longNote",
+          "label": "Long span note",
+          "type": "text",
+          "default": "The original project",
+          "hint": "Bars look."
+        },
+        {
+          "id": "short",
+          "label": "Short span",
+          "type": "text",
+          "default": "3 days"
+        },
+        {
+          "id": "shortNote",
+          "label": "Short span note",
+          "type": "text",
+          "default": "By hand,\nno AI",
+          "hint": "Grid and bars looks."
+        },
+        {
+          "id": "kicker",
+          "label": "Kicker",
+          "type": "text",
+          "default": "A senior engineer’s project",
+          "hint": "Struck-through look, above the numbers."
+        },
+        {
+          "id": "strikeNote",
+          "label": "Struck-through note",
+          "type": "text",
+          "default": "Rewritten from scratch, by hand, with no AI",
+          "hint": "Struck-through look, under the numbers."
+        }
+      ],
+      "path": "/image-projects/content-six-months-three-days/index.html",
+      "thumb": "/image-projects/content-six-months-three-days/thumb.jpg"
     },
     {
       "id": "content-smartphone-thoughtfulness",
@@ -4721,6 +5241,49 @@
       ],
       "path": "/image-projects/content-whatsapp-hotel-speed-test/index.html",
       "thumb": "/image-projects/content-whatsapp-hotel-speed-test/thumb.jpg"
+    },
+    {
+      "id": "content-wikipedia-dry-popup",
+      "title": "Don't repeat yourself: Wikipedia popup",
+      "description": "Wikipedia's \"Don't repeat yourself\" article as a popup window on a desktop wallpaper: the logo, the title and the first paragraph, nothing else.",
+      "group": "massive",
+      "category": "content",
+      "template": null,
+      "series": null,
+      "status": "draft",
+      "tags": [
+        "content",
+        "vova",
+        "wikipedia",
+        "mock-up",
+        "desktop"
+      ],
+      "source": "Title and first paragraph quoted word for word from en.wikipedia.org/wiki/Don't_repeat_yourself, 2026-12-14 (text CC BY-SA 4.0), with its links. Wikipedia's globe and wordmark are the Wikimedia Foundation's. Wallpaper drawn for this image. Gelasio and Arimo (OFL) stand in for Georgia and Arial.",
+      "width": 1080,
+      "height": 1080,
+      "scale": 2,
+      "format": "square",
+      "formats": null,
+      "updated": "2026-12-14T13:35:26.599Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "title",
+          "label": "Title",
+          "type": "text",
+          "default": "Don't repeat yourself",
+          "hint": "The article's title, as on Wikipedia. One line; about 22 characters."
+        },
+        {
+          "id": "text",
+          "label": "First paragraph",
+          "type": "text",
+          "default": "\"**Don't repeat yourself**\" (**DRY**) is a [principle] of [software development] aimed at reducing repetition of [information] which is likely to change, replacing it with [abstractions] that are less likely to change, or using [data normalization] which avoids redundancy in the first place.",
+          "hint": "Quoted from the article. [Brackets] make a blue link, **stars** make bold."
+        }
+      ],
+      "path": "/image-projects/content-wikipedia-dry-popup/index.html",
+      "thumb": "/image-projects/content-wikipedia-dry-popup/thumb.jpg"
     },
     {
       "id": "content-wings-chalkboard",

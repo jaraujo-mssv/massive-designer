@@ -1,0 +1,81 @@
+{
+  "id": "content-security-questions",
+  "title": "Security questions, honest answers not included",
+  "description": "A Windows 10 style account dialog, \"Update your security questions\", its three answers filled in with random phrases that have nothing to do with the questions. No product name or logo.",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": null,
+  "status": "draft",
+  "tags": [
+    "content",
+    "ken-bechtel",
+    "security",
+    "passwords",
+    "retro"
+  ],
+  "source": "Recreated from a screenshot of the Windows 10 security-questions dialog shared 2026-12-11, with its window title made generic. Selawik (OFL) stands in for Segoe UI.",
+  "width": 1200,
+  "height": 1052,
+  "fields": [
+    {
+      "id": "window",
+      "label": "Window title",
+      "type": "text",
+      "default": "Account settings",
+      "hint": "Keep it generic: no product name."
+    },
+    {
+      "id": "heading",
+      "label": "Heading",
+      "type": "text",
+      "default": "Update your security questions"
+    },
+    {
+      "id": "intro",
+      "label": "Intro",
+      "type": "text",
+      "default": "In case you forget your password"
+    },
+    {
+      "id": "q1",
+      "label": "Question 1",
+      "type": "text",
+      "default": "What was your first pet’s name?"
+    },
+    {
+      "id": "a1",
+      "label": "Answer 1",
+      "type": "text",
+      "default": "Purple lasagna Tuesday",
+      "hint": "A random phrase that has nothing to do with the question. Empty shows the grey “Your answer”."
+    },
+    {
+      "id": "q2",
+      "label": "Question 2",
+      "type": "text",
+      "default": "What was your childhood nickname?"
+    },
+    {
+      "id": "a2",
+      "label": "Answer 2",
+      "type": "text",
+      "default": "Seventeen blue umbrellas",
+      "hint": "A random phrase that has nothing to do with the question. Empty shows the grey “Your answer”."
+    },
+    {
+      "id": "q3",
+      "label": "Question 3",
+      "type": "text",
+      "default": "What’s the name of the city where your parents met?",
+      "hint": "Cut off at the box's edge, as the real one is."
+    },
+    {
+      "id": "a3",
+      "label": "Answer 3",
+      "type": "text",
+      "default": "My toaster hums jazz",
+      "hint": "A random phrase that has nothing to do with the question. Empty shows the grey “Your answer”."
+    }
+  ]
+}

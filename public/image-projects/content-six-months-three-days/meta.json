@@ -1,0 +1,89 @@
+{
+  "id": "content-six-months-three-days",
+  "title": "A 6-month project, rewritten in 3 days",
+  "description": "Gianni's rewrite of a senior engineer's 6-month project in 3 days, by hand, with no AI: 182 days against 3, as a day grid, two bars or struck-through type.",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": null,
+  "status": "draft",
+  "tags": [
+    "content",
+    "linkedin",
+    "engineering",
+    "rewrite",
+    "gianni-massi"
+  ],
+  "source": "Gianni's post (week of Dec 14): \"I rewrote a senior engineer's 6-month project in 3 days, with no AI to help.\" Six months drawn as 182 days (26 weeks).",
+  "width": 1920,
+  "height": 1080,
+  "fields": [
+    {
+      "id": "look",
+      "label": "Look",
+      "type": "select",
+      "default": "grid",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Day grid"
+        },
+        {
+          "value": "bars",
+          "label": "Two bars"
+        },
+        {
+          "value": "strike",
+          "label": "Struck through"
+        }
+      ]
+    },
+    {
+      "id": "headline",
+      "label": "Headline",
+      "type": "text",
+      "default": "A 6-month project,\nrewritten in 3 days",
+      "hint": "Grid and bars looks; two lines."
+    },
+    {
+      "id": "long",
+      "label": "Long span",
+      "type": "text",
+      "default": "6 months"
+    },
+    {
+      "id": "longNote",
+      "label": "Long span note",
+      "type": "text",
+      "default": "The original project",
+      "hint": "Bars look."
+    },
+    {
+      "id": "short",
+      "label": "Short span",
+      "type": "text",
+      "default": "3 days"
+    },
+    {
+      "id": "shortNote",
+      "label": "Short span note",
+      "type": "text",
+      "default": "By hand,\nno AI",
+      "hint": "Grid and bars looks."
+    },
+    {
+      "id": "kicker",
+      "label": "Kicker",
+      "type": "text",
+      "default": "A senior engineer’s project",
+      "hint": "Struck-through look, above the numbers."
+    },
+    {
+      "id": "strikeNote",
+      "label": "Struck-through note",
+      "type": "text",
+      "default": "Rewritten from scratch, by hand, with no AI",
+      "hint": "Struck-through look, under the numbers."
+    }
+  ]
+}

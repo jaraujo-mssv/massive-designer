@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1376, height=768" />
+    <title>Before and after: the leaky boat and the new one</title>
+    <link rel="stylesheet" href="../_brand/massive.css" />
+    <style>
+      @font-face {
+        font-family: "Libre Caslon Text";
+        font-style: italic;
+        font-weight: 400;
+        src: url("assets/LibreCaslonText-Italic.ttf") format("truetype");
+      }
+      #canvas {
+        width: 1376px;
+        height: 768px;
+        background: #fff;
+        overflow: hidden;
+      }
+      .drawing {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .label {
+        position: absolute;
+        top: 58px;
+        width: 50%;
+        text-align: center;
+        font-family: "Libre Caslon Text", Georgia, serif;
+        font-style: italic;
+        font-size: 56px;
+        line-height: 1;
+        color: #1d1d1d;
+      }
+      .label.before { left: 0; }
+      .label.after { left: 50%; }
+    </style>
+  </head>
+  <body>
+    <div id="canvas">
+      <img class="drawing" src="assets/drawing.jpg" alt="Gianni bailing water out of a cracked modern speedboat, then leaning back with his eyes closed in the wooden rowboat he built, with tools and coffee cups around" />
+      <div class="label before" data-field="before">Before</div>
+      <div class="label after" data-field="after">After</div>
+    </div>
+    <script src="../_lib/image-kit.js"></script>
+  </body>
+</html>

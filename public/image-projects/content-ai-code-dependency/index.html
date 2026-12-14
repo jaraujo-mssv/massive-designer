@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1080" />
+    <title>Your codebase and the function nobody understands</title>
+    <link rel="stylesheet" href="../_brand/massive.css" />
+    <style>
+      /* Gianni's "bespoke technical debt" post as xkcd's Dependency (xkcd.com/2347, Randall Munroe, CC BY-NC 2.5):
+         the comic with its two captions and its frame erased (assets/comic-clean.png, at its native 770×978 so the line
+         art stays sharp; meta.json downloads at 1×) and new captions set in xkcd Script (ipython/xkcd-font, CC BY-NC
+         3.0, licence in assets/). No credit line, at the user's call (2026-12-11). Square on white, since LinkedIn crops
+         taller images; the drawing and captions together are centred. */
+      @font-face {
+        font-family: "xkcd Script";
+        src: url("assets/xkcd-script.ttf") format("truetype");
+      }
+      #canvas {
+        width: 1080px;
+        height: 1080px;
+        background: #ffffff;
+        color: #000000;
+        font-family: "xkcd Script", sans-serif;
+      }
+      .comic {
+        position: absolute;
+        left: 147px;
+        top: 52px;
+        width: 770px;
+        height: 978px;
+      }
+      .comic img {
+        display: block;
+        width: 770px;
+        height: 978px;
+      }
+      .caption {
+        position: absolute;
+        text-transform: uppercase;
+        white-space: pre-line;
+      }
+      /* Over the brace: what the whole tower is. Bottom-aligned, so a third line grows upward. */
+      .top {
+        left: 30px;
+        width: 490px;
+        bottom: 862px;
+        font-size: 46px;
+        line-height: 44px;
+        text-align: center;
+      }
+      /* The note whose arrow points at the one small block holding it all up. Six short lines end where the arrow
+         starts. */
+      .note {
+        left: 481px;
+        top: 523px;
+        width: 285px;
+        font-size: 37px;
+        line-height: 39.6px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas">
+      <div class="comic">
+        <img src="assets/comic-clean.png" alt="" />
+        <div class="caption top" data-field="top">Your entire
+codebase</div>
+        <div class="caption note" data-field="note">A clean function
+AI wrote three
+months ago that
+nobody on the
+team actually
+understands</div>
+      </div>
+    </div>
+    <script src="../_lib/image-kit.js"></script>
+  </body>
+</html>

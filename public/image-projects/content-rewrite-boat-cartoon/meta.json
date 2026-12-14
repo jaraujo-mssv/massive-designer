@@ -1,0 +1,38 @@
+{
+  "id": "content-rewrite-boat-cartoon",
+  "title": "Before and after: the leaky boat and the new one",
+  "description": "Gianni's post on rewriting a six-month project in three days, as a two-scene cartoon: before, bailing out a sleek modern speedboat that is cracked and sinking; after, eyes closed, tired but proud, leaning back in the plain wooden rowboat he built, with tools and empty coffee cups around.",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": null,
+  "status": "draft",
+  "tags": [
+    "content",
+    "linkedin",
+    "cartoon",
+    "before-after",
+    "ai",
+    "rewrite",
+    "gianni-massi"
+  ],
+  "source": "Drawn with Gemini 3 Pro Image through ElevenLabs on 2026-12-11, from Gianni's studio portrait (content/team-shoot), for his post of the week of Dec 14. Labels: Libre Caslon Text Italic (OFL).",
+  "width": 1376,
+  "height": 768,
+  "fields": [
+    {
+      "id": "before",
+      "label": "Left label",
+      "type": "text",
+      "default": "Before",
+      "hint": "One short word over the old boat."
+    },
+    {
+      "id": "after",
+      "label": "Right label",
+      "type": "text",
+      "default": "After",
+      "hint": "One short word over the new boat."
+    }
+  ]
+}

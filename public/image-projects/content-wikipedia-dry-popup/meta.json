@@ -1,0 +1,36 @@
+{
+  "id": "content-wikipedia-dry-popup",
+  "title": "Don't repeat yourself: Wikipedia popup",
+  "description": "Wikipedia's \"Don't repeat yourself\" article as a popup window on a desktop wallpaper: the logo, the title and the first paragraph, nothing else.",
+  "group": "massive",
+  "category": "content",
+  "template": null,
+  "series": null,
+  "status": "draft",
+  "tags": [
+    "content",
+    "vova",
+    "wikipedia",
+    "mock-up",
+    "desktop"
+  ],
+  "source": "Title and first paragraph quoted word for word from en.wikipedia.org/wiki/Don't_repeat_yourself, 2026-12-14 (text CC BY-SA 4.0), with its links. Wikipedia's globe and wordmark are the Wikimedia Foundation's. Wallpaper drawn for this image. Gelasio and Arimo (OFL) stand in for Georgia and Arial.",
+  "width": 1080,
+  "height": 1080,
+  "fields": [
+    {
+      "id": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Don't repeat yourself",
+      "hint": "The article's title, as on Wikipedia. One line; about 22 characters."
+    },
+    {
+      "id": "text",
+      "label": "First paragraph",
+      "type": "text",
+      "default": "\"**Don't repeat yourself**\" (**DRY**) is a [principle] of [software development] aimed at reducing repetition of [information] which is likely to change, replacing it with [abstractions] that are less likely to change, or using [data normalization] which avoids redundancy in the first place.",
+      "hint": "Quoted from the article. [Brackets] make a blue link, **stars** make bold."
+    }
+  ]
+}

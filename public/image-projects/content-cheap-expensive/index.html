@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1080" />
+    <title>Cheap = expensive</title>
+    <link rel="stylesheet" href="../_brand/massive.css" />
+    <style>
+      /* Two ways to get the same usable page. Each tile is one request and carries its price in dollar signs, so the signs
+         on the tiles add up to the total under them. The signs are the only amounts: no real prices, no failure rates. */
+      #canvas {
+        width: 1080px;
+        height: 1080px;
+        --line: rgba(23, 22, 21, 0.14);
+        --dim: rgba(23, 22, 21, 0.62);
+      }
+      .headline {
+        position: absolute;
+        left: 72px;
+        right: 72px;
+        top: 66px;
+        font-size: 112px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.035em;
+        text-align: center;
+        white-space: nowrap;
+      }
+      .headline .eq {
+        color: var(--m-paper-red);
+      }
+      .card {
+        position: absolute;
+        left: 72px;
+        right: 72px;
+        height: 392px;
+        padding: 30px 34px 0;
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+      }
+      .card.cheap {
+        top: 218px;
+      }
+      .card.pricey {
+        top: 634px;
+      }
+      .row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+      .name {
+        font-size: 42px;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+      .price {
+        font-size: 32px;
+        font-weight: 500;
+        line-height: 1;
+        color: var(--dim);
+      }
+      .price b {
+        margin-right: 4px;
+        font-weight: 800;
+        color: var(--m-ink);
+      }
+      .tiles {
+        display: flex;
+        gap: 14px;
+        margin-top: 24px;
+      }
+      .tile {
+        position: relative;
+        width: 162px;
+      }
+      .page {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 124px;
+        border-radius: 14px;
+        border: 3px solid var(--m-paper-red);
+        background: #fdeeea;
+        color: var(--m-paper-red);
+      }
+      .tile.ok .page {
+        border-color: var(--m-ink);
+        background: var(--m-ink);
+        color: #ffffff;
+      }
+      .page svg {
+        width: 68px;
+        height: 68px;
+      }
+      .what {
+        margin-top: 12px;
+        font-size: 30px;
+        font-weight: 600;
+        line-height: 1;
+        text-align: center;
+      }
+      .paid {
+        position: absolute;
+        top: -12px;
+        right: -8px;
+        min-width: 42px;
+        height: 42px;
+        padding: 0 11px;
+        border-radius: 21px;
+        border: 3px solid #ffffff;
+        background: var(--m-ink);
+        color: #ffffff;
+        font-size: 25px;
+        font-weight: 800;
+        line-height: 36px;
+        text-align: center;
+      }
+      .cheap .paid {
+        background: var(--m-paper-red);
+      }
+      .total {
+        position: absolute;
+        left: 34px;
+        right: 34px;
+        bottom: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 82px;
+        border-top: 2px solid var(--line);
+        padding-top: 18px;
+      }
+      .total .label {
+        font-size: 36px;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: -0.015em;
+      }
+      .total .sum {
+        font-size: 74px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: 0.01em;
+      }
+      .cheap .sum {
+        color: var(--m-paper-red);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas" class="soft-orange">
+      <div class="m-linegrid"></div>
+      <div class="headline" id="headline">Cheap <span class="eq">=</span> expensive</div>
+
+      <section class="card cheap">
+        <div class="row">
+          <div class="name" data-field="cheap">Cheap data</div>
+          <div class="price"><b>$</b> <span data-field="per">per request</span></div>
+        </div>
+        <div class="tiles" id="cheapTiles"></div>
+        <div class="total"><div class="label" data-field="total">Cost of one usable page</div><div class="sum" id="cheapSum"></div></div>
+      </section>
+
+      <section class="card pricey">
+        <div class="row">
+          <div class="name" data-field="pricey">“Expensive” data</div>
+          <div class="price"><b>$$$</b> <span data-field="per">per request</span></div>
+        </div>
+        <div class="tiles" id="priceyTiles"></div>
+        <div class="total"><div class="label" data-field="total">Cost of one usable page</div><div class="sum" id="priceySum"></div></div>
+      </section>
+    </div>
+    <script>
+      const S = 'viewBox="0 0 68 68" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"';
+      const ICON = {
+        failed: `<svg ${S}><path d="M16 16 L52 52 M52 16 L16 52" /></svg>`,
+        bot: `<svg ${S} stroke-width="5"><path d="M34 8 V20" /><circle cx="34" cy="7" r="3" fill="currentColor" /><rect x="11" y="20" width="46" height="36" rx="9" /><path d="M4 34 V43 M64 34 V43 M27 47 H41" /><circle cx="25" cy="35" r="3.5" fill="currentColor" stroke="none" /><circle cx="43" cy="35" r="3.5" fill="currentColor" stroke="none" /></svg>`,
+        ok: `<svg ${S}><path d="M12 36 L28 52 L57 18" /></svg>`,
+      };
+      const tile = (kind, word, paid) =>
+        `<div class="tile ${kind}"><div class="page">${ICON[kind]}</div><div class="what"></div><div class="paid">${paid}</div></div>`;
+      const draw = (id, kinds, paid, words) => {
+        const el = document.getElementById(id);
+        el.innerHTML = kinds.map((k) => tile(k, words[k], paid)).join("");
+        el.querySelectorAll(".what").forEach((w, i) => (w.textContent = words[kinds[i]]));
+        return paid.repeat(kinds.length);
+      };
+      window.onFields = (v) => {
+        const words = { failed: v.failed || "Failed", bot: v.bot || "Bot page", ok: v.ok || "Usable" };
+        // The sums are the signs on the tiles, counted.
+        document.getElementById("cheapSum").textContent = draw("cheapTiles", ["failed", "bot", "failed", "bot", "ok"], "$", words);
+        document.getElementById("priceySum").textContent = draw("priceyTiles", ["ok"], "$$$", words);
+      };
+    </script>
+    <script src="../_lib/image-kit.js"></script>
+  </body>
+</html>

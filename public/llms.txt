@@ -508,8 +508,16 @@ Finished designs, which can also be re-rendered with changes. Each link lists th
 - Love Letter, May 2000 (`content-love-letter-2000`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-love-letter-2000
 - Massive avatar (`avatar-massive`, 400×400): https://massive-designer.up.railway.app/api/images?id=avatar-massive
 - Merch: the T-shirts, worn (`merch-tees-worn`, 1200×630): https://massive-designer.up.railway.app/api/images?id=merch-tees-worn
+- Miami wine & vinyl: the board up front (`events-miami-vinyl-3`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=events-miami-vinyl-3
+- Miami wine & vinyl: the record (`events-miami-vinyl-1`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=events-miami-vinyl-1
+- Miami wine & vinyl: the record (join link) (`events-miami-vinyl-1-join`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=events-miami-vinyl-1-join
+- Miami wine & vinyl: the sleeve (`events-miami-vinyl-2`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=events-miami-vinyl-2
 - Morvi's profile: Account Executive at Massive (`content-morvi-linkedin-profile`, 1920×1080): https://massive-designer.up.railway.app/api/images?id=content-morvi-linkedin-profile
 - Most alerts didn’t need a closer look (`content-soc-alerts`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-soc-alerts
+- Mumbai mahua: evening (`events-mumbai-mahua-3`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=events-mumbai-mahua-3
+- Mumbai mahua: golden hour (`events-mumbai-mahua-1`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=events-mumbai-mahua-1
+- Mumbai mahua: the full table (`events-mumbai-mahua-2`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=events-mumbai-mahua-2
+- Mumbai mahua: the full table (join link) (`events-mumbai-mahua-2-join`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=events-mumbai-mahua-2-join
 - No brand loyalty: AI coding tools (`content-coding-tools-switch`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-coding-tools-switch
 - Noori Candles: India to Sri Lanka to Dubai (`content-noori-word-of-mouth`, 1920×1080): https://massive-designer.up.railway.app/api/images?id=content-noori-word-of-mouth
 - One repo that connects to all my other repos (`content-hub-repo`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-hub-repo
@@ -519,6 +527,10 @@ Finished designs, which can also be re-rendered with changes. Each link lists th
 - Scrum, with robots (cartoon) (`content-scrum-robots-cartoon`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-scrum-robots-cartoon
 - Security questions, honest answers not included (`content-security-questions`, 1200×1052): https://massive-designer.up.railway.app/api/images?id=content-security-questions
 - Sent back to a building (`content-sent-back-to-a-building`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-sent-back-to-a-building
+- Singapore secret door: dark wood (`events-singapore-secret-door-1`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=events-singapore-secret-door-1
+- Singapore secret door: the whole wall (`events-singapore-secret-door-3`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=events-singapore-secret-door-3
+- Singapore secret door: warm wood (`events-singapore-secret-door-2`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=events-singapore-secret-door-2
+- Singapore secret door: warm wood (join link) (`events-singapore-secret-door-2-join`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=events-singapore-secret-door-2-join
 - Smartphones and decision thoughtfulness (`content-smartphone-thoughtfulness`, 1440×1080): https://massive-designer.up.railway.app/api/images?id=content-smartphone-thoughtfulness
 - Spreadsheet turning to dust (meme) (`content-spreadsheet-dust-meme`, 1080×1440): https://massive-designer.up.railway.app/api/images?id=content-spreadsheet-dust-meme
 - Status update: lock screen (`content-status-update-lockscreen`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-status-update-lockscreen

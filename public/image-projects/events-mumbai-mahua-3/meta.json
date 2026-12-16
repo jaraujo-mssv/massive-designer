@@ -1,0 +1,58 @@
+{
+  "id": "events-mumbai-mahua-3",
+  "title": "Mumbai mahua: evening",
+  "description": "The mahua cocktail larger and closer, with the Massive mark in red spice on its foam and mahua flowers by the stem, in a darker evening room. A square Luma event cover (AI photo, Gemini through ElevenLabs). Made for Mumbai's Web Data Builders: Indian Fusion & Mahua Cocktails. With the event's name, date and city over the top of the photo.",
+  "group": "massive",
+  "category": "events",
+  "template": null,
+  "series": "Web Data Builders",
+  "status": "draft",
+  "tags": [
+    "events",
+    "luma",
+    "mumbai",
+    "cocktail",
+    "indian food",
+    "photo"
+  ],
+  "source": null,
+  "width": 1080,
+  "height": 1080,
+  "fields": [
+    {
+      "id": "headline",
+      "label": "Event name",
+      "type": "text",
+      "default": "Indian Fusion\n& Mahua Cocktails",
+      "hint": "Two lines at most. A line break sets where it wraps; a long name gets smaller to fit"
+    },
+    {
+      "id": "date",
+      "label": "Date",
+      "type": "text",
+      "default": "January 11",
+      "hint": "As on the Luma page, e.g. January 19"
+    },
+    {
+      "id": "city",
+      "label": "City",
+      "type": "text",
+      "default": "Mumbai",
+      "hint": "The city only: approved guests get the address from Luma"
+    },
+    {
+      "id": "text",
+      "label": "Show the text",
+      "type": "toggle",
+      "default": true,
+      "hint": "Off leaves the photo alone"
+    },
+    {
+      "id": "photo",
+      "label": "Photo",
+      "type": "image",
+      "default": "assets/photo.webp",
+      "hint": "The Luma cover for Mumbai's Web Data Builders: Indian Fusion & Mahua Cocktails. A square photo, at least 1080 px; it fills the canvas edge to edge, and the type covers its top third"
+    }
+  ]
+}

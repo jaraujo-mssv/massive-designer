@@ -1,0 +1,59 @@
+{
+  "id": "events-miami-vinyl-1",
+  "title": "Miami wine & vinyl: the record",
+  "description": "A vinyl record with the Massive mark on its red label, half out of a sleeve printed with copper contour lines, with red wine and an Italian charcuterie board in a dark green speakeasy with a glowing bar behind. A square Luma event cover (AI photo, Gemini through ElevenLabs). Made for Miami's Web Data Builders: Speakeasy Wine & Vinyl Night. With the event's name, date and city over the top of the photo.",
+  "group": "massive",
+  "category": "events",
+  "template": null,
+  "series": "Web Data Builders",
+  "status": "draft",
+  "tags": [
+    "events",
+    "luma",
+    "miami",
+    "wine",
+    "vinyl",
+    "speakeasy",
+    "photo"
+  ],
+  "source": null,
+  "width": 1080,
+  "height": 1080,
+  "fields": [
+    {
+      "id": "headline",
+      "label": "Event name",
+      "type": "text",
+      "default": "Speakeasy Wine\n& Vinyl Night",
+      "hint": "Two lines at most. A line break sets where it wraps; a long name gets smaller to fit"
+    },
+    {
+      "id": "date",
+      "label": "Date",
+      "type": "text",
+      "default": "January 19",
+      "hint": "As on the Luma page, e.g. January 19"
+    },
+    {
+      "id": "city",
+      "label": "City",
+      "type": "text",
+      "default": "Miami",
+      "hint": "The city only: approved guests get the address from Luma"
+    },
+    {
+      "id": "text",
+      "label": "Show the text",
+      "type": "toggle",
+      "default": true,
+      "hint": "Off leaves the photo alone"
+    },
+    {
+      "id": "photo",
+      "label": "Photo",
+      "type": "image",
+      "default": "assets/photo.webp",
+      "hint": "The Luma cover for Miami's Web Data Builders: Speakeasy Wine & Vinyl Night. A square photo, at least 1080 px; it fills the canvas edge to edge, and the type covers its top third"
+    }
+  ]
+}

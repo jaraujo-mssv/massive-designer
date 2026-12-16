@@ -5796,6 +5796,558 @@
       "thumb": "/image-projects/events-meet-us/thumb.jpg"
     },
     {
+      "id": "events-miami-vinyl-1",
+      "title": "Miami wine & vinyl: the record",
+      "description": "A vinyl record with the Massive mark on its red label, half out of a sleeve printed with copper contour lines, with red wine and an Italian charcuterie board in a dark green speakeasy with a glowing bar behind. A square Luma event cover (AI photo, Gemini through ElevenLabs). Made for Miami's Web Data Builders: Speakeasy Wine & Vinyl Night. With the event's name, date and city over the top of the photo.",
+      "group": "massive",
+      "category": "events",
+      "template": null,
+      "series": "Web Data Builders",
+      "status": "draft",
+      "tags": [
+        "events",
+        "luma",
+        "miami",
+        "wine",
+        "vinyl",
+        "speakeasy",
+        "photo"
+      ],
+      "source": null,
+      "width": 1080,
+      "height": 1080,
+      "scale": 2,
+      "format": "square",
+      "formats": null,
+      "updated": "2026-12-16T17:54:20.891Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "headline",
+          "label": "Event name",
+          "type": "text",
+          "default": "Speakeasy Wine\n& Vinyl Night",
+          "hint": "Two lines at most. A line break sets where it wraps; a long name gets smaller to fit"
+        },
+        {
+          "id": "date",
+          "label": "Date",
+          "type": "text",
+          "default": "January 19",
+          "hint": "As on the Luma page, e.g. January 19"
+        },
+        {
+          "id": "city",
+          "label": "City",
+          "type": "text",
+          "default": "Miami",
+          "hint": "The city only: approved guests get the address from Luma"
+        },
+        {
+          "id": "text",
+          "label": "Show the text",
+          "type": "toggle",
+          "default": true,
+          "hint": "Off leaves the photo alone"
+        },
+        {
+          "id": "photo",
+          "label": "Photo",
+          "type": "image",
+          "default": "assets/photo.webp",
+          "hint": "The Luma cover for Miami's Web Data Builders: Speakeasy Wine & Vinyl Night. A square photo, at least 1080 px; it fills the canvas edge to edge, and the type covers its top third"
+        }
+      ],
+      "path": "/image-projects/events-miami-vinyl-1/index.html",
+      "thumb": "/image-projects/events-miami-vinyl-1/thumb.jpg"
+    },
+    {
+      "id": "events-miami-vinyl-1-join",
+      "title": "Miami wine & vinyl: the record (join link)",
+      "description": "A vinyl record with the Massive mark on its red label, half out of a sleeve printed with copper contour lines, with red wine and an Italian charcuterie board in a dark green speakeasy with a glowing bar behind. A square invite (AI photo, Gemini through ElevenLabs). Made for Miami's Web Data Builders: Speakeasy Wine & Vinyl Night. With the event's name, date and city over the top of the photo. The link to the Luma page is in the bottom corner. A copy of events-miami-vinyl-1, for sharing away from Luma.",
+      "group": "massive",
+      "category": "events",
+      "template": null,
+      "series": "Web Data Builders",
+      "status": "draft",
+      "tags": [
+        "events",
+        "luma",
+        "miami",
+        "wine",
+        "vinyl",
+        "speakeasy",
+        "photo"
+      ],
+      "source": null,
+      "width": 1080,
+      "height": 1080,
+      "scale": 2,
+      "format": "square",
+      "formats": null,
+      "updated": "2026-12-16T17:59:58.343Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "headline",
+          "label": "Event name",
+          "type": "text",
+          "default": "Speakeasy Wine\n& Vinyl Night",
+          "hint": "Two lines at most. A line break sets where it wraps; a long name gets smaller to fit"
+        },
+        {
+          "id": "date",
+          "label": "Date",
+          "type": "text",
+          "default": "January 19",
+          "hint": "As on the Luma page, e.g. January 19"
+        },
+        {
+          "id": "city",
+          "label": "City",
+          "type": "text",
+          "default": "Miami",
+          "hint": "The city only: approved guests get the address from Luma"
+        },
+        {
+          "id": "cta",
+          "label": "Before the link",
+          "type": "text",
+          "default": "Join at",
+          "hint": "A word or two"
+        },
+        {
+          "id": "link",
+          "label": "Luma link",
+          "type": "text",
+          "default": "luma.com/speakeasy-miami",
+          "hint": "As people would type it, without https://. Empty hides the corner"
+        },
+        {
+          "id": "text",
+          "label": "Show the text",
+          "type": "toggle",
+          "default": true,
+          "hint": "Off leaves the photo alone"
+        },
+        {
+          "id": "photo",
+          "label": "Photo",
+          "type": "image",
+          "default": "assets/photo.webp",
+          "hint": "The Luma cover for Miami's Web Data Builders: Speakeasy Wine & Vinyl Night. A square photo, at least 1080 px; it fills the canvas edge to edge, and the type covers its top third"
+        }
+      ],
+      "path": "/image-projects/events-miami-vinyl-1-join/index.html",
+      "thumb": "/image-projects/events-miami-vinyl-1-join/thumb.jpg"
+    },
+    {
+      "id": "events-miami-vinyl-2",
+      "title": "Miami wine & vinyl: the sleeve",
+      "description": "A record sleeve with red ink brush strokes across the front of the table, the record with the Massive mark sliding out of it, and candles, wine and charcuterie in front of a speakeasy bar. A square Luma event cover (AI photo, Gemini through ElevenLabs). Made for Miami's Web Data Builders: Speakeasy Wine & Vinyl Night. With the event's name, date and city over the top of the photo.",
+      "group": "massive",
+      "category": "events",
+      "template": null,
+      "series": "Web Data Builders",
+      "status": "draft",
+      "tags": [
+        "events",
+        "luma",
+        "miami",
+        "wine",
+        "vinyl",
+        "speakeasy",
+        "photo"
+      ],
+      "source": null,
+      "width": 1080,
+      "height": 1080,
+      "scale": 2,
+      "format": "square",
+      "formats": null,
+      "updated": "2026-12-16T17:54:20.892Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "headline",
+          "label": "Event name",
+          "type": "text",
+          "default": "Speakeasy Wine\n& Vinyl Night",
+          "hint": "Two lines at most. A line break sets where it wraps; a long name gets smaller to fit"
+        },
+        {
+          "id": "date",
+          "label": "Date",
+          "type": "text",
+          "default": "January 19",
+          "hint": "As on the Luma page, e.g. January 19"
+        },
+        {
+          "id": "city",
+          "label": "City",
+          "type": "text",
+          "default": "Miami",
+          "hint": "The city only: approved guests get the address from Luma"
+        },
+        {
+          "id": "text",
+          "label": "Show the text",
+          "type": "toggle",
+          "default": true,
+          "hint": "Off leaves the photo alone"
+        },
+        {
+          "id": "photo",
+          "label": "Photo",
+          "type": "image",
+          "default": "assets/photo.webp",
+          "hint": "The Luma cover for Miami's Web Data Builders: Speakeasy Wine & Vinyl Night. A square photo, at least 1080 px; it fills the canvas edge to edge, and the type covers its top third"
+        }
+      ],
+      "path": "/image-projects/events-miami-vinyl-2/index.html",
+      "thumb": "/image-projects/events-miami-vinyl-2/thumb.jpg"
+    },
+    {
+      "id": "events-miami-vinyl-3",
+      "title": "Miami wine & vinyl: the board up front",
+      "description": "Charcuterie and cheese in the foreground, and the record with the Massive mark on its red label behind it, its sleeve printed with grainy red waves, in a dark green speakeasy. A square Luma event cover (AI photo, Gemini through ElevenLabs). Made for Miami's Web Data Builders: Speakeasy Wine & Vinyl Night. With the event's name, date and city over the top of the photo.",
+      "group": "massive",
+      "category": "events",
+      "template": null,
+      "series": "Web Data Builders",
+      "status": "draft",
+      "tags": [
+        "events",
+        "luma",
+        "miami",
+        "wine",
+        "vinyl",
+        "speakeasy",
+        "photo"
+      ],
+      "source": null,
+      "width": 1080,
+      "height": 1080,
+      "scale": 2,
+      "format": "square",
+      "formats": null,
+      "updated": "2026-12-16T17:54:20.892Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "headline",
+          "label": "Event name",
+          "type": "text",
+          "default": "Speakeasy Wine\n& Vinyl Night",
+          "hint": "Two lines at most. A line break sets where it wraps; a long name gets smaller to fit"
+        },
+        {
+          "id": "date",
+          "label": "Date",
+          "type": "text",
+          "default": "January 19",
+          "hint": "As on the Luma page, e.g. January 19"
+        },
+        {
+          "id": "city",
+          "label": "City",
+          "type": "text",
+          "default": "Miami",
+          "hint": "The city only: approved guests get the address from Luma"
+        },
+        {
+          "id": "text",
+          "label": "Show the text",
+          "type": "toggle",
+          "default": true,
+          "hint": "Off leaves the photo alone"
+        },
+        {
+          "id": "photo",
+          "label": "Photo",
+          "type": "image",
+          "default": "assets/photo.webp",
+          "hint": "The Luma cover for Miami's Web Data Builders: Speakeasy Wine & Vinyl Night. A square photo, at least 1080 px; it fills the canvas edge to edge, and the type covers its top third"
+        }
+      ],
+      "path": "/image-projects/events-miami-vinyl-3/index.html",
+      "thumb": "/image-projects/events-miami-vinyl-3/thumb.jpg"
+    },
+    {
+      "id": "events-mumbai-mahua-1",
+      "title": "Mumbai mahua: golden hour",
+      "description": "A mahua cocktail with the Massive mark dusted in red spice on its foam, on green marble with burrata makhani, pani puri and dosa cones, in low golden light. A square Luma event cover (AI photo, Gemini through ElevenLabs). Made for Mumbai's Web Data Builders: Indian Fusion & Mahua Cocktails. With the event's name, date and city over the top of the photo.",
+      "group": "massive",
+      "category": "events",
+      "template": null,
+      "series": "Web Data Builders",
+      "status": "draft",
+      "tags": [
+        "events",
+        "luma",
+        "mumbai",
+        "cocktail",
+        "indian food",
+        "photo"
+      ],
+      "source": null,
+      "width": 1080,
+      "height": 1080,
+      "scale": 2,
+      "format": "square",
+      "formats": null,
+      "updated": "2026-12-16T17:54:20.892Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "headline",
+          "label": "Event name",
+          "type": "text",
+          "default": "Indian Fusion\n& Mahua Cocktails",
+          "hint": "Two lines at most. A line break sets where it wraps; a long name gets smaller to fit"
+        },
+        {
+          "id": "date",
+          "label": "Date",
+          "type": "text",
+          "default": "January 11",
+          "hint": "As on the Luma page, e.g. January 19"
+        },
+        {
+          "id": "city",
+          "label": "City",
+          "type": "text",
+          "default": "Mumbai",
+          "hint": "The city only: approved guests get the address from Luma"
+        },
+        {
+          "id": "text",
+          "label": "Show the text",
+          "type": "toggle",
+          "default": true,
+          "hint": "Off leaves the photo alone"
+        },
+        {
+          "id": "photo",
+          "label": "Photo",
+          "type": "image",
+          "default": "assets/photo.webp",
+          "hint": "The Luma cover for Mumbai's Web Data Builders: Indian Fusion & Mahua Cocktails. A square photo, at least 1080 px; it fills the canvas edge to edge, and the type covers its top third"
+        }
+      ],
+      "path": "/image-projects/events-mumbai-mahua-1/index.html",
+      "thumb": "/image-projects/events-mumbai-mahua-1/thumb.jpg"
+    },
+    {
+      "id": "events-mumbai-mahua-2",
+      "title": "Mumbai mahua: the full table",
+      "description": "A fuller table around the mahua cocktail with the Massive mark in red spice on its foam: burrata makhani, naan, pani puri, dosa cones and charred broccoli on green marble. A square Luma event cover (AI photo, Gemini through ElevenLabs). Made for Mumbai's Web Data Builders: Indian Fusion & Mahua Cocktails. With the event's name, date and city over the top of the photo.",
+      "group": "massive",
+      "category": "events",
+      "template": null,
+      "series": "Web Data Builders",
+      "status": "draft",
+      "tags": [
+        "events",
+        "luma",
+        "mumbai",
+        "cocktail",
+        "indian food",
+        "photo"
+      ],
+      "source": null,
+      "width": 1080,
+      "height": 1080,
+      "scale": 2,
+      "format": "square",
+      "formats": null,
+      "updated": "2026-12-16T17:54:20.892Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "headline",
+          "label": "Event name",
+          "type": "text",
+          "default": "Indian Fusion\n& Mahua Cocktails",
+          "hint": "Two lines at most. A line break sets where it wraps; a long name gets smaller to fit"
+        },
+        {
+          "id": "date",
+          "label": "Date",
+          "type": "text",
+          "default": "January 11",
+          "hint": "As on the Luma page, e.g. January 19"
+        },
+        {
+          "id": "city",
+          "label": "City",
+          "type": "text",
+          "default": "Mumbai",
+          "hint": "The city only: approved guests get the address from Luma"
+        },
+        {
+          "id": "text",
+          "label": "Show the text",
+          "type": "toggle",
+          "default": true,
+          "hint": "Off leaves the photo alone"
+        },
+        {
+          "id": "photo",
+          "label": "Photo",
+          "type": "image",
+          "default": "assets/photo.webp",
+          "hint": "The Luma cover for Mumbai's Web Data Builders: Indian Fusion & Mahua Cocktails. A square photo, at least 1080 px; it fills the canvas edge to edge, and the type covers its top third"
+        }
+      ],
+      "path": "/image-projects/events-mumbai-mahua-2/index.html",
+      "thumb": "/image-projects/events-mumbai-mahua-2/thumb.jpg"
+    },
+    {
+      "id": "events-mumbai-mahua-2-join",
+      "title": "Mumbai mahua: the full table (join link)",
+      "description": "A fuller table around the mahua cocktail with the Massive mark in red spice on its foam: burrata makhani, naan, pani puri, dosa cones and charred broccoli on green marble. A square invite (AI photo, Gemini through ElevenLabs). Made for Mumbai's Web Data Builders: Indian Fusion & Mahua Cocktails. With the event's name, date and city over the top of the photo. The link to the Luma page is in the bottom corner. A copy of events-mumbai-mahua-2, for sharing away from Luma.",
+      "group": "massive",
+      "category": "events",
+      "template": null,
+      "series": "Web Data Builders",
+      "status": "draft",
+      "tags": [
+        "events",
+        "luma",
+        "mumbai",
+        "cocktail",
+        "indian food",
+        "photo"
+      ],
+      "source": null,
+      "width": 1080,
+      "height": 1080,
+      "scale": 2,
+      "format": "square",
+      "formats": null,
+      "updated": "2026-12-16T17:59:58.338Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "headline",
+          "label": "Event name",
+          "type": "text",
+          "default": "Indian Fusion\n& Mahua Cocktails",
+          "hint": "Two lines at most. A line break sets where it wraps; a long name gets smaller to fit"
+        },
+        {
+          "id": "date",
+          "label": "Date",
+          "type": "text",
+          "default": "January 11",
+          "hint": "As on the Luma page, e.g. January 19"
+        },
+        {
+          "id": "city",
+          "label": "City",
+          "type": "text",
+          "default": "Mumbai",
+          "hint": "The city only: approved guests get the address from Luma"
+        },
+        {
+          "id": "cta",
+          "label": "Before the link",
+          "type": "text",
+          "default": "Join at",
+          "hint": "A word or two"
+        },
+        {
+          "id": "link",
+          "label": "Luma link",
+          "type": "text",
+          "default": "luma.com/dinnerinmumbai",
+          "hint": "As people would type it, without https://. Empty hides the corner"
+        },
+        {
+          "id": "text",
+          "label": "Show the text",
+          "type": "toggle",
+          "default": true,
+          "hint": "Off leaves the photo alone"
+        },
+        {
+          "id": "photo",
+          "label": "Photo",
+          "type": "image",
+          "default": "assets/photo.webp",
+          "hint": "The Luma cover for Mumbai's Web Data Builders: Indian Fusion & Mahua Cocktails. A square photo, at least 1080 px; it fills the canvas edge to edge, and the type covers its top third"
+        }
+      ],
+      "path": "/image-projects/events-mumbai-mahua-2-join/index.html",
+      "thumb": "/image-projects/events-mumbai-mahua-2-join/thumb.jpg"
+    },
+    {
+      "id": "events-mumbai-mahua-3",
+      "title": "Mumbai mahua: evening",
+      "description": "The mahua cocktail larger and closer, with the Massive mark in red spice on its foam and mahua flowers by the stem, in a darker evening room. A square Luma event cover (AI photo, Gemini through ElevenLabs). Made for Mumbai's Web Data Builders: Indian Fusion & Mahua Cocktails. With the event's name, date and city over the top of the photo.",
+      "group": "massive",
+      "category": "events",
+      "template": null,
+      "series": "Web Data Builders",
+      "status": "draft",
+      "tags": [
+        "events",
+        "luma",
+        "mumbai",
+        "cocktail",
+        "indian food",
+        "photo"
+      ],
+      "source": null,
+      "width": 1080,
+      "height": 1080,
+      "scale": 2,
+      "format": "square",
+      "formats": null,
+      "updated": "2026-12-16T17:54:20.892Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "headline",
+          "label": "Event name",
+          "type": "text",
+          "default": "Indian Fusion\n& Mahua Cocktails",
+          "hint": "Two lines at most. A line break sets where it wraps; a long name gets smaller to fit"
+        },
+        {
+          "id": "date",
+          "label": "Date",
+          "type": "text",
+          "default": "January 11",
+          "hint": "As on the Luma page, e.g. January 19"
+        },
+        {
+          "id": "city",
+          "label": "City",
+          "type": "text",
+          "default": "Mumbai",
+          "hint": "The city only: approved guests get the address from Luma"
+        },
+        {
+          "id": "text",
+          "label": "Show the text",
+          "type": "toggle",
+          "default": true,
+          "hint": "Off leaves the photo alone"
+        },
+        {
+          "id": "photo",
+          "label": "Photo",
+          "type": "image",
+          "default": "assets/photo.webp",
+          "hint": "The Luma cover for Mumbai's Web Data Builders: Indian Fusion & Mahua Cocktails. A square photo, at least 1080 px; it fills the canvas edge to edge, and the type covers its top third"
+        }
+      ],
+      "path": "/image-projects/events-mumbai-mahua-3/index.html",
+      "thumb": "/image-projects/events-mumbai-mahua-3/thumb.jpg"
+    },
+    {
       "id": "events-recap",
       "title": "Event recap",
       "description": "Event recap in the house look: three photos from the event, a thank-you headline, the event line and one takeaway. Source: scripts/deck/prague-crawl-2027.html (Prague Crawl 2026, May 20, 2026; 250+ attendees; 17 talks, demos and a panel) and praguecrawl.com/agenda; photos from public/image-projects/_prague-crawl/.",
@@ -6009,6 +6561,280 @@
       ],
       "path": "/image-projects/events-sf-dinner/index.html",
       "thumb": "/image-projects/events-sf-dinner/thumb.jpg"
+    },
+    {
+      "id": "events-singapore-secret-door-1",
+      "title": "Singapore secret door: dark wood",
+      "description": "A hidden shelf door half open in an old provision shop with dark wooden shelves, with a small dining room behind it, and the Massive icon as a solid ceramic ornament in its orange gradient, standing under a spotlight on the shelf beside the door. A square Luma event cover (AI photo, Gemini through ElevenLabs). Made for Singapore's Web Data Builders: Dinner Behind the Secret Door. With the event's name, date and city over the top of the photo.",
+      "group": "massive",
+      "category": "events",
+      "template": null,
+      "series": "Web Data Builders",
+      "status": "draft",
+      "tags": [
+        "events",
+        "luma",
+        "singapore",
+        "secret door",
+        "provision shop",
+        "photo"
+      ],
+      "source": null,
+      "width": 1080,
+      "height": 1080,
+      "scale": 2,
+      "format": "square",
+      "formats": null,
+      "updated": "2026-12-16T17:54:20.893Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "headline",
+          "label": "Event name",
+          "type": "text",
+          "default": "Dinner Behind\nthe Secret Door",
+          "hint": "Two lines at most. A line break sets where it wraps; a long name gets smaller to fit"
+        },
+        {
+          "id": "date",
+          "label": "Date",
+          "type": "text",
+          "default": "January 13",
+          "hint": "As on the Luma page, e.g. January 19"
+        },
+        {
+          "id": "city",
+          "label": "City",
+          "type": "text",
+          "default": "Singapore",
+          "hint": "The city only: approved guests get the address from Luma"
+        },
+        {
+          "id": "text",
+          "label": "Show the text",
+          "type": "toggle",
+          "default": true,
+          "hint": "Off leaves the photo alone"
+        },
+        {
+          "id": "photo",
+          "label": "Photo",
+          "type": "image",
+          "default": "assets/photo.webp",
+          "hint": "The Luma cover for Singapore's Web Data Builders: Dinner Behind the Secret Door. A square photo, at least 1080 px; it fills the canvas edge to edge, and the type covers its top third"
+        }
+      ],
+      "path": "/image-projects/events-singapore-secret-door-1/index.html",
+      "thumb": "/image-projects/events-singapore-secret-door-1/thumb.jpg"
+    },
+    {
+      "id": "events-singapore-secret-door-2",
+      "title": "Singapore secret door: warm wood",
+      "description": "A hidden shelf door half open in an old provision shop with lighter, warmly lit shelves and trailing plants, with a small dining room behind it, and the Massive icon as a solid ceramic ornament in its orange gradient, standing under a spotlight on the shelf beside the door. A square Luma event cover (AI photo, Gemini through ElevenLabs). Made for Singapore's Web Data Builders: Dinner Behind the Secret Door. With the event's name, date and city over the top of the photo.",
+      "group": "massive",
+      "category": "events",
+      "template": null,
+      "series": "Web Data Builders",
+      "status": "draft",
+      "tags": [
+        "events",
+        "luma",
+        "singapore",
+        "secret door",
+        "provision shop",
+        "photo"
+      ],
+      "source": null,
+      "width": 1080,
+      "height": 1080,
+      "scale": 2,
+      "format": "square",
+      "formats": null,
+      "updated": "2026-12-16T17:54:20.893Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "headline",
+          "label": "Event name",
+          "type": "text",
+          "default": "Dinner Behind\nthe Secret Door",
+          "hint": "Two lines at most. A line break sets where it wraps; a long name gets smaller to fit"
+        },
+        {
+          "id": "date",
+          "label": "Date",
+          "type": "text",
+          "default": "January 13",
+          "hint": "As on the Luma page, e.g. January 19"
+        },
+        {
+          "id": "city",
+          "label": "City",
+          "type": "text",
+          "default": "Singapore",
+          "hint": "The city only: approved guests get the address from Luma"
+        },
+        {
+          "id": "text",
+          "label": "Show the text",
+          "type": "toggle",
+          "default": true,
+          "hint": "Off leaves the photo alone"
+        },
+        {
+          "id": "photo",
+          "label": "Photo",
+          "type": "image",
+          "default": "assets/photo.webp",
+          "hint": "The Luma cover for Singapore's Web Data Builders: Dinner Behind the Secret Door. A square photo, at least 1080 px; it fills the canvas edge to edge, and the type covers its top third"
+        }
+      ],
+      "path": "/image-projects/events-singapore-secret-door-2/index.html",
+      "thumb": "/image-projects/events-singapore-secret-door-2/thumb.jpg"
+    },
+    {
+      "id": "events-singapore-secret-door-2-join",
+      "title": "Singapore secret door: warm wood (join link)",
+      "description": "A hidden shelf door half open in an old provision shop with lighter, warmly lit shelves and trailing plants, with a small dining room behind it, and the Massive icon as a solid ceramic ornament in its orange gradient, standing under a spotlight on the shelf beside the door. A square invite (AI photo, Gemini through ElevenLabs). Made for Singapore's Web Data Builders: Dinner Behind the Secret Door. With the event's name, date and city over the top of the photo. The link to the Luma page is in the bottom corner. A copy of events-singapore-secret-door-2, for sharing away from Luma.",
+      "group": "massive",
+      "category": "events",
+      "template": null,
+      "series": "Web Data Builders",
+      "status": "draft",
+      "tags": [
+        "events",
+        "luma",
+        "singapore",
+        "secret door",
+        "provision shop",
+        "photo"
+      ],
+      "source": null,
+      "width": 1080,
+      "height": 1080,
+      "scale": 2,
+      "format": "square",
+      "formats": null,
+      "updated": "2026-12-16T17:59:58.340Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "headline",
+          "label": "Event name",
+          "type": "text",
+          "default": "Dinner Behind\nthe Secret Door",
+          "hint": "Two lines at most. A line break sets where it wraps; a long name gets smaller to fit"
+        },
+        {
+          "id": "date",
+          "label": "Date",
+          "type": "text",
+          "default": "January 13",
+          "hint": "As on the Luma page, e.g. January 19"
+        },
+        {
+          "id": "city",
+          "label": "City",
+          "type": "text",
+          "default": "Singapore",
+          "hint": "The city only: approved guests get the address from Luma"
+        },
+        {
+          "id": "cta",
+          "label": "Before the link",
+          "type": "text",
+          "default": "Join at",
+          "hint": "A word or two"
+        },
+        {
+          "id": "link",
+          "label": "Luma link",
+          "type": "text",
+          "default": "luma.com/massive-dinner-singapore",
+          "hint": "As people would type it, without https://. Empty hides the corner"
+        },
+        {
+          "id": "text",
+          "label": "Show the text",
+          "type": "toggle",
+          "default": true,
+          "hint": "Off leaves the photo alone"
+        },
+        {
+          "id": "photo",
+          "label": "Photo",
+          "type": "image",
+          "default": "assets/photo.webp",
+          "hint": "The Luma cover for Singapore's Web Data Builders: Dinner Behind the Secret Door. A square photo, at least 1080 px; it fills the canvas edge to edge, and the type covers its top third"
+        }
+      ],
+      "path": "/image-projects/events-singapore-secret-door-2-join/index.html",
+      "thumb": "/image-projects/events-singapore-secret-door-2-join/thumb.jpg"
+    },
+    {
+      "id": "events-singapore-secret-door-3",
+      "title": "Singapore secret door: the whole wall",
+      "description": "Pulled back: a full wall of provision shop shelves with a hidden door half open and a small dining room behind it, and the Massive icon as a solid ceramic piece in its orange gradient, mounted on the back wall in the centre of its shelf cell. A square Luma event cover (AI photo, Gemini through ElevenLabs). Made for Singapore's Web Data Builders: Dinner Behind the Secret Door. With the event's name, date and city over the top of the photo.",
+      "group": "massive",
+      "category": "events",
+      "template": null,
+      "series": "Web Data Builders",
+      "status": "draft",
+      "tags": [
+        "events",
+        "luma",
+        "singapore",
+        "secret door",
+        "provision shop",
+        "photo"
+      ],
+      "source": null,
+      "width": 1080,
+      "height": 1080,
+      "scale": 2,
+      "format": "square",
+      "formats": null,
+      "updated": "2026-12-16T17:54:20.893Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "headline",
+          "label": "Event name",
+          "type": "text",
+          "default": "Dinner Behind\nthe Secret Door",
+          "hint": "Two lines at most. A line break sets where it wraps; a long name gets smaller to fit"
+        },
+        {
+          "id": "date",
+          "label": "Date",
+          "type": "text",
+          "default": "January 13",
+          "hint": "As on the Luma page, e.g. January 19"
+        },
+        {
+          "id": "city",
+          "label": "City",
+          "type": "text",
+          "default": "Singapore",
+          "hint": "The city only: approved guests get the address from Luma"
+        },
+        {
+          "id": "text",
+          "label": "Show the text",
+          "type": "toggle",
+          "default": true,
+          "hint": "Off leaves the photo alone"
+        },
+        {
+          "id": "photo",
+          "label": "Photo",
+          "type": "image",
+          "default": "assets/photo.webp",
+          "hint": "The Luma cover for Singapore's Web Data Builders: Dinner Behind the Secret Door. A square photo, at least 1080 px; it fills the canvas edge to edge, and the type covers its top third"
+        }
+      ],
+      "path": "/image-projects/events-singapore-secret-door-3/index.html",
+      "thumb": "/image-projects/events-singapore-secret-door-3/thumb.jpg"
     },
     {
       "id": "events-speaker",

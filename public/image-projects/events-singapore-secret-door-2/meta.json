@@ -1,0 +1,58 @@
+{
+  "id": "events-singapore-secret-door-2",
+  "title": "Singapore secret door: warm wood",
+  "description": "A hidden shelf door half open in an old provision shop with lighter, warmly lit shelves and trailing plants, with a small dining room behind it, and the Massive icon as a solid ceramic ornament in its orange gradient, standing under a spotlight on the shelf beside the door. A square Luma event cover (AI photo, Gemini through ElevenLabs). Made for Singapore's Web Data Builders: Dinner Behind the Secret Door. With the event's name, date and city over the top of the photo.",
+  "group": "massive",
+  "category": "events",
+  "template": null,
+  "series": "Web Data Builders",
+  "status": "draft",
+  "tags": [
+    "events",
+    "luma",
+    "singapore",
+    "secret door",
+    "provision shop",
+    "photo"
+  ],
+  "source": null,
+  "width": 1080,
+  "height": 1080,
+  "fields": [
+    {
+      "id": "headline",
+      "label": "Event name",
+      "type": "text",
+      "default": "Dinner Behind\nthe Secret Door",
+      "hint": "Two lines at most. A line break sets where it wraps; a long name gets smaller to fit"
+    },
+    {
+      "id": "date",
+      "label": "Date",
+      "type": "text",
+      "default": "January 13",
+      "hint": "As on the Luma page, e.g. January 19"
+    },
+    {
+      "id": "city",
+      "label": "City",
+      "type": "text",
+      "default": "Singapore",
+      "hint": "The city only: approved guests get the address from Luma"
+    },
+    {
+      "id": "text",
+      "label": "Show the text",
+      "type": "toggle",
+      "default": true,
+      "hint": "Off leaves the photo alone"
+    },
+    {
+      "id": "photo",
+      "label": "Photo",
+      "type": "image",
+      "default": "assets/photo.webp",
+      "hint": "The Luma cover for Singapore's Web Data Builders: Dinner Behind the Secret Door. A square photo, at least 1080 px; it fills the canvas edge to edge, and the type covers its top third"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+/* Comic lettering for the whole project (OFL, licence beside the file). */
+@font-face {
+  font-family: "Comic Neue";
+  font-weight: 700;
+  src: url("assets/fonts/comic-neue-700.woff2") format("woff2");
+}
+.toon-page,
+.toon text {
+  font-family: "Comic Neue", sans-serif;
+  font-weight: 700;
+}
+.toon {
+  display: block;
+}

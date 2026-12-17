@@ -1,0 +1,258 @@
+/* The captions are TikTok Sans ExtraBold (OFL, licence beside the file), white with a black outline. Inter is the chat
+   window's. */
+@font-face {
+  font-family: "TikTok Sans";
+  font-weight: 800;
+  src: url("assets/fonts/tiktok-sans-800.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 100 900;
+  src: url("assets/fonts/inter.woff2") format("woff2");
+}
+.pov {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 120px;
+  overflow: visible;
+}
+.cap {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: visible;
+}
+/* The outline is drawn first and its corners are rounded, like a phone editor's caption. */
+.pov text,
+.cap text {
+  font-family: "TikTok Sans", sans-serif;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-anchor: middle;
+  fill: #fff;
+  stroke: #000;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+}
+.pov text {
+  font-size: 80px;
+  stroke-width: 18px;
+}
+/* A scene: the stage slides and smears, the world holds the toys at the 4:5 photos' own size and places. The wide
+   frame shows world x -420 to 2780 and y 385 to 2185. */
+.stage {
+  position: absolute;
+  inset: 0;
+}
+.world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1856px;
+  height: 2304px;
+  transform: translate(252px, -231px) scale(0.6);
+  transform-origin: 0 0;
+}
+.world img {
+  position: absolute;
+  max-width: none;
+}
+.room {
+  left: -432px;
+  top: 385px;
+  width: 3225px;
+  height: 1800px;
+}
+/* The room carries on past its right edge, so the next scene's blurred edge has something under it. */
+.bleed {
+  position: absolute;
+  left: 2793px;
+  background-size: 100% 100%;
+  transform: scaleX(-1);
+}
+.toy,
+.joint,
+.puddle,
+.fx {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1856px;
+  height: 2304px;
+  overflow: visible;
+}
+/* Things on the wall throw a soft shadow down and to the right, as in the photos. */
+.hung {
+  filter: drop-shadow(12px 14px 11px rgba(28, 16, 26, 0.5));
+}
+.pinned {
+  filter: drop-shadow(3px 5px 3px rgba(28, 16, 26, 0.5));
+}
+/* Where a toy stands on the floor: dark right under it, and a wider, fainter patch around that. */
+.foot {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(22, 10, 8, 0.72), rgba(22, 10, 8, 0.4) 48%, rgba(22, 10, 8, 0));
+}
+.candle {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  margin: 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 205, 120, 0.5), rgba(255, 170, 90, 0.18) 45%, rgba(255, 170, 90, 0));
+  mix-blend-mode: screen;
+}
+.light {
+  position: absolute;
+  inset: 0;
+  background: #000;
+}
+.glow path,
+.glow ellipse {
+  fill: #a8ffd3;
+  stroke: #a8ffd3;
+}
+.glow path[fill="none"] {
+  fill: none;
+}
+.glow {
+  filter: drop-shadow(0 0 9px rgba(92, 255, 178, 0.8));
+}
+
+/* Astra's lines: a small ChatGPT window. */
+.chat {
+  position: absolute;
+  left: 1058px;
+  top: 106px;
+  width: 614px;
+  box-sizing: border-box;
+  padding: 12px 18px 14px;
+  border-radius: 28px;
+  background: #fff;
+  color: #0d0d0d;
+  font-family: "Inter", sans-serif;
+  transform-origin: -14px 190px;
+  box-shadow: 0 2px 6px rgba(13, 13, 13, 0.16), 8px 18px 36px rgba(20, 12, 18, 0.36);
+}
+.chat::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 175px;
+  width: 30px;
+  height: 30px;
+  border-radius: 0 0 0 8px;
+  background: #fff;
+  transform: rotate(45deg);
+}
+.chat svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.chat-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  color: #5d5d5d;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.chat-bar b {
+  margin-left: 8px;
+  color: #0d0d0d;
+  font-weight: 600;
+}
+.chat-bar .end {
+  margin-left: auto;
+}
+.chat-msg {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  margin-top: 8px;
+}
+.chat-logo {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  margin-top: 3px;
+  border-radius: 50%;
+  border: 1.5px solid #dcdcdc;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+}
+.chat .chat-logo svg {
+  fill: #0d0d0d;
+  stroke: none;
+}
+.chat-text {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 46px;
+  letter-spacing: -0.022em;
+  white-space: nowrap;
+}
+.chat-line {
+  display: block;
+}
+.chat-word {
+  position: relative;
+}
+.chat-word i,
+.chat-dot {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #0d0d0d;
+}
+.chat-word i {
+  left: calc(100% + 9px);
+  top: 12px;
+}
+.chat-dot {
+  left: 58px;
+  top: 12px;
+}
+.chat-ask {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  margin-top: 10px;
+  padding: 0 8px 0 16px;
+  box-sizing: border-box;
+  border-radius: 28px;
+  border: 1.5px solid #dedede;
+  background: #fff;
+  color: #6e6e6e;
+  font-size: 25px;
+  box-shadow: 0 3px 10px rgba(13, 13, 13, 0.07);
+}
+.chat-ask span {
+  flex: 1;
+}
+.chat-ask .voice {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #0d0d0d;
+  color: #fff;
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+        }
+      </style>
+      <!-- Frame 2, Date night: Astra has flowers, a candle-lit table and the anniversary on the calendar -->
+      <div id="root" data-composition-id="s2-date-night" data-width="1080" data-height="1350" data-duration="3.5">
+        <div class="toon-page" data-layout-allow-overlap data-layout-allow-overflow></div>
+      </div>
+      <script>
+        (() => {
+          const T = Toon;
+          const bouquet = `<g class="bouquet" transform="translate(172 -318) rotate(14)">
+            ${T.shape("M -34 -10 L 34 -10 L 8 96 L -8 96 Z", "#fff")}
+            ${[[-34, -28], [0, -46], [34, -28], [-16, -8], [18, -8]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="22" fill="#ff5a76" stroke="${T.INK}" stroke-width="5"/><circle cx="${x}" cy="${y}" r="6" fill="#ffd45e"/>`).join("")}
+          </g>`;
+          const calendar = `<g class="calendar" transform="translate(618 352)">
+            <rect width="150" height="160" rx="6" fill="#fff" stroke="${T.INK}" stroke-width="6"/>
+            <rect width="150" height="40" rx="6" fill="#ff5a76" stroke="${T.INK}" stroke-width="6"/>
+            ${[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => `<rect x="${17 + c * 31}" y="${56 + r * 32}" width="22" height="20" fill="#d9d9d9"/>`).join("")).join("")}
+            ${T.heart(90, 99, 0.95)}
+          </g>`;
+          const table = `<g class="table">
+            ${T.line("M 716 930 L 716 1058", 16)}${T.line("M 664 1060 L 768 1060", 12)}
+            <ellipse cx="716" cy="922" rx="118" ry="26" fill="#fff" stroke="${T.INK}" stroke-width="6"/>
+            <rect x="704" y="838" width="24" height="78" fill="#ffe9a8" stroke="${T.INK}" stroke-width="5"/>
+            <path d="M 716 786 Q 738 816 716 832 Q 694 816 716 786 Z" fill="#ffb02e" stroke="${T.INK}" stroke-width="5"/>
+            ${[650, 782].map((x) => T.shape(`M ${x - 18} 852 L ${x + 18} 852 Q ${x + 16} 884 ${x} 886 Q ${x - 16} 884 ${x - 18} 852 Z`, "#c2335a", 5) + T.line(`M ${x} 886 L ${x} 914 M ${x - 12} 916 L ${x + 12} 916`, 5)).join("")}
+          </g>`;
+          T.mount("s2-date-night", 3.5, {
+            step: 2,
+            wall: "#f9cdc9",
+            floor: "#b9705f",
+            caption: "Wait a minute.",
+            art:
+              T.photo({ x: 92, y: 330, id: "s2-photo" }) +
+              calendar +
+              T.person({ who: "him", x: 170, y: 1040, eyes: "wide", mouth: "gasp", look: [9, 0] }) +
+              T.astra({ x: 466, y: 1040, look: [10, 0], held: bouquet, armR: [[140, -230], [170, -262]] }) +
+              T.person({ who: "her", x: 902, y: 1040, eyes: "happy", mouth: "grin", armL: [[-128, -262], [-72, -366]], armR: [[128, -262], [72, -366]] }) +
+              table +
+              T.heart(836, 446, 1, -14) + T.heart(902, 420, 1.2) + T.heart(968, 446, 1, 14) +
+              T.say(540, 206, ["I planned date night.", "And remembered your anniversary."], "M 470 300 L 466 408", 56),
+          });
+        })();
+      </script>
+    </template>
+  </body>
+</html>

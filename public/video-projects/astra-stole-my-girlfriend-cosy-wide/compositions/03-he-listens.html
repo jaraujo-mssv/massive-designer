@@ -1,0 +1,80 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+        }
+      </style>
+      <!-- Frame 3, He listens: they sway on the sofa, and the photo slips -->
+      <div id="root" data-composition-id="c3-he-listens" data-width="1920" data-height="1080" data-duration="4">
+        <svg width="0" height="0" style="position: absolute"><filter id="c3-he-listens-smear" x="-20%" y="0" width="140%" height="100%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="0 0" /></filter></svg>
+        <div class="stage" role="img" aria-label="She cuddles up to Astra on the sofa while he stands beside them, and the photo slips crooked" data-layout-allow-overflow>
+          <div class="world" data-layout-allow-overflow data-layout-allow-overlap>
+            <img class="room" src="assets/puppets/3-room.webp" alt="" />
+            <div class="room bleed" style="background-image: url(assets/puppets/3-room.webp)"></div>
+            <div class="puppet" data-p="photo" data-pivot="329 638"><img src="assets/puppets/3-photo.webp" alt="" style="left: 83px; top: 626px" /></div>
+            <div class="foot" style="left: 300px; top: 2026px; width: 420px"></div>
+            <div class="foot" style="left: 820px; top: 2022px; width: 760px"></div>
+            <div class="puppet" data-p="man" data-pivot="500 2075">
+              <div class="joint" data-p="man-head" data-pivot="515 1278">
+                <img src="assets/puppets/3-man-head.webp" alt="" style="left: 320px; top: 902px" />
+                <svg class="fx" viewBox="0 0 1856 2304" data-p="dots" fill="#35175a"><ellipse /><ellipse /></svg>
+              </div>
+              <img src="assets/puppets/3-man-body.webp" alt="" style="left: 326px; top: 1254px" />
+            </div>
+            <div class="puppet" data-p="astra" data-pivot="1038 1900">
+              <img src="assets/puppets/3-astra-body.webp" alt="" style="left: 757px; top: 1176px" />
+              <div class="joint" data-p="astra-head" data-pivot="1038 1222">
+                <img src="assets/puppets/3-astra-head.webp" alt="" style="left: 805px; top: 773px" />
+                <svg class="fx glow" data-p="face" viewBox="0 0 1856 2304"></svg>
+              </div>
+            </div>
+            <svg class="fx" data-p="hearts" viewBox="0 0 1856 2304"></svg>
+            <div class="puppet" data-p="her" data-pivot="1380 1900"><img src="assets/puppets/3-her.webp" alt="" style="left: 1185px; top: 1066px" /></div>
+          </div>
+          <svg class="bubble" data-p="speech" viewBox="0 0 1920 1080" data-layout-allow-overlap></svg>
+        </div>
+      </div>
+      <script>
+        Puppets.scene("c3-he-listens", { duration: 4 }, ({ $, pose }) => {
+          const { wiggle, boing, bump, ramp, inOut } = Puppets;
+          const SLIP = 2.05;
+          const face = Puppets.face($("face"), { eyes: [[960, 1043], [1112, 1043]], mouth: [1036, 1078] });
+          const hearts = Puppets.hearts($("hearts"), { from: [1352, 1000], rise: 350, spread: 52, start: 0.45, every: 0.4, life: 1.8, fill: "#fb6763" });
+          const speech = Puppets.speech($("speech"), { box: [1116, 136, 778, 186], tail: [1260, 1182, 446], lines: ["He actually listens.", "And he has unlimited context."] }, 0.75);
+          const dots = [...$("dots").children];
+
+          return (t) => {
+            const rock = Math.sin(Math.PI * 2 * 0.5 * t); // the two on the sofa sway as one
+            const hangs = -10.6 * (1 - boing(t, SLIP, 1.9, 3.2)); // straight until it slips
+            const glance = ramp(t, 0.95, 1.1, inOut) - ramp(t, 1.7, 1.85, inOut); // at them
+            const look = ramp(t, SLIP + 0.1, SLIP + 0.2) - ramp(t, SLIP + 0.75, SLIP + 0.9); // at the photo
+            const sigh = ramp(t, 2.9, 3.25, inOut);
+            const shut = Math.max(bump(t, 0.75, 0.9), bump(t, 1.85, 2), bump(t, 2.95, 3.12));
+
+            pose("photo", { r: hangs + (t < SLIP ? 0.5 : 0.9) * wiggle(t, 1, 0.5) });
+            pose("man", { x: 3 * wiggle(t, 2), y: 0, r: 0.7 * wiggle(t, 5), sy: 1 - 0.014 * sigh });
+            pose("man-head", { r: 1.3 * wiggle(t, 8, 0.5) + 2.5 * glance - 5 * look + 3 * sigh, y: 3 * wiggle(t, 3, 0.7) + 7 * sigh });
+            dots.forEach((el, i) => {
+              const [x, y] = i ? [596, 1087] : [479.5, 1104.5];
+              FrameKit.attrs(el, { cx: x + 7 * glance - 8 * look, cy: y + 2 * glance - 5 * look, rx: 13, ry: Math.max(2.5, 17 * (1 - shut)) });
+            });
+            pose("astra", { x: 3 * wiggle(t, 11), r: 1.1 * rock + 0.4 * wiggle(t, 7) });
+            pose("astra-head", { r: 2.2 * Math.sin(Math.PI * t - 0.5) + 2 * ramp(t, 0.6, 1.2, inOut) });
+            pose("her", { x: 3 * wiggle(t, 11), y: 3 * wiggle(t, 14, 0.8), r: 1.5 * rock + 0.5 * wiggle(t, 12) });
+            face({ blink: bump(t, 1.45, 1.62) + bump(t, 3.0, 3.17), look: -13 * look });
+            hearts(t);
+            speech(t);
+          };
+        });
+      </script>
+    </template>
+  </body>
+</html>

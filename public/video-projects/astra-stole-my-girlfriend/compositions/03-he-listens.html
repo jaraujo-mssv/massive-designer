@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+        }
+      </style>
+      <!-- Frame 3, He actually listens: the two of them on the sofa, him standing beside it -->
+      <div id="root" data-composition-id="s3-he-listens" data-width="1080" data-height="1350" data-duration="3.5">
+        <div class="toon-page" data-layout-allow-overlap data-layout-allow-overflow></div>
+      </div>
+      <script>
+        (() => {
+          const T = Toon;
+          const sofaBack = `<g class="sofa-back">
+            <rect x="388" y="684" width="622" height="300" rx="56" fill="#e9794f" stroke="${T.INK}" stroke-width="6"/>
+            ${T.line("M 700 690 L 700 900")}
+          </g>`;
+          const sofaSeat = `<g class="sofa-seat">
+            <rect x="420" y="918" width="560" height="96" rx="24" fill="#f08e66" stroke="${T.INK}" stroke-width="6"/>
+            ${T.line("M 700 922 L 700 1010")}
+          </g>`;
+          const sofaArms = `<g class="sofa-arms">${[366, 948].map((x) => `<rect x="${x}" y="826" width="84" height="204" rx="38" fill="#e9794f" stroke="${T.INK}" stroke-width="6"/>`).join("")}</g>`;
+          T.mount("s3-he-listens", 3.5, {
+            step: 3,
+            wall: "#d6cff0",
+            floor: "#8f7bb0",
+            caption: "Bro is running on 400K tokens.",
+            art:
+              T.photo({ x: 92, y: 322, rot: 13, id: "s3-photo" }) +
+              sofaBack + sofaSeat +
+              T.person({ who: "her", x: 800, y: 1058, sit: 18, lean: -11, eyes: "happy", mouth: "smile", armR: [[112, -230], [36, -196]] }) +
+              T.astra({ x: 588, y: 1010, scale: 0.94, hover: false, look: [10, 2], armR: [[150, -262], [196, -214]] }) +
+              sofaArms +
+              T.person({ who: "him", x: 190, y: 1052, mouth: "frown", brows: "worried", look: [9, 0] }) +
+              T.heart(642, 416, 1, -12) + T.heart(706, 392, 1.25) + T.heart(770, 424, 1, 10) + T.heart(716, 462, 0.75, -6) +
+              T.say(610, 222, ["He actually listens.", "And he has unlimited context."], "M 880 312 Q 872 400 812 492", 56),
+          });
+        })();
+      </script>
+    </template>
+  </body>
+</html>

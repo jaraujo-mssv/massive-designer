@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+        }
+      </style>
+      <!-- Frame 4, The breakup: Astra and Her leave by the front door, and the photo on the wall has changed -->
+      <div id="root" data-composition-id="s4-breakup" data-width="1080" data-height="1350" data-duration="3.5">
+        <div class="toon-page" data-layout-allow-overlap data-layout-allow-overflow></div>
+      </div>
+      <script>
+        (() => {
+          const T = Toon;
+          const door = `<g class="door">
+            <path d="M 772 905 L 1110 905 L 1110 1010 L 706 1010 Z" fill="#ffe27a" opacity="0.75"/>
+          <rect x="742" y="352" width="330" height="553" fill="#8c5a3a" stroke="${T.INK}" stroke-width="6"/>
+            <rect x="772" y="382" width="330" height="523" fill="#ffe27a" stroke="${T.INK}" stroke-width="6"/>
+            </g>`;
+          const suitcase = `<g class="suitcase">
+            ${T.line("M 704 902 L 704 872 L 752 872 L 752 902", 9)}
+            <rect x="660" y="902" width="136" height="132" rx="16" fill="#f5b83d" stroke="${T.INK}" stroke-width="6"/>
+            ${T.line("M 690 904 L 690 1032 M 766 904 L 766 1032", 5)}
+            ${T.heart(728, 966, 0.8)}
+          </g>`;
+          const puddle = `<path class="puddle" d="M 78 1050 Q 70 1022 130 1024 Q 200 1008 268 1024 Q 330 1024 318 1050 Q 300 1074 200 1070 Q 92 1074 78 1050 Z" fill="#6cc5f2" stroke="${T.INK}" stroke-width="5"/>`;
+          T.mount("s4-breakup", 3.5, {
+            step: 4,
+            wall: "#bcc7d3",
+            floor: "#7e8a99",
+            card: ["RELATIONSHIP STATUS:", "RATE LIMIT EXCEEDED"],
+            art:
+              T.photo({ x: 92, y: 330, left: "astra", id: "s4-photo" }) +
+              door + puddle +
+              T.person({ who: "him", x: 198, y: 1046, mouth: "frown", brows: "worried", tears: true }) +
+              T.person({ who: "her", x: 924, y: 1030, look: [8, 0], mouth: "smile" }) +
+              T.astra({ x: 590, y: 1040, look: [-14, 0], armL: [[-152, -286], [-164, -384]], armR: [[132, -220], [138, -168]] }) +
+              suitcase +
+              T.say(610, 222, ["Would you like me to", "summarize your breakup?"], "M 596 314 L 591 406", 58),
+          });
+        })();
+      </script>
+    </template>
+  </body>
+</html>

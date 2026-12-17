@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <title>Astra stole my girlfriend (toys)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="lib/frame-kit.js"></script>
+    <script src="js/format.js"></script>
+    <script src="js/toys.js"></script>
+    <link rel="stylesheet" href="toys.css" />
+    <style>
+      html,
+      body {
+        width: 1080px;
+        height: 1350px;
+        overflow: hidden;
+        background: #1c1014;
+      }
+      #stage {
+        position: relative;
+        width: 1080px;
+        height: 1350px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Four scenes of toy stop motion on the source video's cuts (3.5, 7 and 10.5 s). Each starts 0.25 s early and ends
+         0.25 s late, and the overlap is the sideways push. The title stays put above them. -->
+    <div id="stage" data-composition-id="astra-stole-my-girlfriend-toys" data-start="0" data-duration="14" data-fps="24" data-width="1080" data-height="1350">
+      <div id="c1-meet-astra" class="clip scene" data-composition-id="c1-meet-astra" data-composition-src="compositions/01-meet-astra.html"
+        data-start="0" data-duration="3.75" data-track-index="1" data-width="1080" data-height="1350"></div>
+      <div id="c2-date-night" class="clip scene" data-composition-id="c2-date-night" data-composition-src="compositions/02-date-night.html"
+        data-start="3.25" data-duration="4" data-track-index="2" data-width="1080" data-height="1350"></div>
+      <div id="c3-he-listens" class="clip scene" data-composition-id="c3-he-listens" data-composition-src="compositions/03-he-listens.html"
+        data-start="6.75" data-duration="4" data-track-index="1" data-width="1080" data-height="1350"></div>
+      <div id="c4-breakup" class="clip scene" data-composition-id="c4-breakup" data-composition-src="compositions/04-breakup.html"
+        data-start="10.25" data-duration="3.75" data-track-index="2" data-width="1080" data-height="1350"></div>
+      <svg id="pov" class="clip pov" data-start="0" data-duration="14" data-track-index="3"><text x="540" y="82">POV: YOUR GIRLFRIEND</text><text x="540" y="159">GETS ASTRA</text></svg>
+      <!-- One sound bed for the whole video, mixed from assets/template/sfx-bed.cues.json by `npm run video:sfx`. -->
+      <audio id="sfx" src="assets/template/sfx-bed.mp3" data-start="0" data-duration="14" data-track-index="4" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 14 }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["astra-stole-my-girlfriend-toys"] = tl;
+    </script>
+  </body>
+</html>

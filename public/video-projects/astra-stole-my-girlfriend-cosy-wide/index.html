@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Astra stole my girlfriend (cosy, 16:9)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="lib/frame-kit.js"></script>
+    <script src="js/comic.js"></script>
+    <script src="js/puppets.js"></script>
+    <link rel="stylesheet" href="comic.css" />
+    <style>
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #231c45;
+      }
+      #stage {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Four scenes of cut-out puppets on the source video's cuts (3.5, 7 and 10.5 s). Each starts 0.25 s early and ends
+         0.25 s late, and the overlap is the sideways push. The title stays put above them. -->
+    <div id="stage" data-composition-id="astra-stole-my-girlfriend-cosy-wide" data-start="0" data-duration="14" data-fps="30" data-width="1920" data-height="1080">
+      <div id="c1-meet-astra" class="clip scene" data-composition-id="c1-meet-astra" data-composition-src="compositions/01-meet-astra.html"
+        data-start="0" data-duration="3.75" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="c2-date-night" class="clip scene" data-composition-id="c2-date-night" data-composition-src="compositions/02-date-night.html"
+        data-start="3.25" data-duration="4" data-track-index="2" data-width="1920" data-height="1080"></div>
+      <div id="c3-he-listens" class="clip scene" data-composition-id="c3-he-listens" data-composition-src="compositions/03-he-listens.html"
+        data-start="6.75" data-duration="4" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="c4-breakup" class="clip scene" data-composition-id="c4-breakup" data-composition-src="compositions/04-breakup.html"
+        data-start="10.25" data-duration="3.75" data-track-index="2" data-width="1920" data-height="1080"></div>
+      <h1 id="pov" class="clip pov" data-start="0" data-duration="14" data-track-index="3">POV: YOUR GIRLFRIEND GETS ASTRA</h1>
+      <!-- One sound bed for the whole video, mixed from assets/template/sfx-bed.cues.json by `npm run video:sfx`. -->
+      <audio id="sfx" src="assets/template/sfx-bed.mp3" data-start="0" data-duration="14" data-track-index="4" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 14 }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["astra-stole-my-girlfriend-cosy-wide"] = tl;
+    </script>
+  </body>
+</html>

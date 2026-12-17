@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+        }
+      </style>
+      <!-- Frame 1, Meet Astra: the happy couple's living room, with Astra between them -->
+      <div id="root" data-composition-id="s1-meet-astra" data-width="1080" data-height="1350" data-duration="3.5">
+        <div class="toon-page" data-layout-allow-overlap data-layout-allow-overflow></div>
+      </div>
+      <script>
+        (() => {
+          const T = Toon;
+          T.mount("s1-meet-astra", 3.5, {
+            step: 1,
+            wall: "#bfe4f2",
+            floor: "#c99a6b",
+            caption: "Seems harmless.",
+            art:
+              T.photo({ x: 92, y: 330, id: "s1-photo" }) +
+              T.person({ who: "him", x: 205, y: 1040, look: [5, 0], armL: [[-120, -262], [-84, -190]], armR: [[146, -292], [134, -372]] }) +
+              T.astra({ x: 530, y: 1040, armR: [[152, -292], [160, -388]] }) +
+              T.person({ who: "her", x: 862, y: 1040, look: [-5, 0], mouth: "grin", armL: [[-110, -230], [-158, -272]], armR: [[128, -250], [82, -190]] }) +
+              T.say(640, 222, ["Babe, meet my new", "AI assistant."], "M 800 318 Q 838 380 850 462"),
+          });
+        })();
+      </script>
+    </template>
+  </body>
+</html>

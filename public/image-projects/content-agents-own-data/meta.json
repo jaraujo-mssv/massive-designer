@@ -1,7 +1,7 @@
 {
   "id": "content-agents-own-data",
   "title": "Get your agents closer to your data",
-  "description": "A diagram, 4:5 dark: five kinds of tools are pulled routinely into your own database or data warehouse, and your agents connect directly to that.",
+  "description": "A diagram, square dark: five kinds of tools are pulled routinely into your own database or data warehouse, and your agents connect directly to that.",
   "group": "massive",
   "category": "content",
   "template": null,
@@ -16,13 +16,13 @@
   ],
   "source": "The post: the tools, the flow and the line about sensitive data are its own.",
   "width": 1080,
-  "height": 1350,
+  "height": 1080,
   "fields": [
     {
       "id": "headline",
       "label": "Headline",
       "type": "text",
-      "default": "Get your agents closer to your own data",
+      "default": "The closer your agents sit to your own data, the fewer calls and tokens every answer costs.",
       "hint": "Up to about 45 characters."
     },
     {

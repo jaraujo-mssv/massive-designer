@@ -2,25 +2,25 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1080, height=1350" />
+    <meta name="viewport" content="width=1080, height=1080" />
     <title>Get your agents closer to your data</title>
     <link rel="stylesheet" href="../_brand/massive.css" />
     <style>
       /* Three tiers joined by arrows: the tools, the store you own (the one red box), and the agents. No product logos: the tools are named as the post names them. */
       #canvas {
         width: 1080px;
-        height: 1350px;
+        height: 1080px;
       }
       .stack {
         position: absolute;
-        inset: 80px 80px 60px;
+        inset: 68px 80px 54px;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: space-between;
       }
       .headline {
-        font-size: 84px;
+        font-size: 66px;
         font-weight: 900;
         line-height: 1;
         letter-spacing: -0.035em;
@@ -37,19 +37,19 @@
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 18px;
+        gap: 14px;
       }
       .tools span {
-        padding: 20px 32px;
+        padding: 14px 26px;
         background: #1a1920;
         border: 1px solid rgba(250, 244, 236, 0.18);
-        border-radius: 16px;
-        font-size: 34px;
+        border-radius: 14px;
+        font-size: 30px;
         font-weight: 600;
       }
       .arrow {
         position: relative;
-        height: 118px;
+        height: 86px;
         width: 920px;
         display: grid;
         place-items: center;
@@ -57,10 +57,10 @@
       .arrow svg {
         position: absolute;
         left: 50%;
-        top: 10px;
-        width: 40px;
-        height: 98px;
-        margin-left: -20px;
+        top: 8px;
+        width: 34px;
+        height: 70px;
+        margin-left: -17px;
         fill: none;
         stroke: rgba(250, 244, 236, 0.6);
         stroke-width: 4;
@@ -69,44 +69,45 @@
       }
       .arrow em {
         position: absolute;
-        left: 500px;
+        left: 496px;
         font-style: normal;
-        font-size: 30px;
+        font-size: 26px;
         color: var(--m-cream-mid);
       }
       .store {
         width: 860px;
-        padding: 42px 40px;
+        padding: 30px 40px;
         background: var(--m-red);
-        border-radius: 24px;
+        border-radius: 22px;
         text-align: center;
         color: #ffffff;
       }
       .store b {
         display: block;
-        font-size: 48px;
+        font-size: 44px;
         font-weight: 900;
         line-height: 1.05;
         letter-spacing: -0.03em;
       }
       .store span {
         display: block;
-        margin-top: 14px;
-        font-size: 30px;
+        max-width: 640px;
+        margin: 10px auto 0;
+        font-size: 27px;
         line-height: 1.25;
         text-wrap: balance;
       }
       .agents {
-        padding: 34px 72px;
+        padding: 24px 60px;
         background: #1a1920;
         border: 2px solid var(--m-cream);
-        border-radius: 20px;
-        font-size: 48px;
+        border-radius: 18px;
+        font-size: 44px;
         font-weight: 900;
         letter-spacing: -0.03em;
       }
       .logo {
-        height: 32px;
+        height: 30px;
       }
     </style>
   </head>
@@ -114,12 +115,12 @@
     <div id="canvas">
       <img class="m-bg-dark" src="../_code-reviews/bg-glow.jpg" alt="" />
       <div class="stack">
-        <div class="headline" data-field="headline">Get your agents closer to your own data</div>
+        <div class="headline" data-field="headline">The closer your agents sit to your own data, the fewer calls and tokens every answer costs.</div>
         <div class="flow">
-          <div class="tools"><span>Google Analytics</span><span>Search Console</span><span>HubSpot</span><span>E-commerce platforms</span><span>Usage and error tracking</span></div>
-          <div class="arrow"><svg viewBox="0 0 40 98"><path d="M20 3v90M6 79l14 14 14-14" /></svg><em>pulled routinely</em></div>
+          <div class="tools"><span>Google Analytics</span><span>Search Console</span><span>HubSpot</span><span>Your e-commerce platform</span><span>Usage and error tracking</span></div>
+          <div class="arrow"><svg viewBox="0 0 34 70"><path d="M17 3v62M5 53l12 12 12-12" /></svg><em>pulled on a regular schedule</em></div>
           <div class="store"><b data-field="warehouse">Your database or data warehouse</b><span>Sensitive customer and payment information stays out of reach</span></div>
-          <div class="arrow"><svg viewBox="0 0 40 98"><path d="M20 3v90M6 79l14 14 14-14" /></svg><em>connected directly</em></div>
+          <div class="arrow"><svg viewBox="0 0 34 70"><path d="M17 3v62M5 53l12 12 12-12" /></svg><em>connected directly</em></div>
           <div class="agents" data-field="agents">Your agents</div>
         </div>
         <img class="logo" src="../_brand/logo-massive.svg" alt="Massive" data-field-show="logo" />

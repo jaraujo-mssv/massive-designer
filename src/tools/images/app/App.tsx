@@ -10,6 +10,8 @@ import { Gallery } from "./components/Gallery";
 import { Library } from "./components/Library";
 import { PlannedCard } from "./components/PlannedCard";
 import { PreviewPane, type PreviewHandle } from "./components/PreviewPane";
+import { SECONDARY_BUTTON } from "./constants";
+import { fileName } from "./download";
 import { VIEW_KEYS, useFieldValues } from "./hooks/useFieldValues";
 import { useImageIndex } from "./hooks/useImageIndex";
 import { SITE_URL, aiPrompt, canonicalQuery, linkable, primaryImageField, renderPath } from "../params";
@@ -18,8 +20,6 @@ import type { ImageCategory, ImageProject } from "./types";
 
 const EMPTY: ImageProject[] = [];
 const NO_CATEGORIES: ImageCategory[] = [];
-
-const fileName = (title: string) => `${title.replace(/[\\/:*?"<>|]+/g, "-").trim()}.jpg`;
 
 export default function App() {
   const index = useImageIndex();
@@ -101,9 +101,6 @@ export default function App() {
     );
   };
 
-  const secondaryButtonClass =
-    "flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-border-subtle bg-surface-2 text-sm text-text-primary hover:border-brand hover:text-brand-light transition-colors";
-
   const aiButton = (label: string) => (
     <button
       onClick={() =>
@@ -111,7 +108,7 @@ export default function App() {
         copy(aiPrompt(templates, import.meta.env.DEV ? SITE_URL : window.location.origin), "Prompt copied. Paste it into any AI chat and say what you need.")
       }
       title="Copy a prompt that lets any AI chat make these images for you"
-      className={secondaryButtonClass}
+      className={SECONDARY_BUTTON}
     >
       <Sparkle size={16} weight="bold" />
       <span className={label}>Use with AI</span>
@@ -139,7 +136,7 @@ export default function App() {
 
   const linkButtons = (
     <div className="flex items-center gap-2 shrink-0">
-      <button onClick={copyImageLink} title="Copy a link that renders this image, with these values, as a JPG" className={secondaryButtonClass}>
+      <button onClick={copyImageLink} title="Copy a link that renders this image, with these values, as a JPG" className={SECONDARY_BUTTON}>
         <LinkSimple size={16} weight="bold" />
         <span className="hidden min-[1400px]:inline">Copy image link</span>
       </button>

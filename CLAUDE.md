@@ -239,6 +239,10 @@ gallery of every image; `/images?template=<id>` opens one in the editor.
     - The view lives in the URL: `q g s v c st f t`, which the editor keeps beside `template`.
     - Grid is the default view; a list is `v=list`.
   - `Gallery.tsx`: the home page, every image as a thumbnail with `LibraryFilters` (bar layout) across the top.
+    - **Select** (or a thumbnail's checkbox; Shift-click for a range) picks images, and `SelectionBar.tsx` downloads
+      them: one as a JPG, more as a ZIP (`download.ts`, jszip). The picks stay while the search and filters change.
+    - Each one is rendered in the browser, in a hidden iframe, by the same code as Download JPG (`exportImage.ts`), so it
+      has this browser's edits. Not through `/api/render`, which limits renders per minute and can't take uploads.
   - `Library.tsx`: the same view as a sidebar beside the editor (`LibraryFilters`, sidebar layout).
     `ProjectThumb.tsx` draws the thumbnails for both.
   - `App.tsx`:
@@ -256,7 +260,7 @@ gallery of every image; `/images?template=<id>` opens one in the editor.
     - The Photo field takes an upload, a drop or a link (checked through the proxy first).
     - Its file input is real and labelled "Photo", so browser tools can upload into it.
   - `photo.ts`: reading uploads, checking photo links, files in a paste or drop.
-  - `PreviewPane.tsx`: an iframe, plus the in-browser JPG export. Photo URLs go to the page through
+  - `PreviewPane.tsx`: an iframe, plus the in-browser JPG export (`exportImage.ts`). Photo URLs go to the page through
     `/api/image-proxy`, so the export can read them.
   - `PlannedCard.tsx`: planned images.
   - `hooks/useImageIndex.ts`: fetches `index.json`.

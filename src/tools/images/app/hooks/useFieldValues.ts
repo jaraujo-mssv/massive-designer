@@ -34,6 +34,16 @@ function write(key: string, entries: object) {
   }
 }
 
+/** The values an image opens with: its defaults, with this browser's edits on top. */
+export const storedValues = (project: ImageProject): FieldValues =>
+  ({ ...defaultsOf(project), ...read<FieldValues>(storageKey(project.id), project) }) as FieldValues;
+
+/** Whether this browser has edits of an image. */
+export const hasEdits = (project: ImageProject) => {
+  const values = storedValues(project);
+  return project.fields.some((f) => values[f.id] !== f.default);
+};
+
 const isLink = (v: unknown): v is string => typeof v === "string" && /^https?:\/\//i.test(v);
 
 /** Whether a URL carries field values: any key that isn't the image or the Library's view. */
@@ -70,7 +80,7 @@ export function useFieldValues(project: ImageProject | null) {
       return;
     }
     const defaults = defaultsOf(project);
-    const stored = { ...defaults, ...read<FieldValues>(storageKey(project.id), project) };
+    const stored = storedValues(project);
     const storedNames = read<Record<string, string>>(namesKey(project.id), project) as Record<string, string>;
     if (!hasFieldParams(params)) {
       setState({ id: project.id, values: stored });

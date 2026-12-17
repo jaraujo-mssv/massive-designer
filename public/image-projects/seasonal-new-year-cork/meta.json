@@ -1,0 +1,50 @@
+{
+  "id": "seasonal-new-year-cork",
+  "title": "Happy new year: the cork",
+  "description": "A popped champagne cork with the Massive mark on its red cap, among confetti and gold streamers, with two glasses and a sparkler behind. The greeting is set over the top. A square post (AI photo, Gemini through ElevenLabs).",
+  "group": "massive",
+  "category": "seasonal",
+  "template": null,
+  "series": "Season’s greetings",
+  "status": "draft",
+  "tags": [
+    "seasonal",
+    "new year",
+    "champagne",
+    "party",
+    "photo"
+  ],
+  "source": null,
+  "width": 1080,
+  "height": 1080,
+  "fields": [
+    {
+      "id": "headline",
+      "label": "Greeting",
+      "type": "text",
+      "default": "Happy New Year",
+      "hint": "One line, about 15 characters; a longer one gets smaller to fit"
+    },
+    {
+      "id": "line",
+      "label": "Line under it",
+      "type": "text",
+      "default": "Here’s to 2027",
+      "hint": "One short line. Empty hides it"
+    },
+    {
+      "id": "text",
+      "label": "Show the text",
+      "type": "toggle",
+      "default": true,
+      "hint": "Off leaves the photo alone"
+    },
+    {
+      "id": "photo",
+      "label": "Photo",
+      "type": "image",
+      "default": "assets/photo.webp",
+      "hint": "A square photo, at least 1080 px, with a calm top quarter for the greeting"
+    }
+  ]
+}

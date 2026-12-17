@@ -1,0 +1,51 @@
+{
+  "id": "seasonal-new-year-sunrise",
+  "title": "Happy new year: the first sunrise",
+  "description": "The first sunrise of the year, in the notch of a mountain in the shape of the Massive mark, mirrored in a frozen lake. The greeting is set over the top. A square post (AI photo, Gemini through ElevenLabs).",
+  "group": "massive",
+  "category": "seasonal",
+  "template": null,
+  "series": "Season’s greetings",
+  "status": "draft",
+  "tags": [
+    "seasonal",
+    "new year",
+    "mountain",
+    "sunrise",
+    "winter",
+    "photo"
+  ],
+  "source": null,
+  "width": 1080,
+  "height": 1080,
+  "fields": [
+    {
+      "id": "headline",
+      "label": "Greeting",
+      "type": "text",
+      "default": "Happy New Year",
+      "hint": "One line, about 15 characters; a longer one gets smaller to fit"
+    },
+    {
+      "id": "line",
+      "label": "Line under it",
+      "type": "text",
+      "default": "Here’s to 2027",
+      "hint": "One short line. Empty hides it"
+    },
+    {
+      "id": "text",
+      "label": "Show the text",
+      "type": "toggle",
+      "default": true,
+      "hint": "Off leaves the photo alone"
+    },
+    {
+      "id": "photo",
+      "label": "Photo",
+      "type": "image",
+      "default": "assets/photo.webp",
+      "hint": "A square photo, at least 1080 px, with a calm top quarter for the greeting"
+    }
+  ]
+}

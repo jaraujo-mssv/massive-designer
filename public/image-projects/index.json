@@ -12054,6 +12054,181 @@
       "thumb": "/image-projects/seasonal-holidays/thumb.jpg"
     },
     {
+      "id": "seasonal-holidays-cookie",
+      "title": "Happy holidays: the gingerbread",
+      "description": "A gingerbread cookie in the shape of the Massive mark, piped with white icing, with snowflake cookies, cinnamon and dried orange on a dark table. The greeting is set over the top. A square post (AI photo, Gemini through ElevenLabs).",
+      "group": "massive",
+      "category": "seasonal",
+      "template": null,
+      "series": "Season’s greetings",
+      "status": "draft",
+      "tags": [
+        "seasonal",
+        "holidays",
+        "gingerbread",
+        "baking",
+        "winter",
+        "photo"
+      ],
+      "source": null,
+      "width": 1080,
+      "height": 1080,
+      "scale": 2,
+      "format": "square",
+      "formats": null,
+      "updated": "2026-12-16T18:53:00.040Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "headline",
+          "label": "Greeting",
+          "type": "text",
+          "default": "Happy Holidays",
+          "hint": "One line, about 15 characters; a longer one gets smaller to fit"
+        },
+        {
+          "id": "line",
+          "label": "Line under it",
+          "type": "text",
+          "default": "From all of us at Massive",
+          "hint": "One short line. Empty hides it"
+        },
+        {
+          "id": "text",
+          "label": "Show the text",
+          "type": "toggle",
+          "default": true,
+          "hint": "Off leaves the photo alone"
+        },
+        {
+          "id": "photo",
+          "label": "Photo",
+          "type": "image",
+          "default": "assets/photo.webp",
+          "hint": "A square photo, at least 1080 px, with a calm top quarter for the greeting"
+        }
+      ],
+      "path": "/image-projects/seasonal-holidays-cookie/index.html",
+      "thumb": "/image-projects/seasonal-holidays-cookie/thumb.jpg"
+    },
+    {
+      "id": "seasonal-holidays-globe",
+      "title": "Happy holidays: the snow globe",
+      "description": "A glass snow globe with the Massive mark, in its orange gradient, as the mountain inside, on a dark table with fir, pine cones, a candle and fairy lights. The greeting is set over the top. A square post (AI photo, Gemini through ElevenLabs).",
+      "group": "massive",
+      "category": "seasonal",
+      "template": null,
+      "series": "Season’s greetings",
+      "status": "draft",
+      "tags": [
+        "seasonal",
+        "holidays",
+        "snow globe",
+        "winter",
+        "photo"
+      ],
+      "source": null,
+      "width": 1080,
+      "height": 1080,
+      "scale": 2,
+      "format": "square",
+      "formats": null,
+      "updated": "2026-12-16T18:52:59.610Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "headline",
+          "label": "Greeting",
+          "type": "text",
+          "default": "Happy Holidays",
+          "hint": "One line, about 15 characters; a longer one gets smaller to fit"
+        },
+        {
+          "id": "line",
+          "label": "Line under it",
+          "type": "text",
+          "default": "From all of us at Massive",
+          "hint": "One short line. Empty hides it"
+        },
+        {
+          "id": "text",
+          "label": "Show the text",
+          "type": "toggle",
+          "default": true,
+          "hint": "Off leaves the photo alone"
+        },
+        {
+          "id": "photo",
+          "label": "Photo",
+          "type": "image",
+          "default": "assets/photo.webp",
+          "hint": "A square photo, at least 1080 px, with a calm top quarter for the greeting"
+        }
+      ],
+      "path": "/image-projects/seasonal-holidays-globe/index.html",
+      "thumb": "/image-projects/seasonal-holidays-globe/thumb.jpg"
+    },
+    {
+      "id": "seasonal-holidays-mountain",
+      "title": "Happy holidays: the cabin",
+      "description": "A snowy mountain in the shape of the Massive mark under a starry sky, with a lit cabin at its foot. The greeting is set over the top. A square post (AI photo, Gemini through ElevenLabs).",
+      "group": "massive",
+      "category": "seasonal",
+      "template": null,
+      "series": "Season’s greetings",
+      "status": "draft",
+      "tags": [
+        "seasonal",
+        "holidays",
+        "mountain",
+        "cabin",
+        "snow",
+        "night",
+        "winter",
+        "photo"
+      ],
+      "source": null,
+      "width": 1080,
+      "height": 1080,
+      "scale": 2,
+      "format": "square",
+      "formats": null,
+      "updated": "2026-12-16T18:53:00.414Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "headline",
+          "label": "Greeting",
+          "type": "text",
+          "default": "Happy Holidays",
+          "hint": "One line, about 15 characters; a longer one gets smaller to fit"
+        },
+        {
+          "id": "line",
+          "label": "Line under it",
+          "type": "text",
+          "default": "From all of us at Massive",
+          "hint": "One short line. Empty hides it"
+        },
+        {
+          "id": "text",
+          "label": "Show the text",
+          "type": "toggle",
+          "default": true,
+          "hint": "Off leaves the photo alone"
+        },
+        {
+          "id": "photo",
+          "label": "Photo",
+          "type": "image",
+          "default": "assets/photo.webp",
+          "hint": "A square photo, at least 1080 px, with a calm top quarter for the greeting"
+        }
+      ],
+      "path": "/image-projects/seasonal-holidays-mountain/index.html",
+      "thumb": "/image-projects/seasonal-holidays-mountain/thumb.jpg"
+    },
+    {
       "id": "seasonal-new-year",
       "title": "Happy New Year",
       "description": "A New Year card in the house look: the greeting over the year, set huge across the frame, with confetti frozen mid-burst around it and the logo and joinmassive.com in the footer. No facts on it beyond the year.",
@@ -12099,6 +12274,178 @@
       ],
       "path": "/image-projects/seasonal-new-year/index.html",
       "thumb": "/image-projects/seasonal-new-year/thumb.jpg"
+    },
+    {
+      "id": "seasonal-new-year-cork",
+      "title": "Happy new year: the cork",
+      "description": "A popped champagne cork with the Massive mark on its red cap, among confetti and gold streamers, with two glasses and a sparkler behind. The greeting is set over the top. A square post (AI photo, Gemini through ElevenLabs).",
+      "group": "massive",
+      "category": "seasonal",
+      "template": null,
+      "series": "Season’s greetings",
+      "status": "draft",
+      "tags": [
+        "seasonal",
+        "new year",
+        "champagne",
+        "party",
+        "photo"
+      ],
+      "source": null,
+      "width": 1080,
+      "height": 1080,
+      "scale": 2,
+      "format": "square",
+      "formats": null,
+      "updated": "2026-12-16T18:53:01.217Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "headline",
+          "label": "Greeting",
+          "type": "text",
+          "default": "Happy New Year",
+          "hint": "One line, about 15 characters; a longer one gets smaller to fit"
+        },
+        {
+          "id": "line",
+          "label": "Line under it",
+          "type": "text",
+          "default": "Here’s to 2027",
+          "hint": "One short line. Empty hides it"
+        },
+        {
+          "id": "text",
+          "label": "Show the text",
+          "type": "toggle",
+          "default": true,
+          "hint": "Off leaves the photo alone"
+        },
+        {
+          "id": "photo",
+          "label": "Photo",
+          "type": "image",
+          "default": "assets/photo.webp",
+          "hint": "A square photo, at least 1080 px, with a calm top quarter for the greeting"
+        }
+      ],
+      "path": "/image-projects/seasonal-new-year-cork/index.html",
+      "thumb": "/image-projects/seasonal-new-year-cork/thumb.jpg"
+    },
+    {
+      "id": "seasonal-new-year-disco",
+      "title": "Happy new year: the disco ball",
+      "description": "A disco ball in the shape of the Massive mark, covered in mirror tiles, hanging in a dark red room full of light spots. The greeting is set over the top. A square post (AI photo, Gemini through ElevenLabs).",
+      "group": "massive",
+      "category": "seasonal",
+      "template": null,
+      "series": "Season’s greetings",
+      "status": "draft",
+      "tags": [
+        "seasonal",
+        "new year",
+        "disco",
+        "party",
+        "photo"
+      ],
+      "source": null,
+      "width": 1080,
+      "height": 1080,
+      "scale": 2,
+      "format": "square",
+      "formats": null,
+      "updated": "2026-12-16T18:53:00.751Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "headline",
+          "label": "Greeting",
+          "type": "text",
+          "default": "Happy New Year",
+          "hint": "One line, about 15 characters; a longer one gets smaller to fit"
+        },
+        {
+          "id": "line",
+          "label": "Line under it",
+          "type": "text",
+          "default": "Here’s to 2027",
+          "hint": "One short line. Empty hides it"
+        },
+        {
+          "id": "text",
+          "label": "Show the text",
+          "type": "toggle",
+          "default": true,
+          "hint": "Off leaves the photo alone"
+        },
+        {
+          "id": "photo",
+          "label": "Photo",
+          "type": "image",
+          "default": "assets/photo.webp",
+          "hint": "A square photo, at least 1080 px, with a calm top quarter for the greeting"
+        }
+      ],
+      "path": "/image-projects/seasonal-new-year-disco/index.html",
+      "thumb": "/image-projects/seasonal-new-year-disco/thumb.jpg"
+    },
+    {
+      "id": "seasonal-new-year-sunrise",
+      "title": "Happy new year: the first sunrise",
+      "description": "The first sunrise of the year, in the notch of a mountain in the shape of the Massive mark, mirrored in a frozen lake. The greeting is set over the top. A square post (AI photo, Gemini through ElevenLabs).",
+      "group": "massive",
+      "category": "seasonal",
+      "template": null,
+      "series": "Season’s greetings",
+      "status": "draft",
+      "tags": [
+        "seasonal",
+        "new year",
+        "mountain",
+        "sunrise",
+        "winter",
+        "photo"
+      ],
+      "source": null,
+      "width": 1080,
+      "height": 1080,
+      "scale": 2,
+      "format": "square",
+      "formats": null,
+      "updated": "2026-12-16T18:53:01.499Z",
+      "brief": null,
+      "fields": [
+        {
+          "id": "headline",
+          "label": "Greeting",
+          "type": "text",
+          "default": "Happy New Year",
+          "hint": "One line, about 15 characters; a longer one gets smaller to fit"
+        },
+        {
+          "id": "line",
+          "label": "Line under it",
+          "type": "text",
+          "default": "Here’s to 2027",
+          "hint": "One short line. Empty hides it"
+        },
+        {
+          "id": "text",
+          "label": "Show the text",
+          "type": "toggle",
+          "default": true,
+          "hint": "Off leaves the photo alone"
+        },
+        {
+          "id": "photo",
+          "label": "Photo",
+          "type": "image",
+          "default": "assets/photo.webp",
+          "hint": "A square photo, at least 1080 px, with a calm top quarter for the greeting"
+        }
+      ],
+      "path": "/image-projects/seasonal-new-year-sunrise/index.html",
+      "thumb": "/image-projects/seasonal-new-year-sunrise/thumb.jpg"
     },
     {
       "id": "team-birthday",

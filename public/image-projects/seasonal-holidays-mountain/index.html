@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1080" />
+    <title>Happy holidays: the cabin</title>
+    <link rel="stylesheet" href="../_brand/massive.css" />
+    <!-- One of the season's greetings (seasonal-holidays-globe, -cookie, -mountain, seasonal-new-year-disco, -cork, -sunrise),
+         which share this layout: an AI photo, full bleed, with the Massive mark as an object in it, and the greeting over its
+         calm top quarter. -->
+    <style>
+      #canvas {
+        width: 1080px;
+        height: 1080px;
+        background: #14100e;
+      }
+      .photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      /* Only for legibility. --scrim is how dark, by how bright the photo's top is. */
+      .scrim {
+        --scrim: 0;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 460px;
+        background: linear-gradient(
+          to bottom,
+          rgba(15, 11, 8, var(--scrim)) 0%,
+          rgba(15, 11, 8, var(--scrim)) 48%,
+          rgba(15, 11, 8, calc(var(--scrim) * 0.5)) 72%,
+          rgba(15, 11, 8, 0) 100%
+        );
+      }
+      .type {
+        position: absolute;
+        left: 64px;
+        right: 64px;
+        top: 64px;
+        text-align: center;
+      }
+      /* Fitted to one line in onFields. */
+      .headline {
+        font-size: 128px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        white-space: nowrap;
+      }
+      .line {
+        margin-top: 18px;
+        font-size: 42px;
+        font-weight: 500;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas">
+      <img class="photo" data-field-src="photo" src="assets/photo.webp" alt="" />
+      <div data-field-show="text">
+        <div class="scrim"></div>
+        <div class="type">
+          <div class="headline"><span data-field="headline">Happy Holidays</span></div>
+          <div class="line"><span data-field="line">From all of us at Massive</span></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const $ = (s) => document.querySelector(s);
+
+      // The largest size, from the page's own down to min, at which the text fits the type's width.
+      function fit(el, min) {
+        el.style.fontSize = "";
+        let size = parseFloat(getComputedStyle(el).fontSize);
+        while (size > min && el.firstElementChild.offsetWidth > $(".type").clientWidth) el.style.fontSize = `${--size}px`;
+      }
+
+      window.onFields = ({ line }) => {
+        $(".line").style.display = line?.trim() ? "" : "none";
+        fit($(".headline"), 56);
+        fit($(".line"), 26);
+      };
+    </script>
+    <script src="../_lib/image-kit.js"></script>
+  </body>
+</html>

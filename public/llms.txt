@@ -470,7 +470,13 @@ Finished designs, which can also be re-rendered with changes. Each link lists th
 - Five minutes a week (`content-five-minutes-a-week`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=content-five-minutes-a-week
 - For agents and engineers only (`content-agents-engineers-only`, 1080×1350): https://massive-designer.up.railway.app/api/images?id=content-agents-engineers-only
 - Get your agents closer to your data (`content-agents-own-data`, 1080×1350): https://massive-designer.up.railway.app/api/images?id=content-agents-own-data
+- Happy holidays: the cabin (`seasonal-holidays-mountain`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=seasonal-holidays-mountain
+- Happy holidays: the gingerbread (`seasonal-holidays-cookie`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=seasonal-holidays-cookie
+- Happy holidays: the snow globe (`seasonal-holidays-globe`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=seasonal-holidays-globe
 - Happy New Year (`seasonal-new-year`, 1080×1350): https://massive-designer.up.railway.app/api/images?id=seasonal-new-year
+- Happy new year: the cork (`seasonal-new-year-cork`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=seasonal-new-year-cork
+- Happy new year: the disco ball (`seasonal-new-year-disco`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=seasonal-new-year-disco
+- Happy new year: the first sunrise (`seasonal-new-year-sunrise`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=seasonal-new-year-sunrise
 - Hiring: Account Executive (`hiring-account-executive-square`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=hiring-account-executive-square
 - Hiring: Account Executive (San Francisco) (`hiring-account-executive-sf-square`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=hiring-account-executive-sf-square
 - Hiring: All open roles (`hiring-open-roles-square`, 1080×1080): https://massive-designer.up.railway.app/api/images?id=hiring-open-roles-square

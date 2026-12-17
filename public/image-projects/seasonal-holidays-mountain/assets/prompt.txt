@@ -1,0 +1,28 @@
+Square winter landscape photo for a company's holiday greeting.
+
+Hero: a single snow-covered mountain in the middle distance, under a clear night sky. Its silhouette is exactly the shape in image 1, and that is the point of the picture. Its exact shape, as in image 1: two rounded mountain peaks side by side, a large one on the left and a smaller one on the right, with one narrow notch cut between them, long straight slopes and a flat bottom edge. It is much wider than it is tall, about two and a half times as wide as high. The mountain is smooth, with clean, deep snow lit by the moon, so its outline stands out crisply, pale against the dark sky. It is centred, spans about 80 percent of the frame's width, and its peaks end just below the middle of the frame. There are no other mountains.
+
+In front of it, at the bottom: a snowy meadow with one small wooden cabin, right of centre. Its windows glow warm orange and a thin line of smoke rises from its chimney. A few snow-laden fir trees stand on both sides, none of them in front of the mountain's outline. Soft footprints lead to the door.
+
+Sky: deep, clear blue-black with many fine stars, filling the top half of the frame. No moon in the picture, no aurora.
+
+Light: cool moonlight on the snow, with the cabin as the one warm point.
+
+Composition: square. The sky is calm and simple because a headline goes there later.
+Camera: 50mm lens, long exposure on a tripod. A real photograph, shot on a full-frame camera, with natural grain and real textures, not a 3D render or an illustration.
+No people, no hands. No text, lettering, numbers, labels, watermarks or other logos anywhere in the image. The shape appears only once.
+
+--- then edited with ---
+
+Edit image 1. The flat, pale, empty shape on the horizon is only a placeholder for a mountain. Turn it into that mountain: a real, huge, snow-covered mountain with the same outline.
+
+The outline must stay exactly where it is and exactly as it is, point for point: the large rounded peak on the left, the smaller rounded peak on the right, the deep narrow notch cut between them, and the long straight slopes on both sides. Do not round it off, do not fill the notch, do not add peaks.
+
+Inside that outline, give it real volume and real snow: wind-blown snowfields, soft ridges, gullies and a few dark rock bands that run down the slopes, with scale and distance in them. The moon lights it from the left, so the left faces are bright silver-blue and the faces to the right of each peak, and the inside of the notch, fall into deep blue shadow. Its edge stays crisp against the dark sky. At its foot it merges naturally into the snowy hills in front, with a little haze, as one landscape.
+
+Keep everything else: the dark starry sky, the wooden cabin with its glowing windows and smoke, the fir trees, the snowy meadow, the framing.
+
+A real photograph, shot on a full-frame camera, with natural grain and real textures, not a 3D render or an illustration.
+No people, no hands. No text, lettering, numbers, labels, watermarks or other logos anywhere in the image.
+
+Image 2 shows the same outline on its own, as a check.
